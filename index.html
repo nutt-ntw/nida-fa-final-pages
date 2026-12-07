@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#116952">
+<title>BA5300 · ฝึกบัญชีการเงิน | Happy Bond และแบบฝึกตามชีท</title>
+<meta name="description" content="ฝึกบัญชีการเงินด้วยโจทย์ภาษาอังกฤษและเฉลยภาษาไทยทีละขั้น วิเคราะห์งบการเงิน ตัดส่วนลดหุ้นกู้ และจัดทำงบกระแสเงินสด">
+<style>
+
+#fa-bean-book{
+ --paper:light-dark(#fffefb,#202827);--base:light-dark(#f7f7f1,#171f1e);--ink:light-dark(#173933,#e7f4ee);--dim:light-dark(#60736e,#a6beb6);--edge:light-dark(#dce5de,#384b46);--brand:light-dark(#116952,#8ddfc1);--on:light-dark(#ffffff,#102f25);--pale:light-dark(#e1f3e8,#213f34);--tint:light-dark(#e1eeea,#1b3633);--warm:light-dark(#fdf0d8,#473827);--warn:light-dark(#985518,#f3c18c);--accent:light-dark(#edb66d,#edb66d);--shade:light-dark(#244f4110,#00181444);--mint:light-dark(#c6e4d3,#305a49);--edge2:light-dark(#bcd8ca,#527568);
+ color:var(--ink);font:400 15px/1.55 "Avenir Next","Leelawadee UI","Noto Sans Thai","Thonburi",system-ui,sans-serif;font-variant-numeric:tabular-nums;container-type:inline-size;text-align:left;isolation:isolate;overflow-wrap:anywhere}
+#fa-bean-book *{box-sizing:border-box}
+#fa-bean-book :where(h1,h2,h3,p,fieldset,legend,ol,figure){margin:0;padding:0;border:0}
+#fa-bean-book button,#fa-bean-book input,#fa-bean-book textarea,#fa-bean-book select{font:inherit;color:inherit;letter-spacing:normal;box-sizing:border-box;max-width:100%;min-width:0}
+#fa-bean-book button{cursor:pointer;background:none;border:0;text-align:inherit;-webkit-tap-highlight-color:transparent;display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:0;white-space:normal;line-height:1.45;transition:background-color .14s,border-color .14s,transform .14s}
+#fa-bean-book button:not(:disabled):active{transform:translateY(1px)}
+#fa-bean-book button:disabled{cursor:default}
+#fa-bean-book :is(button,textarea,input,select):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#fa-bean-book svg.lucide{display:inline-block;flex:none;vertical-align:middle}
+#fa-bean-book .lab{border:1px solid var(--edge);border-radius:22px;overflow:hidden;background:var(--paper)}
+#fa-bean-book .top,#fa-bean-book .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#fa-bean-book .top{padding:18px 22px 15px;flex-wrap:wrap}
+#fa-bean-book .row.left{justify-content:flex-start}
+#fa-bean-book .row.wrap{flex-wrap:wrap}
+#fa-bean-book .logo{display:flex;align-items:center;justify-content:center;width:37px;height:37px;background:var(--brand);color:var(--on);border-radius:13px}
+#fa-bean-book .word{font-size:18px;font-weight:700;letter-spacing:-.5px;line-height:1.26}
+#fa-bean-book .tiny{font-size:12px;color:var(--dim);font-weight:500}
+#fa-bean-book .kicker{font-size:11px;font-weight:700;letter-spacing:1.35px;color:var(--brand);text-transform:uppercase}
+#fa-bean-book .summary{gap:6px;font-size:13px;display:flex;align-items:center;color:var(--brand);font-weight:600}
+#fa-bean-book .navs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--base);margin:0 20px;padding:5px;border-radius:15px}
+#fa-bean-book .tab{gap:7px;padding:10px 4px;font-weight:600;font-size:14px;border-radius:11px;color:var(--dim)}
+#fa-bean-book .tab[aria-pressed=true]{color:var(--on);background:var(--brand);box-shadow:0 2px 4px var(--shade)}
+#fa-bean-book .tab:not([aria-pressed=true]):hover,#fa-bean-book .soft:hover{background:var(--tint);color:var(--brand)}
+#fa-bean-book .status{display:flex;align-items:center;gap:14px;padding:16px 22px}
+#fa-bean-book .status .tiny{white-space:nowrap;font-weight:600}
+#fa-bean-book .beads{display:flex;gap:4px;flex:1;min-width:0;align-items:center}
+#fa-bean-book .bead{flex:1;height:5px;min-width:0;background:var(--edge);border-radius:8px}
+#fa-bean-book .bead.done{background:var(--brand)}
+#fa-bean-book .bead.retry{background:var(--accent)}
+#fa-bean-book .bead.sel{height:8px;background:var(--mint);box-shadow:inset 0 0 0 1px var(--brand)}
+#fa-bean-book .mini{border:1px solid var(--edge);border-radius:9px;padding:6px 10px;font-size:13px;font-weight:600;background:var(--paper);min-height:34px}
+#fa-bean-book .mini.on{color:var(--brand);background:var(--pale);border-color:var(--edge2)}
+#fa-bean-book .stage{padding:0 22px 21px;display:grid;grid-template-columns:minmax(0, .93fr) minmax(0, 1.07fr);gap:clamp(18px,3.2cqw,34px);align-items:stretch}
+#fa-bean-book .scene{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:16px;border-radius:18px;background:var(--tint);padding:clamp(16px,2.5cqw,26px);min-width:0;position:relative}
+#fa-bean-book .dotted{background-color:var(--tint);background-image:radial-gradient(circle,var(--edge2) .8px,transparent .95px);background-size:13px 13px}
+#fa-bean-book .receipt{width:min(100%,316px);margin:8px auto 10px;border-radius:3px;background:var(--paper);padding:20px 22px 22px;position:relative;box-shadow:0 9px 18px var(--shade);transform:rotate(-1.25deg)}
+#fa-bean-book .receipt:after{content:"";position:absolute;left:0;top:calc(100% - .7px);width:100%;height:9px;background:linear-gradient(135deg,var(--paper) 50%,transparent 51%) 0 0/14px 10px repeat-x,linear-gradient(225deg,var(--paper) 50%,transparent 51%) 0 0/14px 10px repeat-x}
+#fa-bean-book .tape{position:absolute;left:50%;transform:translateX(-50%) rotate(3deg);width:85px;height:22px;top:-11px;background:color-mix(in srgb,var(--accent) 60%,transparent);clip-path:polygon(0 0,100% 0,98% 18%,100% 38%,98% 68%,100% 100%,0 100%,2% 75%,0 55%,2% 20%)}
+#fa-bean-book .coffeeName{text-align:center;font:700 21px/1.3 Georgia,serif;letter-spacing:-.5px;margin:3px 0}
+#fa-bean-book .center{text-align:center}
+#fa-bean-book .receipt .row{font-size:14px;padding:5px 0;gap:6px}
+#fa-bean-book .receipt .row b,#fa-bean-book .num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+#fa-bean-book .dash{margin:9px 0;border-top:1.5px dashed var(--edge2)}
+#fa-bean-book .barcd{width:66%;height:19px;margin:14px auto 0;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 8px,var(--ink) 8px 11px,transparent 11px 13px,var(--ink) 13px 14px,transparent 14px 18px);opacity:.66}
+#fa-bean-book .ask{align-self:center;display:flex;flex-direction:column;gap:14px;min-width:0;padding:5px 0}
+#fa-bean-book .ask h2,#fa-bean-book .finish h2{font-size:clamp(20px,2.5cqw,25px);font-weight:650;line-height:1.36;letter-spacing:-.5px;text-wrap:pretty;color:var(--ink)}
+#fa-bean-book .ask p,#fa-bean-book .sub{font-size:14px;line-height:1.6;color:var(--dim)}
+#fa-bean-book .tha{margin-top:6px}
+#fa-bean-book .ansgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#fa-bean-book .ansgrid.list{grid-template-columns:minmax(0,1fr)}
+#fa-bean-book .pick{padding:12px;border:1.4px solid var(--edge);border-radius:13px;justify-content:flex-start;min-height:55px;background:var(--paper);gap:11px;font-size:15px;font-weight:550;text-align:left}
+#fa-bean-book .pick .letter{display:grid;place-items:center;background:var(--base);border:1px solid var(--edge);color:var(--dim);border-radius:8px;min-width:28px;height:28px;font-size:13px;font-weight:600}
+#fa-bean-book .pick:hover:not(:disabled),#fa-bean-book .pick[aria-pressed=true],#fa-bean-book .pick.good{background:var(--pale);border-color:var(--brand);color:var(--brand)}
+#fa-bean-book .pick[aria-pressed=true] .letter,#fa-bean-book .pick.good .letter{background:var(--brand);color:var(--on);border-color:var(--brand)}
+#fa-bean-book .pick.bad{background:var(--warm);border-color:var(--accent);color:var(--warn)}
+#fa-bean-book .main{font-weight:600;min-height:46px;padding:11px 18px;border-radius:12px;background:var(--brand);color:var(--on);flex:1;max-width:100%}
+#fa-bean-book .main:disabled{background:var(--base);color:var(--dim)}
+#fa-bean-book .main:not(:disabled):hover{filter:brightness(1.09)}
+#fa-bean-book .soft{color:var(--dim);font-weight:500;font-size:14px;padding:9px 11px;border-radius:10px;min-height:42px}
+#fa-bean-book .action{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#fa-bean-book .action .main{min-width:130px}
+#fa-bean-book .tip,#fa-bean-book .result{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--warn);background:var(--warm);border-radius:12px;padding:12px 14px}
+#fa-bean-book .tip svg,#fa-bean-book .result svg{margin-top:3px}
+#fa-bean-book .result.yes{background:var(--pale);color:var(--brand)}
+#fa-bean-book .result b{display:block;margin-bottom:3px}
+#fa-bean-book .foot{padding:9px 19px;border-top:1px solid var(--edge);background:var(--base);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#fa-bean-book .foot .soft{font-size:13px;padding:5px 6px;min-height:35px}
+#fa-bean-book .foot .soft:disabled{opacity:.42;background:none}
+#fa-bean-book .drop{min-height:48px;border:1.5px dashed var(--edge2);border-radius:11px;background:var(--base);display:flex;gap:7px;justify-content:center;align-items:center;padding:8px;font-size:13px;color:var(--dim);text-align:center}
+#fa-bean-book .drop.active,#fa-bean-book .dragover{background:var(--pale)!important;border-color:var(--brand)!important;color:var(--brand)!important}
+#fa-bean-book .drop.active{font-weight:650;font-size:18px}
+#fa-bean-book .entry{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--brand);padding:6px 5px;color:var(--brand);font-size:15px}
+#fa-bean-book .entry input{background:transparent;outline-offset:0;padding:3px;min-width:0;width:100%;flex:1;font-weight:600;font-size:23px;border:0}
+#fa-bean-book .entry input::placeholder{font-weight:400;font-size:16px;color:var(--dim)}
+#fa-bean-book .record{border-radius:13px;padding:15px 17px;background:var(--paper);box-shadow:0 3px 8px var(--shade)}
+#fa-bean-book .record .row{font-size:14px;padding:6px 0}
+#fa-bean-book .record .row+.row{border-top:1px solid var(--edge)}
+#fa-bean-book .record strong{font-size:20px}
+#fa-bean-book .large{font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.6px}
+#fa-bean-book .green{color:var(--brand)}
+#fa-bean-book table{width:100%;border-collapse:collapse;color:var(--ink);font-size:13px}
+#fa-bean-book td,#fa-bean-book th{padding:8px 3px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--edge);font-weight:500;white-space:nowrap}
+#fa-bean-book th{font-size:12px;font-weight:600;color:var(--dim)}
+#fa-bean-book td:first-child,#fa-bean-book th:first-child{text-align:left;white-space:normal}
+#fa-bean-book tr:last-child td{border:0}
+#fa-bean-book .lit td{color:var(--brand);font-weight:650;background:var(--pale)}
+#fa-bean-book .stats{display:flex;align-items:end;gap:14px;justify-content:space-evenly}
+#fa-bean-book .year{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-weight:600;font-size:14px}
+#fa-bean-book .stack{width:min(80%,63px);border-radius:7px 7px 2px 2px;background:var(--mint);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#fa-bean-book .money{background:var(--brand);color:var(--on);font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center}
+#fa-bean-book .legend{display:flex;gap:14px;align-items:center;justify-content:center;color:var(--dim);font-size:12px;flex-wrap:wrap}
+#fa-bean-book .square{width:10px;height:10px;background:var(--brand);border-radius:3px;display:inline-block;margin-right:4px}
+#fa-bean-book .square.sky{background:var(--mint)}
+#fa-bean-book .ruler{height:6px;border-radius:8px;background:var(--mint);position:relative;margin:4px 0 1px}
+#fa-bean-book .ruler>i{display:block;height:100%;background:var(--brand);border-radius:inherit}
+#fa-bean-book .ruler>em{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--brand);transform:translateX(-50%);box-shadow:0 0 0 3px var(--paper)}
+#fa-bean-book .chip{font-size:12px;color:var(--brand);display:inline-flex;gap:6px;align-items:center;border-radius:20px;background:var(--pale);font-weight:600;padding:4px 10px}
+#fa-bean-book .voucher{position:relative;padding:18px 20px;border:1px solid var(--edge2);background:var(--paper);border-radius:15px;box-shadow:0 5px 0 var(--mint);cursor:grab}
+#fa-bean-book .voucher b{display:block;font-size:18px;margin:8px 0 12px}
+#fa-bean-book .slot{display:flex;align-items:center;gap:8px}
+#fa-bean-book .slot span:first-child{flex:1;min-width:0}
+#fa-bean-book .slot b{white-space:nowrap}
+#fa-bean-book .boxwrite{padding:12px 14px;border:1.5px solid var(--edge2);border-radius:12px;background:var(--base);width:100%;resize:vertical;min-height:106px;font-size:16px}
+#fa-bean-book .quizcase{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#fa-bean-book .exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:23px;padding:3px 22px 23px;align-items:start}
+#fa-bean-book .exam .scene{min-height:240px;justify-content:flex-start}
+#fa-bean-book .exam h2{font-size:20px;letter-spacing:-.35px;line-height:1.42;font-weight:600;color:var(--ink)}
+#fa-bean-book .finish,#fa-bean-book .picker{padding:0 22px 24px;display:flex;flex-direction:column;gap:13px}
+#fa-bean-book .finish{max-width:650px;margin:0 auto}
+#fa-bean-book .finish .main{align-self:center;flex:auto}
+#fa-bean-book .pickgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+#fa-bean-book .mapitem{background:var(--base);border:1px solid var(--edge);border-radius:11px;min-width:0;padding:11px;font-weight:550;font-size:13px;justify-content:flex-start;text-align:left}
+#fa-bean-book .mapitem.pass{background:var(--pale);color:var(--brand)}
+#fa-bean-book .mapitem.retry{background:var(--warm);color:var(--warn)}
+#fa-bean-book .mapitem.current{border-color:var(--brand)}
+#fa-bean-book .subtotal{background:var(--paper);color:var(--ink);padding:13px 17px;border-radius:13px}
+#fa-bean-book .subtotal .slot{font-size:14px;padding:4px 0}
+#fa-bean-book .model{font-size:14px;color:var(--ink);border-left:3px solid var(--brand);padding-left:12px}
+#fa-bean-book .metas{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#fa-bean-book .step-label{font-size:13px;color:var(--brand);font-weight:650}
+#fa-bean-book .sheettitle{font-size:16px;font-weight:650;line-height:1.3}
+#fa-bean-book .muted{color:var(--dim)}
+#fa-bean-book .checkmark{width:38px;height:38px;display:grid;place-items:center;background:var(--pale);color:var(--brand);border-radius:50%}
+@container (max-width:700px){
+ #fa-bean-book .top{padding:15px 14px 12px}
+ #fa-bean-book .navs{margin:0 12px}
+ #fa-bean-book .tab{flex-direction:column;gap:4px;font-size:12px;padding:8px 2px}
+ #fa-bean-book .stage,#fa-bean-book .exam{grid-template-columns:minmax(0,1fr);padding:0 14px 15px;gap:13px}
+ #fa-bean-book .scene{padding:15px;gap:10px}
+ #fa-bean-book .ask{gap:12px}
+ #fa-bean-book .status{padding:11px 14px;gap:9px}
+ #fa-bean-book .receipt{width:min(100%,350px);padding:14px 18px;margin:6px auto 7px;transform:rotate(-.7deg)}
+ #fa-bean-book .receipt .row{padding:3px 0}
+ #fa-bean-book .dash{margin:6px 0}
+ #fa-bean-book .barcd{height:12px;margin:8px auto 0}
+ #fa-bean-book .receipt .coffeeName{font-size:18px}
+ #fa-bean-book .fine{display:none}
+ #fa-bean-book .exam .scene{min-height:0}
+ #fa-bean-book .foot{padding:8px 12px}
+ #fa-bean-book .pick{min-height:49px;padding:9px 10px;gap:7px}
+ #fa-bean-book .record{padding:10px 12px}
+ #fa-bean-book .record .row{padding:3px 0}
+ #fa-bean-book td,#fa-bean-book th{padding:5px 3px}
+ #fa-bean-book .voucher{padding:12px 15px}
+ #fa-bean-book .voucher b{font-size:16px;margin:4px 0 9px}
+ #fa-bean-book .picker,#fa-bean-book .finish{padding:2px 14px 18px}
+}
+@container(max-width:390px){
+ #fa-bean-book .top{gap:5px}
+ #fa-bean-book .summary{font-size:12px}
+ #fa-bean-book .word{font-size:16px}
+ #fa-bean-book .navs{gap:1px;margin:0 8px;padding:3px}
+ #fa-bean-book .tab{font-size:11.5px}
+ #fa-bean-book .tape{width:60px;height:16px;top:-8px}
+ #fa-bean-book .pick{font-size:14px}
+ #fa-bean-book .pick .letter{min-width:24px;height:25px}
+ #fa-bean-book .row{gap:7px}
+ #fa-bean-book .record{padding:9px}
+ #fa-bean-book .scene{padding:12px}
+ #fa-bean-book .status .tiny{font-size:11.5px}
+ #fa-bean-book .foot .soft{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){#fa-bean-book *{transition:none!important}}
+#fa-bean-book .lab-try{background:var(--paper);padding:12px 15px;border-radius:13px;font-size:14px}
+#fa-bean-book .lab-try .row{margin:5px 0 1px}
+#fa-bean-book .lab-try input{display:block;accent-color:var(--brand);width:100%;cursor:ew-resize;min-height:30px;margin:0}
+#fa-bean-book .lab-try .green{font-size:13px;font-weight:600;text-align:center}
+@media (pointer:coarse){#fa-bean-book .soft,#fa-bean-book .foot .soft,#fa-bean-book .mini,#fa-bean-book .lab-try input{min-height:44px}}
+
+#fa-bean-book .hmenu{padding:0 22px}
+#fa-bean-book .hcases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#fa-bean-book .hcase{border:1px solid var(--edge);padding:13px 16px;justify-content:flex-start;background:var(--paper);border-radius:16px;gap:12px}
+#fa-bean-book .hcase .hcLetter{display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:var(--base);font-weight:700;color:var(--brand)}
+#fa-bean-book .hcase small{font-size:12px;display:block;color:var(--dim);margin-top:1px}
+#fa-bean-book .hcase b{font-size:16px}
+#fa-bean-book .hcase:hover,#fa-bean-book .hcase[aria-pressed=true]{background:var(--pale);border-color:var(--brand);color:var(--brand)}
+#fa-bean-book .hcase[aria-pressed=true] .hcLetter{color:var(--on);background:var(--brand)}
+#fa-bean-book .hbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+#fa-bean-book .hseg,.hsteps{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#fa-bean-book .hopt{font-size:14px;font-weight:600;background:var(--paper);padding:7px 12px;border-radius:20px;color:var(--dim)}
+#fa-bean-book .hopt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#fa-bean-book .hstatus{scroll-margin-top:10px}
+#fa-bean-book .hsteps{margin:15px 22px 14px;gap:7px}
+#fa-bean-book .hstep{min-width:32px;padding:6px 9px;min-height:32px;border:1px solid var(--edge);border-radius:9px;line-height:1.35;font-size:13px;color:var(--dim)}
+#fa-bean-book .hstep.checked{color:var(--brand);background:var(--pale)}
+#fa-bean-book .hstep[aria-pressed=true]{color:var(--brand);font-weight:700;border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+#fa-bean-book .hleft{padding:clamp(14px,2cqw,22px);justify-content:flex-start;gap:13px}
+#fa-bean-book .hleft h3,#fa-bean-book .hguide h3{font-size:19px;font-weight:650;line-height:1.4}
+#fa-bean-book .hleft p,#fa-bean-book .hguide p{font-size:14px;margin-top:5px;line-height:1.65}
+#fa-bean-book .hpaper{background:var(--paper);border-radius:13px;padding:12px 15px;min-width:0;border:1px solid var(--edge)}
+#fa-bean-book .hpaper .row{font-size:14px;gap:10px;padding:6px 0}
+#fa-bean-book .hpaper .row+.row{border-top:1px solid var(--edge)}
+#fa-bean-book .hpaper .row b{text-align:right;font-weight:650}
+#fa-bean-book .hpaper.hsmall .row{font-size:12.5px}
+#fa-bean-book .hline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;color:var(--dim);text-align:center;padding:8px 0}
+#fa-bean-book .hline div{position:relative}
+#fa-bean-book .hline i{display:block;background:var(--brand);border-radius:50%;width:10px;height:10px;margin:8px auto}
+#fa-bean-book .hline i:after{content:"";width:100%;height:2px;background:var(--brand);opacity:.32;position:absolute;left:50%;margin-top:4px}
+#fa-bean-book .hline div:last-child i:after{display:none}
+#fa-bean-book .hline b{color:var(--ink);font-size:13px}
+#fa-bean-book .hdate{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:650;color:var(--brand);padding:3px 0 8px}
+#fa-bean-book .hscroll{max-width:100%;overflow:auto}
+#fa-bean-book .hscroll th{white-space:normal}
+#fa-bean-book .hscroll tbody th{color:var(--ink);font-size:13px;font-weight:500}
+#fa-bean-book .hscroll tbody tr:last-child th{border:0}
+#fa-bean-book .hscroll thead th{font-weight:600;color:var(--brand)}
+#fa-bean-book .hscroll td,#fa-bean-book .hscroll th{padding:7px 3px}
+#fa-bean-book .hscroll tbody tr:hover{background:var(--pale)}
+#fa-bean-book .hfs .hscroll+.hscroll{margin-top:13px;border-top:2px solid var(--edge);padding-top:10px}
+#fa-bean-book .hfs .hscroll table{table-layout:fixed}
+#fa-bean-book .hfs .hscroll th:first-child{width:36%}
+#fa-bean-book .hnum{background:var(--base);border:1px solid var(--edge);border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;gap:8px;font-size:14px;font-weight:550}
+#fa-bean-book .hnum>span+span{flex:1;min-width:130px;display:flex;align-items:center;gap:8px;color:var(--brand)}
+#fa-bean-book .hnum input{background:var(--paper);width:100%;border:1px solid var(--edge2);border-radius:8px;text-align:right;font-size:17px;font-weight:600;padding:7px 9px}
+#fa-bean-book .hnums{display:grid;gap:7px}
+#fa-bean-book .hnum.hbad{border-color:var(--warn);background:var(--warm)}
+#fa-bean-book .herror{font-size:14px;font-weight:600;color:var(--warn)}
+#fa-bean-book .self label{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:14px}
+#fa-bean-book .self input{accent-color:var(--brand);width:17px;height:17px;flex:none}
+#fa-bean-book .hguide{margin:17px 22px 22px;background:var(--tint);border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}
+#fa-bean-book .hguide h2{font-size:22px;line-height:1.38;font-weight:650}
+#fa-bean-book .hguide>p{margin:0;font-size:15px}
+#fa-bean-book .hcolumns,#fa-bean-book .hgraphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+#fa-bean-book .hgraphs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fa-bean-book .hgraph{padding:8px 0;color:var(--brand)}
+#fa-bean-book .hgraph svg{width:100%;height:auto;display:block}
+#fa-bean-book .hgraph figcaption{display:flex;justify-content:space-between;gap:2px;font-size:12px}
+#fa-bean-book .hgraph figcaption b{display:block;font-size:clamp(10px,1.15cqw,13px);color:var(--ink)}
+#fa-bean-book .hgraphs .hgraph figcaption b{font-size:10px}
+#fa-bean-book .hcaption{color:var(--dim)}
+#fa-bean-book .hstage .ask{align-self:start;padding-top:10px}
+@container(max-width:860px){
+ #fa-bean-book .hgraphs{grid-template-columns:minmax(0,1fr)}
+ #fa-bean-book .hgraphs>div{max-width:420px;width:100%;margin:auto}
+ #fa-bean-book .hgraphs .hgraph figcaption b{font-size:12px}
+ #fa-bean-book .hcase{padding:10px;gap:8px}
+ #fa-bean-book .hcase .hcLetter{min-width:28px;height:28px}
+ #fa-bean-book .hcolumns{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:700px){
+ #fa-bean-book .hmenu{padding:0 12px}
+ #fa-bean-book .hcases{gap:5px}
+ #fa-bean-book .hcase{padding:9px 5px;gap:5px;flex-direction:column;align-items:center;text-align:center;border-radius:12px}
+ #fa-bean-book .hcase .hcLetter{min-width:25px;height:25px;font-size:13px}
+ #fa-bean-book .hcase b{font-size:14px}
+ #fa-bean-book .hcase small{font-size:11px}
+ #fa-bean-book .hguide{margin:12px 10px;padding:12px}
+ #fa-bean-book .hguide h2{font-size:19px}
+ #fa-bean-book .hpaper{padding:9px 10px}
+ #fa-bean-book .hpaper .row{font-size:13px;padding:4px 0}
+ #fa-bean-book .hnum{padding:9px}
+ #fa-bean-book .hsteps{gap:5px;margin:12px}
+ #fa-bean-book .hstep{min-height:36px;font-size:12px}
+ #fa-bean-book .hopt{font-size:12px;padding:7px 8px;min-height:36px}
+ #fa-bean-book .hbar{margin:10px 0;gap:4px}
+ #fa-bean-book .hbar .mini{font-size:12px;padding:6px 7px}
+ #fa-bean-book .hseg{gap:1px}
+ #fa-bean-book .hleft{padding:12px;gap:8px}
+ #fa-bean-book .hleft p{font-size:13px}
+ #fa-bean-book .hleft h3{font-size:17px}
+ #fa-bean-book .hstage .ask{padding:0}
+ #fa-bean-book .hscroll td,#fa-bean-book .hscroll th,#fa-bean-book .hscroll tbody th{font-size:12px}
+ #fa-bean-book .hfs .hscroll table{min-width:390px}
+ #fa-bean-book .hscroll .hschedule{min-width:515px}
+ #fa-bean-book .hgraph figcaption b{font-size:11px}
+ #fa-bean-book .hline,#fa-bean-book .hline b{font-size:11px}
+}
+@container(max-width:455px){
+ #fa-bean-book .modes a{font-size:12px;padding:8px 3px}
+ #fa-bean-book .modes a svg{display:none}
+ #fa-bean-book .hbar .tiny{display:none}
+ #fa-bean-book .hstatus .tab{font-size:11px}
+ #fa-bean-book .hbar .mini svg{display:none}
+ #fa-bean-book .hstep{padding:6px 7px}
+ #fa-bean-book .hstage .ask h2{font-size:19px}
+ #fa-bean-book .hgraph figcaption b{font-size:10px}
+ #fa-bean-book .hcase small{font-size:10px}
+}
+:root{color-scheme:light dark;background:#f6f7f2;background:light-dark(#f5f6f1,#151e1d)}
+body{max-width:1100px;margin:0 auto;padding:clamp(6px,2.5vw,32px)}
+@supports not (color:light-dark(black,white)){
+ :root{color-scheme:light}
+ #fa-bean-book{--paper:#fffefb;--base:#f7f7f1;--ink:#173933;--dim:#60736e;--edge:#dce5de;--brand:#116952;--on:#fff;--pale:#e1f3e8;--tint:#e1eeea;--warm:#fdf0d8;--warn:#985518;--accent:#edb66d;--shade:#244f4110;--mint:#c6e4d3;--edge2:#bcd8ca}
+}
+#fa-bean-book .lab{box-shadow:0 8px 36px rgba(35,65,53,.06)}
+#fa-bean-book .top{gap:14px;padding:20px 22px}
+#fa-bean-book .word{font-size:19px}
+#fa-bean-book .top .tiny{margin-top:4px}
+#fa-bean-book .modes{display:flex;gap:3px;padding:4px;border-radius:99px;border:1px solid var(--edge);background:var(--base)}
+#fa-bean-book .modes a{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;border-radius:99px;padding:8px 14px;transition:background-color .14s}
+#fa-bean-book .modes a[aria-current]{background:var(--paper);box-shadow:0 1px 5px var(--shade);color:var(--brand)}
+#fa-bean-book .modes a:hover{color:var(--brand);background:var(--pale)}
+#fa-bean-book .beads{gap:3px}
+#fa-bean-book .casenav{display:flex;gap:6px;flex-wrap:wrap;padding:0 22px 15px}
+#fa-bean-book .casebtn{line-height:1.35;gap:7px;font-weight:600;background:var(--paper);border:1px solid var(--edge);color:var(--dim);font-size:14px;padding:8px 12px;border-radius:11px}
+#fa-bean-book .casebtn span{display:grid;place-content:center;font-size:12px;width:21px;height:21px;border-radius:50%;background:var(--base)}
+#fa-bean-book .casebtn[aria-pressed=true],#fa-bean-book .casebtn:hover{background:var(--pale);color:var(--brand);border-color:var(--brand)}
+#fa-bean-book .casebtn[aria-pressed=true] span{background:var(--brand);color:var(--on)}
+#fa-bean-book .course{justify-content:flex-start;gap:12px;padding:clamp(14px,2cqw,22px)}
+#fa-bean-book .course h3{font-size:20px;line-height:1.4;font-weight:650;letter-spacing:-.25px}
+#fa-bean-book .course .intro{font-size:14px;line-height:1.62;margin-top:4px;color:var(--ink)}
+#fa-bean-book .course .src{display:inline-flex;align-items:center;gap:7px;color:var(--brand);font-weight:600;font-size:13px}
+#fa-bean-book .course .record{padding:9px 14px;overflow:auto}
+#fa-bean-book .course td,#fa-bean-book .course th{padding:6px 2px}
+#fa-bean-book .course td:not(:first-child){font-weight:650}
+#fa-bean-book .course th{white-space:normal;line-height:1.4}
+#fa-bean-book .ledger table{table-layout:fixed;width:100%}
+#fa-bean-book .ledger th:first-child{width:10%}
+#fa-bean-book .ledger th:last-child{width:27%}
+#fa-bean-book .ledger .blank{color:var(--dim)}
+#fa-bean-book .trail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#fa-bean-book .trail>div{border-radius:10px;background:var(--paper);padding:7px 11px;display:flex;flex-flow:column}
+#fa-bean-book .trail span{font-size:12px;color:var(--dim)}
+#fa-bean-book .trail b{font-size:15px;color:var(--brand)}
+#fa-bean-book .spark,#fa-bean-book .bars2,#fa-bean-book .spark-key{display:flex;gap:4px;justify-content:center}
+#fa-bean-book .spark>div{flex:1;text-align:center;color:var(--dim);font-size:12px}
+#fa-bean-book .bars2{align-items:end;height:65px;border-bottom:1px solid var(--edge)}
+#fa-bean-book .bars2 i{width:29%;max-width:19px;border-radius:4px 4px 0 0;background:var(--brand)}
+#fa-bean-book .spark-key{font-size:12px;align-items:center;gap:5px;margin-top:-7px}
+#fa-bean-book .spark-key i{width:10px;height:10px;border-radius:3px;background:var(--brand)}
+#fa-bean-book .bars2 i+i,#fa-bean-book .spark-key i+i{background:light-dark(#d79236,#dfb678)}
+#fa-bean-book .spark-key i+i{margin-left:10px}
+#fa-bean-book .credit{text-align:center;font-size:12px;color:var(--dim);padding:12px 8px}
+#fa-bean-book .entry .neg{font-size:18px;border:1px solid var(--edge);min-width:40px;min-height:40px;border-radius:10px;background:var(--base)}
+#fa-bean-book .entry input{width:0}
+#fa-bean-book .pickgrid.bycase{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}
+#fa-bean-book .bycase .mapitem{align-items:flex-start}
+#fa-bean-book .mapitem small{display:block;font-weight:450;color:var(--dim);font-size:11px}
+#fa-bean-book .caution{font-size:13px;text-align:center;padding:8px;color:var(--warn)}
+@container(max-width:800px){
+ #fa-bean-book .top{padding:15px;gap:12px}
+ #fa-bean-book .modes{width:100%;order:3}
+ #fa-bean-book .modes a{flex:auto;padding:8px 4px}
+ #fa-bean-book .word{font-size:16px}
+ #fa-bean-book .top .tiny{font-size:11.5px}
+ #fa-bean-book .casenav{padding:0 14px 12px;gap:4px}
+ #fa-bean-book .casebtn{flex:auto;font-size:13px;padding:9px 5px;gap:5px}
+ #fa-bean-book .course .record{padding:6px 10px}
+ #fa-bean-book .course td,#fa-bean-book .course th{padding:5px 1px}
+ #fa-bean-book .course h3{font-size:18px}
+ #fa-bean-book .course{gap:9px;padding:13px}
+ #fa-bean-book .course .intro{font-size:13px}
+ #fa-bean-book .beads{gap:2px}
+ #fa-bean-book .casebtn span{width:18px;height:18px;font-size:11px}
+ #fa-bean-book .entry{gap:6px}
+}
+@container(max-width:420px){
+ #fa-bean-book .top{gap:9px;padding:13px 11px}
+ #fa-bean-book .top .logo{display:none}
+ #fa-bean-book .modes a{font-size:13px}
+ #fa-bean-book .summary{font-size:12px}
+ #fa-bean-book .ledger table,#fa-bean-book .ledger th{font-size:11px}
+ #fa-bean-book .casenav{padding:0 10px 10px}
+ #fa-bean-book .casebtn{font-size:12px;min-height:40px;padding:6px 4px}
+ #fa-bean-book .mapitem{padding:8px}
+ #fa-bean-book .course .sheetdata td{font-size:12.5px}
+ #fa-bean-book .trail b{font-size:13px}
+ #fa-bean-book .beads{gap:1.5px}
+}
+@container(max-width:344px){#fa-bean-book .casebtn span{display:none}#fa-bean-book .navs .tab{font-size:10.5px}}
+
+#fb-status,.ask{scroll-margin-top:16px}</style></head><body>
+<div id="fa-bean-book" lang="th">
+
+
+<div class="lab">
+<header class="top">
+<div class="row left"><div class="logo" id="fb-badge"></div><div><h1 class="word" id="fb-brand">BA5300</h1><div class="tiny" id="fb-caption"></div></div></div>
+<nav class="modes" id="fb-mode" aria-label="เลือกชุดโจทย์"></nav>
+<div id="fb-total" class="summary"></div></header>
+<noscript>เปิด JavaScript ในเบราว์เซอร์เพื่อเริ่มฝึกทำโจทย์</noscript>
+<nav class="navs" id="fb-menu" aria-label="เลือกบทฝึก"></nav>
+<div class="status" id="fb-status"></div>
+<div id="fb-board"></div><div class="foot" id="fb-foot"></div>
+<div id="fb-note" role="status" aria-live="polite" style="position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden"></div></div>
+<footer id="fb-credit" class="credit"></footer><div class="caution" id="fb-warn" role="status" hidden>เบราว์เซอร์นี้บันทึกความคืบหน้าไม่ได้ ยังทำโจทย์ในหน้านี้ได้ตามปกติ</div></div>
+<script>
+/*
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+(()=>{
+const data={"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"award":[["path",{"d":"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"}],["circle",{"cx":"12","cy":"8","r":"6"}]],"badge":[["path",{"d":"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"}]],"banknote":[["rect",{"width":"20","height":"12","x":"2","y":"6","rx":"2"}],["circle",{"cx":"12","cy":"12","r":"2"}],["path",{"d":"M6 12h.01M18 12h.01"}]],"bean":[["path",{"d":"M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"}],["path",{"d":"M5.341 10.62a4 4 0 1 0 5.279-5.28"}]],"book-open":[["path",{"d":"M12 7v14"}],["path",{"d":"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"}]],"book-open-check":[["path",{"d":"M12 21V7"}],["path",{"d":"m16 12 2 2 4-4"}],["path",{"d":"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"}]],"calculator":[["rect",{"width":"16","height":"20","x":"4","y":"2","rx":"2"}],["line",{"x1":"8","x2":"16","y1":"6","y2":"6"}],["line",{"x1":"16","x2":"16","y1":"14","y2":"18"}],["path",{"d":"M16 10h.01"}],["path",{"d":"M12 10h.01"}],["path",{"d":"M8 10h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M8 14h.01"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M8 18h.01"}]],"chart-candlestick":[["path",{"d":"M9 5v4"}],["rect",{"width":"4","height":"6","x":"7","y":"9","rx":"1"}],["path",{"d":"M9 15v2"}],["path",{"d":"M17 3v2"}],["rect",{"width":"4","height":"8","x":"15","y":"5","rx":"1"}],["path",{"d":"M17 13v3"}],["path",{"d":"M3 3v16a2 2 0 0 0 2 2h16"}]],"chart-no-axes-combined":[["path",{"d":"M12 16v5"}],["path",{"d":"M16 14v7"}],["path",{"d":"M20 10v11"}],["path",{"d":"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"}],["path",{"d":"M4 18v3"}],["path",{"d":"M8 14v7"}]],"chart-pie":[["path",{"d":"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"}],["path",{"d":"M21.21 15.89A10 10 0 1 1 8 2.83"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"chevron-left":[["path",{"d":"m15 18-6-6 6-6"}]],"circle-alert":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"12","x2":"12","y1":"8","y2":"12"}],["line",{"x1":"12","x2":"12.01","y1":"16","y2":"16"}]],"circle-check":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m9 12 2 2 4-4"}]],"circle-check-big":[["path",{"d":"M21.801 10A10 10 0 1 1 17 3.335"}],["path",{"d":"m9 11 3 3L22 4"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"coffee":[["path",{"d":"M10 2v2"}],["path",{"d":"M14 2v2"}],["path",{"d":"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"}],["path",{"d":"M6 2v2"}]],"construction":[["rect",{"x":"2","y":"6","width":"20","height":"8","rx":"1"}],["path",{"d":"M17 14v7"}],["path",{"d":"M7 14v7"}],["path",{"d":"M17 3v3"}],["path",{"d":"M7 3v3"}],["path",{"d":"M10 14 2.3 6.3"}],["path",{"d":"m14 6 7.7 7.7"}],["path",{"d":"m8 6 8 8"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"cup-soda":[["path",{"d":"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"}],["path",{"d":"M5 8h14"}],["path",{"d":"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"}],["path",{"d":"m12 8 1-6h2"}]],"file-minus":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M9 15h6"}]],"forward":[["path",{"d":"m15 17 5-5-5-5"}],["path",{"d":"M4 18v-2a4 4 0 0 1 4-4h12"}]],"hand-coins":[["path",{"d":"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"}],["path",{"d":"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"}],["path",{"d":"m2 16 6 6"}],["circle",{"cx":"16","cy":"9","r":"2.9"}],["circle",{"cx":"6","cy":"5","r":"3"}]],"landmark":[["path",{"d":"M10 18v-7"}],["path",{"d":"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"}],["path",{"d":"M14 18v-7"}],["path",{"d":"M18 18v-7"}],["path",{"d":"M3 22h18"}],["path",{"d":"M6 18v-7"}]],"languages":[["path",{"d":"m5 8 6 6"}],["path",{"d":"m4 14 6-6 2-3"}],["path",{"d":"M2 5h12"}],["path",{"d":"M7 2h1"}],["path",{"d":"m22 22-5-10-5 10"}],["path",{"d":"M14 18h6"}]],"layout-grid":[["rect",{"width":"7","height":"7","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"14","rx":"1"}],["rect",{"width":"7","height":"7","x":"3","y":"14","rx":"1"}]],"lightbulb":[["path",{"d":"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"}],["path",{"d":"M9 18h6"}],["path",{"d":"M10 22h4"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-plus":[["path",{"d":"M16 5H3"}],["path",{"d":"M11 12H3"}],["path",{"d":"M16 19H3"}],["path",{"d":"M18 9v6"}],["path",{"d":"M21 12h-6"}]],"map":[["path",{"d":"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"}],["path",{"d":"M15 5.764v15"}],["path",{"d":"M9 3.236v15"}]],"menu":[["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]],"move":[["path",{"d":"M12 2v20"}],["path",{"d":"m15 19-3 3-3-3"}],["path",{"d":"m19 9 3 3-3 3"}],["path",{"d":"M2 12h20"}],["path",{"d":"m5 9-3 3 3 3"}],["path",{"d":"m9 5 3-3 3 3"}]],"receipt-text":[["path",{"d":"M13 16H8"}],["path",{"d":"M14 8H8"}],["path",{"d":"M16 12H8"}],["path",{"d":"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"}]],"repeat-2":[["path",{"d":"m2 9 3-3 3 3"}],["path",{"d":"M13 18H7a2 2 0 0 1-2-2V6"}],["path",{"d":"m22 15-3 3-3-3"}],["path",{"d":"M11 6h6a2 2 0 0 1 2 2v10"}]],"rotate-ccw":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}]],"scroll-text":[["path",{"d":"M15 12h-5"}],["path",{"d":"M15 8h-5"}],["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"store":[["path",{"d":"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"}],["path",{"d":"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"}],["path",{"d":"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"}]],"ticket":[["path",{"d":"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"}],["path",{"d":"M13 5v2"}],["path",{"d":"M13 17v2"}],["path",{"d":"M13 11v2"}]],"ticket-percent":[["path",{"d":"M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"}],["path",{"d":"M9 9h.01"}],["path",{"d":"m15 9-6 6"}],["path",{"d":"M15 15h.01"}]],"trophy":[["path",{"d":"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"}],["path",{"d":"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"}],["path",{"d":"M18 9h1.5a1 1 0 0 0 0-5H18"}],["path",{"d":"M4 22h16"}],["path",{"d":"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"}],["path",{"d":"M6 9H4.5a1 1 0 0 1 0-5H6"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"wallet":[["path",{"d":"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"}],["path",{"d":"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]};
+function svg(tag,attrs){
+ const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [name,v] of Object.entries(attrs))item.setAttribute(name,v);
+ return item
+}
+window.lucide={createIcons(){
+ for(const el of document.querySelectorAll('i[data-lucide]')){
+  const name=el.dataset.lucide;
+  if(!data[name])continue;
+  const image=svg('svg',{class:'lucide lucide-'+name,'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round',width:el.getAttribute('width')||17,height:el.getAttribute('height')||17});
+  for(const [tag,attrs] of data[name])image.appendChild(svg(tag,attrs));
+  el.replaceWith(image)
+ }
+}};
+})();
+</script>
+<script>
+if(['class','cafe'].includes(new URLSearchParams(location.search).get('mode'))){
+(()=>{
+'use strict';
+const root=document.getElementById('fa-bean-book');
+const el=x=>root.querySelector('#fb-'+x);
+const sections=['พื้นฐาน','Ratio','Bond','Cash flow','ข้อกา'];
+const icons=['coffee','chart-no-axes-combined','ticket-percent','wallet','list-checks'];
+const icon=(i,n=17)=>'<i data-lucide="'+i+'" width="'+n+'" height="'+n+'" aria-hidden="true"></i>';
+const money=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:3});
+const signed=n=>(n>0?'+':n<0?'−':'')+money(Math.abs(n));
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const Q=(label,q,th,o,a,hint,why,more={})=>({label,q,th,o,a,hint,why,...more});
+const N=(label,q,th,a,unit,hint,why,more={})=>Q(label,q,th,null,a,hint,why,{type:'number',unit,...more});
+const E=(label,q,th,hint,why)=>Q(label,q,th,null,0,hint,why,{type:'essay'});
+
+
+const quizSource=
+[
+  {
+    "ch": 9,
+    "q": "A café owes its staff ฿30,000 in wages. It withholds ฿2,000 for tax. What is the wage expense?",
+    "th": "ร้านกาแฟต้องจ่ายค่าจ้าง 30,000 บาท และหักภาษีไว้ 2,000 บาท ร้านมีค่าใช้จ่ายค่าจ้างเท่าไร",
+    "o": ["฿28,000", "฿30,000", "฿32,000", "฿2,000"],
+    "a": 1,
+    "hint": "แยกค่าจ้างที่พนักงานทำงานแลกมาออกจากยอดที่โอนเข้าบัญชี",
+    "why": "ค่าจ้างเต็มจำนวนคือ 28,000 ที่จ่ายให้พนักงาน บวก 2,000 ที่รอนำส่งภาษี รวม 30,000 บาท"
+  },
+  {
+    "ch": 11,
+    "q": "A company issues a bond with a 6% coupon when investors demand 8%. How will it sell?",
+    "th": "บริษัทออกหุ้นกู้ที่จ่ายดอกเบี้ย 6% ขณะที่ผู้ลงทุนต้องการผลตอบแทน 8% ราคาขายจะเป็นอย่างไร",
+    "o": ["At face value", "At a premium", "At zero value", "At a discount"],
+    "a": 3,
+    "hint": "ถ้าคูปองน้อยกว่าที่ตลาดให้ ผู้ซื้อจะยอมจ่ายราคาเต็มไหม",
+    "why": "คูปอง 6% ต่ำกว่าผลตอบแทนที่ต้องการ 8% ผู้ซื้อจึงจ่ายต่ำกว่าหน้าตั๋วเพื่อรับส่วนต่างเมื่อครบกำหนด"
+  },
+  {
+    "ch": 12,
+    "q": "A company repurchases its own shares for cash. Which two balances fall immediately?",
+    "th": "บริษัทใช้เงินสดซื้อหุ้นของตัวเองคืน ยอดใดลดลงพร้อมกันทันที",
+    "o": ["Cash and equity", "Cash and debt", "Equity and revenue", "Cash and net income"],
+    "a": 0,
+    "hint": "หุ้นซื้อคืนแสดงอยู่ส่วนไหนของงบแสดงฐานะการเงิน",
+    "why": "บริษัทจ่ายเงินสดออกและบันทึกหุ้นซื้อคืนเป็นรายการหักจากส่วนของผู้ถือหุ้น จึงไม่กระทบกำไร"
+  },
+  {
+    "ch": 13,
+    "q": "A firm buys listed shares for short-term trading. Where does an unrealized price gain go?",
+    "th": "บริษัทซื้อหุ้นจดทะเบียนมาเก็งกำไรระยะสั้น สิ้นงวดราคาขึ้นแต่ยังไม่ขาย ต้องบันทึกกำไรส่วนนี้ที่ไหน",
+    "o": ["OCI", "Share capital", "Profit or loss", "Nowhere until sale"],
+    "a": 2,
+    "hint": "คำว่า trading เป็นตัวบอกว่าต้องวัดมูลค่าเงินลงทุนด้วยวิธีใด",
+    "why": "หุ้นที่ซื้อเพื่อค้าอยู่ในกลุ่ม FVTPL จึงบันทึกกำไรจากราคาที่เพิ่มขึ้นในกำไรขาดทุนของงวดแม้ยังไม่ได้ขาย"
+  },
+  {
+    "ch": 14,
+    "q": "A café pays cash for a new espresso machine to use for five years. How is the payment classified?",
+    "th": "ร้านจ่ายเงินสดซื้อเครื่องชงกาแฟไว้ใช้ 5 ปี เงินที่จ่ายอยู่หมวดใด",
+    "o": ["Investing outflow", "Operating outflow", "Financing outflow", "Noncash transaction"],
+    "a": 0,
+    "hint": "แยกของที่ซื้อมาเพื่อขายออกจากอุปกรณ์ที่เก็บไว้ใช้งานหลายปี",
+    "why": "เครื่องชงเป็นสินทรัพย์ใช้ระยะยาว เงินสดที่จ่ายซื้อจึงเป็นกระแสเงินสดออกจากการลงทุน หรือ CFI ติดลบ"
+  },
+  {
+    "ch": 15,
+    "q": "Receivables turnover falls from 10 to 5 times a year. What happens to collection time?",
+    "th": "ลูกหนี้หมุนเวียนลดจาก 10 เหลือ 5 รอบต่อปี ระยะเวลาเฉลี่ยในการเก็บเงินเปลี่ยนอย่างไร",
+    "o": ["It halves", "It stays the same", "It falls by 5 days", "It doubles"],
+    "a": 3,
+    "hint": "ลองแบ่งจำนวนวันในหนึ่งปีออกเป็นรอบเก็บเงิน",
+    "why": "เดิมเก็บเงินใน 365 ÷ 10 = 36.5 วัน ตอนนี้ใช้ 365 ÷ 5 = 73 วัน จึงรอนานสองเท่า"
+  },
+  {
+    "ch": 9,
+    "q": "A store sets aside 3% of ฿80,000 sales for warranties. Repairs use ฿900. With no opening provision, what remains?",
+    "th": "ร้านตั้งประมาณการรับประกัน 3% ของยอดขาย 80,000 บาท ซ่อมไป 900 บาท ถ้าไม่มียอดยกมาต้นงวด จะเหลือหนี้ประมาณการเท่าไร",
+    "o": ["฿900", "฿2,400", "฿1,500", "฿3,300"],
+    "a": 2,
+    "hint": "คำนวณยอดที่ตั้งตอนขายก่อน แล้วดูว่าค่าซ่อมใช้ยอดนั้นไปเท่าไร",
+    "why": "ตั้งประมาณการ 80,000 × 3% = 2,400 บาท แล้วหักค่าซ่อมจริง 900 บาท จึงเหลือ 1,500 บาท"
+  },
+  {
+    "ch": 11,
+    "q": "A ฿50,000 bond pays an 8% annual coupon semiannually. The market rate is 10%. How much cash is paid each time?",
+    "th": "หุ้นกู้หน้าตั๋ว 50,000 บาท คูปอง 8% ต่อปี จ่ายทุกครึ่งปี อัตราตลาด 10% บริษัทจ่ายดอกเบี้ยเป็นเงินสดครั้งละเท่าไร",
+    "o": ["฿2,000", "฿2,500", "฿4,000", "฿5,000"],
+    "a": 0,
+    "hint": "โจทย์ถามเงินสดตามสัญญาต่อครั้ง ลองนับจำนวนครั้งที่จ่ายในหนึ่งปี",
+    "why": "เงินสดคิดตามคูปองบนหน้าตั๋วและจ่ายปีละสองครั้ง จึงเป็น 50,000 × 8% ÷ 2 = 2,000 บาทต่อครั้ง"
+  },
+  {
+    "ch": 12,
+    "q": "A board declares a cash dividend in May, records eligible owners in June and pays in July. When is the liability recognized?",
+    "th": "บริษัทประกาศปันผลเงินสดในเดือนพฤษภาคม กำหนดรายชื่อในเดือนมิถุนายน จ่ายเดือนกรกฎาคม หนี้เงินปันผลเกิดเดือนไหน",
+    "o": ["June", "May", "July", "At year-end"],
+    "a": 1,
+    "hint": "มองหาวันที่บริษัทมีภาระผูกพันต้องจ่ายเงินให้ผู้ถือหุ้น",
+    "why": "การประกาศในเดือนพฤษภาคมทำให้เกิดหนี้ปันผล เดือนมิถุนายนใช้ระบุผู้รับสิทธิ และเดือนกรกฎาคมจึงชำระหนี้"
+  },
+  {
+    "ch": 13,
+    "q": "A firm holds ordinary bonds only to collect principal and interest. The cash flows pass the SPPI test. Which measurement applies if no fair value option is elected?",
+    "th": "บริษัทถือหุ้นกู้เพื่อรับเงินต้นและดอกเบี้ยเท่านั้น ผ่านเกณฑ์ SPPI และไม่ได้เลือกวัดด้วยมูลค่ายุติธรรม ต้องใช้วิธีใด",
+    "o": ["Equity method", "FVTOCI", "FVTPL", "Amortized cost"],
+    "a": 3,
+    "hint": "ดูทั้งชนิดของกระแสเงินสดและแผนว่าจะถือรับเงินหรือขายด้วย",
+    "why": "เมื่อถือเพื่อเก็บเงินตามสัญญาและกระแสเงินสดมีเพียงเงินต้นกับดอกเบี้ย จึงวัดด้วยราคาทุนตัดจำหน่าย"
+  },
+  {
+    "ch": 14,
+    "q": "Net income is ฿100. Depreciation is ฿20 and receivables rose by ฿15. With no other adjustments, what is CFO?",
+    "th": "กำไรสุทธิ 100 บาท ค่าเสื่อมราคา 20 บาท ลูกหนี้เพิ่ม 15 บาท ไม่มีรายการปรับอื่น เงินสดจากการดำเนินงานเป็นเท่าไร",
+    "o": ["฿65", "฿95", "฿105", "฿135"],
+    "a": 2,
+    "hint": "รายการหนึ่งลดกำไรโดยไม่มีเงินออก อีกส่วนเป็นยอดขายที่ยังไม่ได้เงิน",
+    "why": "บวกค่าเสื่อมที่ไม่ได้จ่ายสดและลบลูกหนี้ที่เพิ่มเพราะยังเก็บเงินไม่ได้ จึงได้ 100 + 20 − 15 = 105 บาท"
+  },
+  {
+    "ch": 15,
+    "q": "Current assets are ฿400, including inventory of ฿140 and prepayments of ฿20. Current liabilities are ฿200. What is the quick ratio?",
+    "th": "สินทรัพย์หมุนเวียน 400 บาท รวมสินค้า 140 บาทและค่าใช้จ่ายล่วงหน้า 20 บาท หนี้หมุนเวียน 200 บาท อัตราส่วนสภาพคล่องเร็วเป็นเท่าไร",
+    "o": ["2.00×", "1.20×", "1.30×", "0.80×"],
+    "a": 1,
+    "hint": "ถ้าหนี้ครบกำหนดวันนี้ มีสินทรัพย์ประเภทไหนที่ยังใช้จ่ายหนี้ทันทีไม่ได้",
+    "why": "หักสินค้าและค่าใช้จ่ายล่วงหน้าจากสินทรัพย์หมุนเวียนก่อน จึงได้ (400 − 140 − 20) ÷ 200 = 1.20 เท่า"
+  },
+  {
+    "ch": 9,
+    "q": "A lawsuit may cause a cash payment. The loss is possible but not probable, and the risk is not remote. What should the firm do?",
+    "th": "คดีความอาจทำให้บริษัทต้องจ่ายเงิน โอกาสแพ้ยังไม่ถึงระดับน่าจะเกิด แต่ก็ไม่ได้น้อยมาก บริษัทควรทำอย่างไร",
+    "o": ["Record a provision", "Record an asset", "Ignore the case", "Disclose in notes"],
+    "a": 3,
+    "hint": "แยกระดับความเป็นไปได้ที่ใช้ตั้งหนี้ออกจากระดับที่ควรบอกผู้ใช้งบ",
+    "why": "ความเสี่ยงยังไม่ถึงเกณฑ์ตั้งประมาณการหนี้สิน แต่มีนัยพอให้เปิดเผยหนี้สินที่อาจเกิดขึ้นในหมายเหตุ"
+  },
+  {
+    "ch": 11,
+    "q": "A discount bond opens at ฿96,000. The annual effective rate is 10% and the annual cash coupon is ฿8,000. What is its carrying amount after one year?",
+    "th": "หุ้นกู้มีส่วนลด มูลค่าต้นปี 96,000 บาท อัตราดอกเบี้ยที่แท้จริง 10% ต่อปี จ่ายคูปองปีละครั้ง 8,000 บาท สิ้นปีมูลค่าตามบัญชีเท่าไร",
+    "o": ["฿94,400", "฿96,000", "฿97,600", "฿105,600"],
+    "a": 2,
+    "hint": "คำนวณดอกเบี้ยตามบัญชีจากยอดต้นปี แล้วเทียบกับเงินสดที่จ่ายจริง",
+    "why": "ดอกเบี้ยตามบัญชี 96,000 × 10% = 9,600 สูงกว่าคูปอง 1,600 จึงเพิ่มยอดหนี้เป็น 96,000 + 1,600 = 97,600 บาท"
+  },
+  {
+    "ch": 12,
+    "q": "A company issues 2,000 shares with a ฿5 par value for ฿12 each. How much is credited to share premium?",
+    "th": "บริษัทออกหุ้น 2,000 หุ้น มูลค่าพาร์หุ้นละ 5 บาท ขายหุ้นละ 12 บาท ต้องบันทึกส่วนเกินมูลค่าหุ้นเท่าไร",
+    "o": ["฿10,000", "฿14,000", "฿24,000", "฿34,000"],
+    "a": 1,
+    "hint": "ดูว่าเงินที่ได้ต่อหุ้นเกินกว่าราคาพาร์เท่าไร",
+    "why": "ส่วนที่เกินพาร์คือ 12 − 5 = 7 บาทต่อหุ้น คูณ 2,000 หุ้น จึงได้ส่วนเกินมูลค่าหุ้น 14,000 บาท"
+  },
+  {
+    "ch": 13,
+    "q": "An investor owns 25% of an associate. The associate earns ฿40,000 and pays ฿16,000 in total dividends. Under the equity method, how much does the investment increase?",
+    "th": "ผู้ลงทุนถือหุ้นบริษัทร่วม 25% บริษัทร่วมมีกำไร 40,000 บาท และจ่ายปันผลรวม 16,000 บาท ตามวิธีส่วนได้เสีย เงินลงทุนเพิ่มสุทธิเท่าไร",
+    "o": ["฿6,000", "฿10,000", "฿4,000", "฿14,000"],
+    "a": 0,
+    "hint": "คิดเฉพาะสัดส่วนที่ถือหุ้น และแยกกำไรที่ได้รับส่วนแบ่งออกจากเงินที่จ่ายคืนมาแล้ว",
+    "why": "รับรู้ส่วนแบ่งกำไร 25% × 40,000 = 10,000 แล้วหักส่วนแบ่งปันผล 25% × 16,000 = 4,000 เงินลงทุนจึงเพิ่มสุทธิ 6,000 บาท"
+  },
+  {
+    "ch": 14,
+    "q": "Equipment worth ฿40 on the books sells for ฿55 cash. Under the indirect method, what are the CFO adjustment and CFI receipt?",
+    "th": "ขายอุปกรณ์มูลค่าตามบัญชี 40 บาท รับเงินสด 55 บาท วิธีทางอ้อมต้องปรับ CFO และแสดงเงินรับใน CFI เท่าไร",
+    "o": ["CFO +15, CFI +55", "CFO −15, CFI +55", "CFO −55, CFI +15", "CFO −15, CFI +40"],
+    "a": 1,
+    "hint": "กำไรที่รวมอยู่ในกำไรสุทธิกับเงินที่ผู้ซื้อจ่ายให้เป็นคนละจำนวนกัน",
+    "why": "ตัดกำไรขาย 55 − 40 = 15 บาทออกจาก CFO แล้วบันทึกเงินรับเต็ม 55 บาทใน CFI"
+  },
+  {
+    "ch": 15,
+    "q": "A firm has only common shares. Net margin stays at 5% and asset turnover at 2×. Its equity multiplier rises from 2× to 3×. What happens to ROE?",
+    "th": "บริษัทมีแต่หุ้นสามัญ กำไรสุทธิคิดเป็น 5% ของยอดขาย สินทรัพย์หมุน 2 รอบเท่าเดิม แต่ตัวคูณทุนเพิ่มจาก 2 เป็น 3 เท่า ROE เปลี่ยนอย่างไร",
+    "o": ["10% → 15%", "20% → 20%", "20% → 30%", "20% → 25%"],
+    "a": 2,
+    "hint": "ใช้ DuPont โดยคงสองปัจจัยแรกแล้วเปลี่ยนเฉพาะตัวคูณทุน",
+    "why": "ROE เดิม 5% × 2 × 2 = 20% และใหม่ 5% × 2 × 3 = 30% จึงสูงขึ้นจากการใช้หนี้เมื่อเทียบกับทุนที่มากขึ้น"
+  }
+]
+;
+const topics={9:'ค่าใช้จ่ายและภาระผูกพัน',11:'หนี้สินระยะยาว',12:'ส่วนของผู้ถือหุ้น',13:'เงินลงทุน',14:'งบกระแสเงินสด',15:'วิเคราะห์งบการเงิน'};
+const chapterIcons={9:'clipboard-list',11:'landmark',12:'users',13:'chart-candlestick',14:'wallet',15:'chart-no-axes-combined'};
+const warm=[
+Q('ขายกาแฟให้ลูกค้าองค์กร','How much gross profit did the café earn?','ร้านส่งกาแฟครบแล้ว ได้กำไรขั้นต้นกี่บาท',['฿300','฿480','฿900','฿1,200'],1,'ลองหักต้นทุนกาแฟทุกแก้วที่ส่งมอบจากยอดขายเต็มบิล','ส่งครบ 12 แก้ว รับรู้ยอดขาย 1,200 หักต้นทุน 720 เหลือกำไรขั้นต้น 480 บาท',{type:'drag',mist:['300 คือเงินที่ลูกค้าจ่ายวันนี้ ลองคิดจากกาแฟที่ส่งครบทั้งบิล',null,'900 คือยอดที่ยังรอรับจากลูกค้า ลองหาต้นทุนสินค้าที่ขายไป','1,200 เป็นยอดขาย ต้องหักต้นทุนของกาแฟที่ส่งไปด้วย']}),
+Q('ลูกค้ายังติดเงินร้านเท่าไร','What is the new accounts receivable balance?','บิลนี้ทำให้เกิดลูกหนี้การค้ากี่บาท',['฿480','฿720','฿900','฿1,200'],2,'เอายอดที่ลูกค้าต้องจ่ายทั้งบิล หักส่วนที่จ่ายไปแล้ว','ร้านส่งของ 1,200 บาท รับแล้ว 300 บาท จึงยังมีสิทธิเรียกเก็บอีก 900 บาท',{type:'drag'}),
+Q('เงินที่เข้าร้านจริง','How much cash did the customer pay today?','วันนี้ลูกค้าจ่ายเงินสดให้ร้านกี่บาท',['฿300','฿480','฿900','฿1,200'],0,'ดูเวลารับเงิน คำว่า today ไม่รวมส่วนที่จะจ่ายเดือนหน้า','เงินสดเข้าวันนี้ 300 บาท ส่วนอีก 900 ยังเป็นลูกหนี้ แม้รับรู้ยอดขายแล้ว 1,200 บาท',{type:'drag'}),
+Q('เมื่อเก็บเงินครบ','The customer pays the balance next month. What changes?','เดือนหน้าลูกค้าจ่ายส่วนที่เหลือครบ รายการใดเปลี่ยนไป',['เงินสดเพิ่ม ยอดขายเพิ่ม','เงินสดเพิ่ม ลูกหนี้ลด','เงินสดลด ลูกหนี้เพิ่ม','ต้นทุนขายลด กำไรเพิ่ม'],1,'รายได้เกิดตอนส่งของแล้ว เดือนนี้เราแค่เปลี่ยนสิทธิเรียกเก็บให้เป็นเงินสด','เงินสดเพิ่ม 900 ลูกหนี้ลด 900 ไม่มียอดขายซ้ำ กำไรของบิลนี้จึงยังเท่าเดิม')
+];
+const ratios=[
+N('แนวโน้มยอดขาย','By what percentage did sales grow from Year 1 to Year 3?','ยอดขายปี 3 เพิ่มขึ้นกี่เปอร์เซ็นต์จากปี 1',50,'%','หาส่วนที่เพิ่ม แล้วเทียบกับยอดขายปีเริ่มต้น','ยอดขายเพิ่ม 500 จากฐาน 1,000 เท่ากับ 50% ถ้าตอบ 150% นั่นคือดัชนีปีฐาน',{traps:{150:'150% คือขนาดยอดขายปัจจุบันเทียบฐาน คำถามต้องการเฉพาะส่วนที่เพิ่ม',500:'500 คือผลต่างเป็นจำนวนเงิน ต้องเทียบกับฐานปีแรกก่อน'}}),
+N('กำไรต่อยอดขาย','What was the Year 3 net profit margin?','ยอดขายปี 3 ทุก 100 บาท เหลือกำไรสุทธิกี่บาท',6,'%','ใช้กำไรสุทธิและยอดขายปีเดียวกัน ในช่องนี้ให้ตอบเป็นเปอร์เซ็นต์','90 ÷ 1,500 × 100 = 6% เทียบกับปีแรกที่ได้ 10% จึงลดลง 4 จุดเปอร์เซ็นต์',{traps:{'0.06':'0.06 เป็นสัดส่วนทศนิยม ลองเปลี่ยนเป็นเปอร์เซ็นต์'}}),
+N('จ่ายหนี้ระยะสั้น','Calculate the Year 3 current ratio.','ปี 3 มีสินทรัพย์หมุนเวียนกี่บาทต่อหนี้หมุนเวียน 1 บาท',1.6,'เท่า','ใช้งบปี 3 หารสินทรัพย์หมุนเวียนทั้งหมดด้วยหนี้สินหมุนเวียน','480 ÷ 300 = 1.60 เท่า ต่ำกว่าปีแรกที่มี 2.00 เท่า'),
+N('ลองตัดสต๊อกออก','What is the Year 3 quick ratio?','ถ้าหักสต๊อกและค่าใช้จ่ายจ่ายล่วงหน้าออก ปี 3 จะมี Quick ratio เท่าไร',.7,'เท่า','สินค้าและจ่ายล่วงหน้าอยู่ในยอดสินทรัพย์หมุนเวียนแล้ว หักออกก่อนหารด้วยหนี้หมุนเวียน','(480 − 240 − 30) ÷ 300 = 0.70 เท่า สินทรัพย์ที่เปลี่ยนเป็นเงินได้เร็วมีน้อยกว่าหนี้ระยะสั้น',{traps:{'0.8':'หักสต๊อกแล้ว อย่าลืมว่าค่าใช้จ่ายล่วงหน้าก็นำมาจ่ายหนี้ไม่ได้','1.6':'นี่คือ Current ratio ลองหักสินทรัพย์ที่ยังใช้จ่ายหนี้ไม่ได้สองรายการ'}}),
+N('กำไรเป็นเงินสดแค่ไหน','Calculate operating cash flow divided by net income for Year 3.','ปี 3 มีกระแสเงินสดจากการดำเนินงานกี่บาทต่อกำไรสุทธิ 1 บาท',.5,'เท่า','เทียบเงินสดจากงานหลักกับกำไรสุทธิ ห้ามใช้ยอดขายเป็นตัวหาร','45 ÷ 90 = 0.50 เท่า ลดจาก 1.20 เท่าในปีแรก ควรตรวจว่ามีเงินค้างอยู่ในลูกหนี้และสินค้ามากขึ้นหรือไม่'),
+N('ความเสี่ยงจากการกู้','How many times did Year 3 EBIT cover interest expense?','ปี 3 กำไรก่อนดอกเบี้ยและภาษีครอบคลุมดอกเบี้ยจ่ายกี่เท่า',4,'เท่า','ดู EBIT ว่ามากพอจะจ่ายดอกเบี้ยในปีนั้นได้กี่ครั้ง','160 ÷ 40 = 4 เท่า จาก 8 เท่าในปีแรก กำไรก่อนดอกเบี้ยและภาษีคงเดิมแต่ดอกเบี้ยเพิ่มเป็นสองเท่า'),
+Q('อ่านสองตัวเลขพร้อมกัน','Which conclusion is best supported by the figures?','ข้อสรุปใดมีตัวเลขรองรับชัดที่สุด',['ยอดขายโตจึงมีเงินสดเพิ่ม','สภาพคล่องดีขึ้นเพราะมีสต๊อกมาก','ขายได้มากขึ้น แต่กำไรต่อยอดขายลดลง','บริษัทกำลังจะผิดนัดชำระหนี้แน่นอน'],2,'เปรียบเทียบปี 1 กับปี 3 แล้วแยกข้อเท็จจริงออกจากสิ่งที่ยังต้องตรวจสอบ','ยอดขายโต 50% ขณะที่อัตรากำไรสุทธิลดจาก 10% เหลือ 6% ข้อมูลเพียงเท่านี้ยังยืนยันการผิดนัดไม่ได้'),
+E('ฝึกเขียนพรรณนา','What should the owner investigate first, and why?','ลองเขียน 2–3 ประโยค เชื่อมยอดขาย กำไร และเงินสด แล้วเสนอสิ่งที่ควรตรวจ','ใช้ตัวเลขอย่างน้อย 2 ตัว บอกผลกระทบ แล้วปิดด้วยสิ่งที่ควรตรวจสอบ','ยอดขายโต 50% แต่อัตรากำไรสุทธิลดจาก 10% เหลือ 6% และเงินสดจากงานหลักต่อกำไรลดจาก 1.20 เหลือ 0.50 เท่า ร้านจึงควรตรวจต้นทุนต่อแก้วและสินค้าที่หมุนช้า เพื่อหาสาเหตุที่ยอดขายโตแต่เงินสดลดลง')
+];
+const bonds=[
+Q('ราคาหุ้นกู้','How was this bond issued?','บริษัทออกหุ้นกู้ด้วยราคาลักษณะใด',['At par','At a premium','At a discount'],2,'เทียบเงินที่บริษัทได้รับวันนี้กับเงินต้นที่ต้องคืนครบกำหนด','คูปอง 12% ต่ำกว่าอัตราตลาด 14% ผู้ลงทุนจึงจ่าย 89,406 เพื่อรับเงินต้น 100,000 ในอนาคต'),
+N('จำนวนงวด','How many coupon payments are there in total?','ตลอดอายุหุ้นกู้จะจ่ายดอกเบี้ยทั้งหมดกี่งวด',20,'งวด','Semiannual หมายถึงทุกครึ่งปี ลองนับว่าหนึ่งปีมีกี่งวด','10 ปี × ปีละ 2 ครั้ง = 20 งวด'),
+N('งวด 1 · เงินสด','How much cash interest is paid every six months?','บริษัทจ่ายดอกเบี้ยเป็นเงินสดทุกครึ่งปีครั้งละเท่าไร',6000,'บาท','ใช้หน้าตั๋วและอัตราคูปองตามสัญญา แบ่งตามจำนวนครั้งที่จ่ายในหนึ่งปี','100,000 × 12% ÷ 2 = 6,000 บาททุกครึ่งปี',{traps:{12000:'นี่คือเงินสดทั้งปี แต่บริษัทจ่ายปีละ 2 ครั้ง',7000:'เงินสดตามสัญญาใช้อัตราคูปอง อัตราตลาดใช้คำนวณดอกเบี้ยตามบัญชี'}}),
+N('งวด 1 · ค่าใช้จ่าย','Find the first interest expense using the effective rate.','ดอกเบี้ยจ่ายทางบัญชีงวดแรกเท่าไร ปัดเป็นบาทเต็ม',6258,'บาท','เริ่มจากยอดหนี้ตามบัญชีวันออก คูณอัตราตลาดสำหรับครึ่งปี','89,406 × 7% = 6,258.42 ปัดเป็น 6,258 บาท',{round:true,traps:{6000:'นี่เป็นคูปองเงินสด ลองใช้ราคาออกและอัตราตลาดต่องวด',7000:'เมื่อขายต่ำกว่าพาร์ ยอดหนี้เริ่มต้นคือเงินที่รับจริง'}}),
+N('งวด 1 · ตัดส่วนลด','How much discount is amortized in period 1?','งวดแรกตัดส่วนลดของหุ้นกู้เท่าไร',258,'บาท','หาส่วนต่างระหว่างดอกเบี้ยตามบัญชีกับเงินสดที่จ่าย ใช้ยอดปัดเต็มบาท','6,258 − 6,000 = 258 บาท เป็นดอกเบี้ยที่รับรู้เพิ่มโดยยังไม่มีเงินออกเพิ่ม'),
+N('งวด 1 · ยอดยกไป','What is the carrying amount after the first period?','หนี้ตามบัญชีหลังงวดแรกเป็นเท่าไร',89664,'บาท','หุ้นกู้มีส่วนลด หนี้ตามบัญชีจะค่อย ๆ ขยับขึ้นหาหน้าตั๋ว','89,406 + 258 = 89,664 บาท ใช้ยอดนี้เป็นฐานงวดถัดไป',{traps:{89148:'เมื่อส่วนลดคงเหลือน้อยลง ยอดหนี้สุทธิจะเพิ่มขึ้น'}}),
+N('งวด 2 · เปลี่ยนฐาน','Find the second interest expense. Round to the nearest baht.','ดอกเบี้ยจ่ายตามบัญชีงวดที่ 2 เป็นเท่าไร ปัดเป็นบาทเต็ม',6276,'บาท','ใช้อัตราตลาดครึ่งปีเท่าเดิม แต่ยอดต้นงวดเปลี่ยนไปแล้ว','89,664 × 7% = 6,276.48 ปัดเป็น 6,276 บาท ตัดส่วนลดอีก 276 บาท หนี้เพิ่มเป็น 89,940 บาท',{round:true,traps:{6258:'งวดสองใช้ยอดปลายงวดแรกเป็นฐานแทนราคาออก'}}),
+N('ลองเปลี่ยนวิธี','Using straight-line amortization, how much discount is amortized each period?','ถ้าใช้วิธีเส้นตรง จะตัดส่วนลดงวดละเท่าไร ตอบทศนิยม 2 ตำแหน่ง',529.7,'บาท','นำส่วนลดทั้งหมดเฉลี่ยให้เท่ากันทุกงวด','(100,000 − 89,406) ÷ 20 = 529.70 บาทต่อครั้ง จึงมีดอกเบี้ยจ่าย 6,529.70 บาทต่องวด'),
+E('อธิบายด้วยคำพูดของตัวเอง','Why does the liability rise even though the company pays interest?','ลองอธิบายว่าทำไมจ่ายดอกเบี้ยแล้วหนี้กลับเพิ่ม','เทียบสิ่งที่ได้รับวันแรกกับสิ่งที่ต้องคืน แล้วแยกดอกเบี้ยตามบัญชีจากดอกเบี้ยเงินสด','บริษัทได้เงินเพียง 89,406 บาท แต่ต้องคืน 100,000 บาท ส่วนต่าง 10,594 บาทเป็นต้นทุนกู้ยืมที่ทยอยรับรู้ งวดแรกค่าใช้จ่าย 6,258 สูงกว่าเงินสดจ่าย 6,000 อยู่ 258 บาท ยอดหนี้จึงเพิ่มเป็น 89,664 บาท')
+];
+const flows=[
+['Collected cash from customers','เก็บเงินสดจากลูกค้า',1200,0,'คิดถึงรายรับจากการขายกาแฟตามปกติ','เงินจากลูกค้าเป็นรายรับของงานหลัก จึงบวก 1,200 ใน CFO','cup-soda'],
+['Bought coffee beans for cash','จ่ายเงินสดซื้อเมล็ดกาแฟ',-460,0,'เมล็ดกาแฟจะถูกใช้ทำสินค้าที่ขายทุกวัน','วัตถุดิบเป็นส่วนของงานหลัก จึงลบ 460 จาก CFO','bean'],
+['Bought an espresso machine for cash','จ่ายเงินซื้อเครื่องชงกาแฟ',-900,1,'เครื่องนี้ใช้ชงกาแฟได้หลายปี','ซื้อสินทรัพย์ระยะยาวด้วยเงินสด จึงลบ 900 จาก CFI','coffee'],
+['Received a bank loan','ได้รับเงินกู้จากธนาคาร',500,2,'คิดว่าได้มาจากรายได้ของร้านหรือแหล่งทุน','เงินต้นที่กู้เข้ามาเพิ่มเงินสดและหนี้สิน จึงบวก 500 ใน CFF','landmark'],
+['Issued a note for a new freezer','ซื้อเครื่องแช่โดยออกตั๋วสัญญาใช้เงินทั้งจำนวน',300,3,'วันนี้ร้านจ่ายเงินสดให้ผู้ขายหรือยัง','การออกตั๋วแทนเงินสดทั้งจำนวนเป็นรายการไม่ใช้เงินสด ให้เปิดเผยแยก','scroll-text'],
+['Sold a grinder for cash (book value ฿90)','ขายเครื่องบดรับเงินสด มูลค่าตามบัญชี 90 บาท',120,1,'แยกราคาที่รับจริงออกจากกำไรที่เกิดจากการขาย','กำไรขาย 30 บาท แต่เงินที่เข้าร้านจากการขายเครื่องบดคือ 120 บาท จึงลงเต็มจำนวนใน CFI','banknote'],
+['Repaid loan principal','ชำระคืนเงินต้นกู้',-140,2,'กำลังคืนเงินให้คนที่เคยให้ทุนร้าน','เงินต้นที่คืนธนาคารเป็นกระแสเงินสดออกจากการจัดหาเงิน 140 บาท','hand-coins'],
+['Paid wages in cash','จ่ายค่าจ้างพนักงานเป็นเงินสด',-220,0,'ค่าจ้างช่วยให้ร้านเปิดขายได้ทุกวัน','ค่าแรงเป็นเงินสดออกจากงานหลัก จึงลบ 220 จาก CFO','users']
+];
+const cash=flows.map((f,i)=>Q('จัดหมวดเงินสด','Where does this transaction belong?','รายการนี้อยู่ในกิจกรรมใด',['CFO · ดำเนินงาน','CFI · ลงทุน','CFF · จัดหาเงิน','ไม่ใช้เงินสด'],f[3],f[4],f[5],{type:'sort'}));
+cash.push(
+N('ตรวจเงินหน้าร้าน','What is the closing cash balance?','ร้านมีเงินสดปลายงวดเหลือเท่าไร',400,'บาท','รวมยอดเงินสดสุทธิทั้งสามหมวดกับเงินสดต้นงวด อย่านับตั๋วสัญญาใช้เงิน','เงินต้นงวด 300 + CFO 520 − CFI ที่จ่ายสุทธิ 780 + CFF 360 = 400 บาท',{traps:{100:'100 บาทเป็นยอดเพิ่มสุทธิ ยังต้องรวมเงินสดที่มีอยู่ต้นงวด'}}),
+Q('วิธีทางอ้อม · ขายเครื่องบด','How should you adjust net income for the grinder sale?','ขายเครื่องบดได้เงิน 120 ต้นทุนตามบัญชี 90 ต้องปรับกำไรสุทธิอย่างไรเพื่อหา CFO',['บวก 30','ลบ 30','บวก 120','ลบ 120'],1,'เงินสดรับจากการขายอยู่ใน CFI แล้ว ส่วนไหนที่ปนอยู่ในกำไรสุทธิ','กำไรขาย 120 − 90 = 30 อยู่ในกำไรสุทธิแล้ว ต้องหักกลับออกจาก CFO'),
+N('เช็ก CFO อีกวิธี','Calculate operating cash flow using the indirect method.','เริ่มจากกำไรสุทธิ ปรับรายการในบัตรให้เป็นเงินสดจากการดำเนินงาน',520,'บาท','บวกค่าเสื่อม หักกำไรขาย ลูกหนี้เพิ่มให้ลบ ส่วนเจ้าหนี้เพิ่มให้บวก','กำไร 530 + ค่าเสื่อม 60 − กำไรขาย 30 − ลูกหนี้เพิ่ม 80 + เจ้าหนี้เพิ่ม 40 = 520 ตรงกับทางตรง'),
+E('ที่มาของเงินสด','Did the café fund all net investment from operations?','เงินที่ร้านทำได้จากงานหลักเพียงพอกับการลงทุนสุทธิไหม','เทียบ CFO กับจำนวนเงินลงทุนที่จ่ายสุทธิ แล้วดูว่าเงินส่วนขาดมาจากไหน','งานหลักสร้างเงินสด 520 บาท ลงทุนสุทธิ 780 บาท จึงขาด 260 บาท กิจกรรมจัดหาเงินนำเงินเข้าสุทธิ 360 บาท ช่วยเติมส่วนขาดและทำให้เงินสดเพิ่ม 100 บาท')
+);
+const tests=quizSource.map((d,i)=>({...d,label:'บท '+d.ch+' · '+topics[d.ch]}));
+const courseData={"ratio":[{"title":"A กับ B ใครเหลือกำไรมากกว่า","ref":"บท 15 · หน้า 50","intro":"เทียบทุกอย่างต่อยอดขาย 100 บาท ทั้งสองบริษัทเสียภาษี 30% ของกำไรก่อนภาษี","head":["บาทต่อยอดขาย 100 บาท","A","B"],"rows":[["Sales · ยอดขาย","100","100"],["COGS · ต้นทุนขาย","65","60"],["Selling · ค่าใช้จ่ายขาย","15","20"],["Admin · ค่าบริหาร","10","10"],["Interest · ดอกเบี้ย","3","0"]],"steps":[{"q":"What is B’s gross profit margin?","th":"B ขายได้ 100 บาท หักเฉพาะต้นทุนขายแล้วเหลือกำไรขั้นต้นกี่เปอร์เซ็นต์","a":40,"unit":"%","hint":"กำไรขั้นต้น = ยอดขาย − ต้นทุนขาย แล้วหารด้วยยอดขาย คูณ 100","why":"B เหลือ 100 − 60 = 40 บาทต่อยอดขาย 100 บาท จึงมีกำไรขั้นต้น 40% ส่วน A เหลือ 35%"},{"q":"What is B’s EBIT margin?","th":"หลังหักค่าใช้จ่ายขายและบริหาร B เหลือกำไรก่อนดอกเบี้ยและภาษีกี่เปอร์เซ็นต์ของยอดขาย","a":10,"unit":"%","hint":"เริ่มจากกำไรขั้นต้น หักค่าใช้จ่ายขายและค่าบริหาร เก็บดอกเบี้ยไว้ขั้นถัดไป","why":"B เหลือ 40 − 20 − 10 = 10% ส่วน A เหลือ 35 − 15 − 10 = 10% เช่นกัน ค่าใช้จ่ายขายของ B ที่สูงกว่าหักล้างข้อได้เปรียบด้านต้นทุนขายพอดี"},{"q":"What is A’s net profit margin after tax?","th":"หักดอกเบี้ยและภาษีแล้ว A เหลือกำไรสุทธิกี่เปอร์เซ็นต์ของยอดขาย","a":4.9,"unit":"%","hint":"หักดอกเบี้ยของ A ออกจาก EBIT ก่อน แล้วคูณกำไรก่อนภาษีด้วย 1 − 0.30","why":"A มีกำไรก่อนภาษี 10 − 3 = 7 บาท เสียภาษี 7 × 30% = 2.10 บาท จึงเหลือ 4.90 บาทต่อยอดขาย 100 บาท"},{"q":"By how many percentage points does B’s net margin exceed A’s?","th":"อัตรากำไรสุทธิของ B สูงกว่า A กี่จุดเปอร์เซ็นต์","a":2.1,"unit":"จุดเปอร์เซ็นต์","hint":"คำนวณกำไรสุทธิของ B ก่อน จากนั้นนำอัตราของ B ลบอัตราของ A โดยตรง","why":"B ไม่มีดอกเบี้ย จึงเหลือ 10 × 0.70 = 7% เทียบกับ A ที่ 4.9% ต่างกัน 7 − 4.9 = 2.1 จุดเปอร์เซ็นต์"},{"type":"essay","q":"Explain why B earns more per 100 of sales despite having the same EBIT margin as A.","th":"เขียนเปรียบเทียบตั้งแต่ต้นทุนขายจนถึงกำไรสุทธิ ทำไม B จึงเหลือมากกว่า ทั้งที่ EBIT เท่ากันเมื่อคิดต่อยอดขาย 100 บาท","hint":"เล่าทีละช่วงว่าต้นทุนขายต่างกันเท่าไร ค่าใช้จ่ายใดทำให้กำไรกลับมาเท่ากัน และรายการใดทำให้ผลสุทธิต่างกัน","why":"B มีต้นทุนขายต่ำกว่า A จึงมีอัตรากำไรขั้นต้น 40% เทียบกับ 35% แต่ B ใช้จ่ายด้านการขายมากกว่า 5 บาทต่อยอดขาย 100 บาท ทำให้ทั้งคู่เหลือ EBIT เท่ากันที่ 10% หลังจากนั้น A มีดอกเบี้ย 3 บาท ขณะที่ B ไม่มี เมื่อเสียภาษีในอัตราเดียวกัน B จึงเหลือกำไรสุทธิ 7% สูงกว่า A ที่ 4.9% อยู่ 2.1 จุดเปอร์เซ็นต์"}]},{"title":"ASUS · อ่านแนวโน้ม 5 ปี","ref":"บท 15 · หน้า 13, 16","intro":"หน่วยล้านดอลลาร์ไต้หวัน (NT$) ใช้ปี 2019 เป็นปีฐาน และปัดคำตอบสุดท้าย 2 ตำแหน่ง ยอดขายปี 2023 ในหน้านี้ใช้ 395,848 ตามหน้า 16","head":["ปี","Net sales · ยอดขาย","COGS · ต้นทุนขาย"],"rows":[["2019","274,304","252,686"],["2020","328,664","299,828"],["2021","457,321","404,446"],["2022","413,208","390,537"],["2023","395,848","366,983"]],"steps":[{"q":"Calculate gross profit for 2023.","th":"ปี 2023 ขายสินค้าแล้วเหลือกำไรขั้นต้นกี่ล้าน NT$","a":28865,"unit":"ล้าน NT$","hint":"เลือกข้อมูลแถว 2023 แล้วหักต้นทุนขายออกจากยอดขาย","why":"395,848 − 366,983 = 28,865 ล้าน NT$ เป็นกำไรที่เหลือก่อนหักค่าใช้จ่ายขายและบริหาร"},{"q":"What is the 2023 sales trend percentage if 2019 equals 100%?","th":"ถ้ากำหนดยอดขายปี 2019 เป็น 100% ยอดขายปี 2023 คิดเป็นกี่เปอร์เซ็นต์ของปีฐาน","a":144.31,"unit":"%","hint":"ดัชนีแนวโน้ม = ยอดขายปีที่สนใจ ÷ ยอดขายปีฐาน × 100","why":"395,848 ÷ 274,304 × 100 = 144.31% หมายถึงยอดขายสูงกว่าปีฐาน 44.31% ชีทปัดดัชนีเป็นจำนวนเต็ม 144%"},{"q":"In which year was gross profit highest?","th":"เมื่อเทียบทั้ง 5 ปี กำไรขั้นต้นสูงที่สุดในปีใด","o":["2020","2021","2022","2023"],"a":1,"hint":"เทียบผลต่างระหว่างยอดขายกับต้นทุนขายของแต่ละปี","why":"ปี 2021 มีกำไรขั้นต้น 457,321 − 404,446 = 52,875 ล้าน NT$ สูงสุดในช่วงนี้ อีกสี่ปีมีกำไรขั้นต้นต่ำกว่า 30,000 ล้าน NT$ ทุกปี"},{"q":"What was the percentage change in sales from 2022 to 2023?","th":"ยอดขายปี 2023 เปลี่ยนจากปี 2022 กี่เปอร์เซ็นต์ ถ้าลดลงให้ใส่เครื่องหมายลบ","a":-4.2,"unit":"%","hint":"เมื่อเทียบปีก่อน ให้ใช้ (ยอดปีล่าสุด − ยอดปีก่อน) ÷ ยอดปีก่อน × 100","why":"(395,848 − 413,208) ÷ 413,208 × 100 = −4.20% ยอดขายยังสูงกว่าปีฐาน 2019 แต่ลดลงเมื่อเทียบกับปี 2022"},{"q":"What was the percentage change in gross profit from 2022 to 2023?","th":"ปี 2023 กำไรขั้นต้นเปลี่ยนจากปี 2022 กี่เปอร์เซ็นต์","a":27.32,"unit":"%","hint":"หากำไรขั้นต้นปี 2022 ก่อน แล้วใช้เป็นตัวหารของส่วนต่างกำไรสองปี","why":"กำไรขั้นต้นปี 2022 = 413,208 − 390,537 = 22,671 ดังนั้น (28,865 − 22,671) ÷ 22,671 × 100 = 27.32% กำไรขั้นต้นเพิ่มขึ้นแม้ยอดขายลดลง"},{"type":"essay","q":"Describe the five-year trend and explain how gross profit rose in 2023 while sales fell.","th":"สรุปภาพตั้งแต่ปีฐานถึงปีล่าสุด แล้วอธิบายว่าทำไมปี 2023 ยอดขายลดลงแต่กำไรขั้นต้นเพิ่มขึ้น","hint":"เริ่มจากปี 2019 ระบุปีที่ถึงจุดสูงสุด แล้วเทียบว่ายอดขายกับต้นทุนขายปีล่าสุดลดลงอย่างละกี่ล้าน","why":"ยอดขายและกำไรขั้นต้นของ ASUS เพิ่มขึ้นจากปี 2019 จนสูงสุดในปี 2021 แล้วลดลงในปี 2022 แม้ยอดขายปี 2023 ยังสูงกว่าปีฐาน 44.31% แต่ลดลงจากปีก่อน 17,360 ล้าน NT$ ขณะที่ต้นทุนขายลดลงมากกว่าถึง 23,554 ล้าน NT$ กำไรขั้นต้นจึงฟื้นขึ้น 6,194 ล้าน NT$ หรือ 27.32% แต่ยังต่ำกว่าจุดสูงสุดในปี 2021"}]},{"title":"ASUS · แกะ ROE ด้วย DuPont","ref":"บท 15 · หน้า 52–53","intro":"หน่วยล้าน NT$ ใช้ยอดขายปี 2023 ตามหน้า 53 ซึ่งน้อยกว่าหน้า 16 อยู่ 1 ล้าน คำนวณจากยอดเต็มแล้วปัดเฉพาะคำตอบตามที่แต่ละข้อกำหนด","head":["รายการ","2022","2023"],"rows":[["Net income · กำไรสุทธิ","14,691","15,928"],["Net sales · ยอดขาย","413,208","395,847"],["สินทรัพย์ต้นปี","375,662","339,397"],["สินทรัพย์ปลายปี","339,397","348,025"],["ส่วนของผู้ถือหุ้นต้นปี","232,333","212,380"],["ส่วนของผู้ถือหุ้นปลายปี","212,380","239,815"]],"steps":[{"q":"Calculate the 2023 net profit margin to two decimal places.","th":"ปี 2023 เหลือกำไรสุทธิกี่เปอร์เซ็นต์ของยอดขาย ตอบ 2 ตำแหน่ง","a":4.02,"unit":"%","hint":"ดูว่าขายได้ 100 แล้วเหลือกำไรเท่าไร ใช้กำไรสุทธิ ÷ ยอดขาย × 100","why":"15,928 ÷ 395,847 × 100 = 4.02% แปลว่าทุกยอดขาย 100 NT$ เหลือกำไรสุทธิประมาณ 4.02 NT$"},{"q":"Calculate 2023 total asset turnover to three decimal places.","th":"ปี 2023 สินทรัพย์เฉลี่ยสร้างยอดขายได้กี่เท่า ตอบ 3 ตำแหน่ง","a":1.152,"unit":"เท่า","hint":"หาค่าเฉลี่ยสินทรัพย์ต้นปีและปลายปี แล้วนำยอดขายมาหารด้วยค่าเฉลี่ยนี้","why":"สินทรัพย์เฉลี่ย = (339,397 + 348,025) ÷ 2 = 343,711 ดังนั้น 395,847 ÷ 343,711 = 1.152 เท่า หรือสินทรัพย์เฉลี่ย 1 NT$ สร้างยอดขายได้ราว 1.15 NT$"},{"q":"Calculate the 2023 equity multiplier to two decimal places.","th":"ปี 2023 สินทรัพย์เฉลี่ยเป็นกี่เท่าของส่วนของผู้ถือหุ้นเฉลี่ย ตอบ 2 ตำแหน่ง","a":1.52,"unit":"เท่า","hint":"นำสินทรัพย์เฉลี่ยหารด้วยส่วนของผู้ถือหุ้นเฉลี่ย ใช้ยอดต้นปีและปลายปีทั้งคู่","why":"ส่วนของผู้ถือหุ้นเฉลี่ย = (212,380 + 239,815) ÷ 2 = 226,097.5 ตัวคูณส่วนของผู้ถือหุ้นจึงเท่ากับ 343,711 ÷ 226,097.5 = 1.52 เท่า"},{"q":"Calculate 2023 return on equity (ROE) to two decimal places.","th":"ปี 2023 ผู้ถือหุ้นได้ผลตอบแทนทางบัญชีกี่เปอร์เซ็นต์ ตอบ 2 ตำแหน่ง","a":7.04,"unit":"%","hint":"คูณอัตรากำไรสุทธิ × อัตราหมุนเวียนสินทรัพย์ × ตัวคูณส่วนของผู้ถือหุ้นโดยไม่ปัดระหว่างทาง หรือลองตัดตัวร่วมในสูตรดู","why":"เมื่อตัดยอดขายและสินทรัพย์เฉลี่ยที่อยู่ทั้งเศษและส่วนออก จะเหลือกำไรสุทธิ ÷ ส่วนของผู้ถือหุ้นเฉลี่ย × 100 = 15,928 ÷ 226,097.5 × 100 = 7.04%"},{"q":"Which DuPont factor lifted ROE from 2022 to 2023?","th":"ปี 2022 ชีทแสดงอัตรากำไรสุทธิ 3.55% การหมุนเวียนสินทรัพย์ 1.156 เท่า และตัวคูณส่วนของผู้ถือหุ้น 1.608 เท่า ปัจจัยใดช่วยดัน ROE ปี 2023 ขึ้น","o":["Asset turnover","Equity multiplier","Net profit margin","All three factors"],"a":2,"hint":"เทียบค่าปี 2022 กับสามข้อแรก ดูว่ามีตัวไหนเพิ่มขึ้นบ้าง","why":"อัตรากำไรสุทธิเพิ่มเป็น 4.02% ขณะที่การหมุนเวียนสินทรัพย์และตัวคูณส่วนของผู้ถือหุ้นลดลง หากใช้ยอดเต็มปี 2022 แล้วปัดตามปกติ จะได้อัตรากำไรสุทธิ 3.56% และ ROE 6.61% ส่วนชีทแสดง 3.55% และ 6.60% ตามลำดับ"},{"type":"essay","q":"Use DuPont analysis to explain the change in ASUS’s ROE between 2022 and 2023.","th":"เขียนวิเคราะห์การเปลี่ยนแปลงของ ROE ทั้งสามด้าน พร้อมชี้ว่าด้านใดเป็นแรงขับหลัก","hint":"บอก ROE ก่อนและหลัง แล้วเทียบกำไรต่อยอดขาย ยอดขายต่อสินทรัพย์ และสินทรัพย์ต่อทุน ว่าตัวไหนเพิ่มหรือลด","why":"ตามค่าที่แสดงในชีท ROE ของ ASUS เพิ่มจาก 6.60% ในปี 2022 เป็น 7.04% ในปี 2023 เพราะกำไรสุทธิเพิ่มขึ้นแม้ยอดขายลดลง อัตรากำไรสุทธิจึงดีขึ้นจาก 3.55% เป็น 4.02% ขณะที่อัตราหมุนเวียนสินทรัพย์ลดลงเล็กน้อยจาก 1.156 เป็น 1.152 เท่า และตัวคูณส่วนของผู้ถือหุ้นลดจาก 1.608 เป็น 1.52 เท่า กำไรที่เหลือต่อหน่วยขายสูงขึ้นจึงเป็นแรงขับหลักที่ชดเชยอีกสองด้านได้"}]}],"bond":[{"title":"Central Trucking · ตัดส่วนลดหุ้นกู้","ref":"บท 11 · หน้า 65–66, 70–71","intro":"คุณเป็นผู้ออกหุ้นกู้เมื่อ 1 ม.ค. 2026 ใช้วิธีดอกเบี้ยที่แท้จริงในสองงวดแรก ปัดเป็นดอลลาร์เต็มทุกงวด แล้วเทียบกับวิธีเส้นตรง","head":["ข้อมูลหุ้นกู้","เงื่อนไข"],"rows":[["Face value · หน้าตั๋ว","$100,000"],["Issue price · ราคาขาย","$89,406"],["Coupon · ดอกเบี้ยหน้าตั๋ว","12% ต่อปี"],["Market rate · อัตราตลาด","14% ต่อปี"],["อายุหุ้นกู้","10 ปี"],["จ่ายดอกเบี้ยทุก 6 เดือน","1 ก.ค. และ 1 ม.ค."]],"steps":[{"label":"ดอกเบี้ยเงินสดต่องวด","q":"How much cash interest is due every six months?","th":"ทุกครึ่งปี บริษัทต้องจ่ายดอกเบี้ยเป็นเงินสดเท่าไร","a":6000,"unit":"ดอลลาร์","hint":"ดูยอดที่สัญญาว่าจะจ่าย ใช้หน้าตั๋วคูณอัตราหน้าตั๋วครึ่งปี","why":"100,000 × 12% ÷ 2 = 6,000 ดอลลาร์ เงินสดที่จ่ายเท่ากันทุกงวด แม้ราคาขายหุ้นกู้จะต่ำกว่าหน้าตั๋ว"},{"label":"ดอกเบี้ยจ่าย งวด 1","q":"What interest expense does the issuer recognize in period 1?","th":"งวดแรก บริษัทรับรู้ค่าใช้จ่ายดอกเบี้ยเท่าไร","a":6258,"unit":"ดอลลาร์","hint":"เริ่มจากเงินที่กู้ได้จริง คูณอัตราตลาดต่อครึ่งปี","why":"89,406 × 7% = 6,258.42 ปัดเป็น 6,258 ดอลลาร์ อัตรา 7% มาจาก 14% ÷ 2"},{"label":"ตัดส่วนลด งวด 1","q":"How much discount is amortized in period 1?","th":"งวดแรก ตัดส่วนลดหุ้นกู้ออกเท่าไร","a":258,"unit":"ดอลลาร์","hint":"เปรียบเทียบค่าใช้จ่ายดอกเบี้ยกับเงินสดที่จ่ายจริง","why":"6,258 − 6,000 = 258 ดอลลาร์ ส่วนต่างนี้ลดส่วนลดคงเหลือจาก 10,594 เป็น 10,336 ดอลลาร์"},{"label":"มูลค่าสิ้นงวด 1","q":"What is the carrying amount after the first period?","th":"หลังงวดแรก หนี้หุ้นกู้มีมูลค่าตามบัญชีเท่าไร","a":89664,"unit":"ดอลลาร์","hint":"เมื่อตัดส่วนลดออก หนี้จะขยับเข้าใกล้ยอดที่ต้องคืนตอนครบกำหนด","why":"89,406 + 258 = 89,664 ดอลลาร์ ตรวจซ้ำได้ด้วยหน้าตั๋ว 100,000 ลบส่วนลดคงเหลือ 10,336"},{"label":"ดอกเบี้ยจ่าย งวด 2","q":"What is the interest expense for the second half of 2026?","th":"ครึ่งหลังของปี 2026 ต้องบันทึกค่าใช้จ่ายดอกเบี้ยเท่าไร","a":6276,"unit":"ดอลลาร์","hint":"ยกยอดสิ้นงวดแรกมาเป็นฐานใหม่ ใช้อัตราตลาดครึ่งปีเท่าเดิม","why":"89,664 × 7% = 6,276.48 ปัดเป็น 6,276 ดอลลาร์ ค่าใช้จ่ายเพิ่มเพราะยอดหนี้ต้นงวดสูงขึ้น"},{"label":"ตัดส่วนลด งวด 2","q":"How much discount is amortized in period 2?","th":"งวดที่สอง ตัดส่วนลดหุ้นกู้ออกเท่าไร","a":276,"unit":"ดอลลาร์","hint":"หักดอกเบี้ยเงินสดจำนวนเดิมออกจากค่าใช้จ่ายดอกเบี้ยของงวดนี้","why":"6,276 − 6,000 = 276 ดอลลาร์ ทำให้ส่วนลดคงเหลือ 10,336 − 276 = 10,060 ดอลลาร์"},{"label":"มูลค่าสิ้นงวด 2","q":"What is the carrying amount on December 31, 2026, after amortization?","th":"หลังตัดส่วนลดสิ้นปี 2026 หนี้หุ้นกู้มีมูลค่าตามบัญชีเท่าไร","a":89940,"unit":"ดอลลาร์","hint":"นำยอดสิ้นงวดแรกมาบวกส่วนลดที่ตัดในงวดสอง","why":"89,664 + 276 = 89,940 ดอลลาร์ ตรงกับ 100,000 − 10,060 ดอลลาร์"},{"label":"เส้นตรงต่องวด","q":"Under straight-line amortization, how much discount would be allocated to each half-year, rounded to whole dollars?","th":"ถ้าเปลี่ยนเป็นวิธีเส้นตรง จะตัดส่วนลดต่อครึ่งปีเท่าไรเมื่อปัดเป็นดอลลาร์เต็ม","a":530,"unit":"ดอลลาร์","hint":"หาส่วนลดทั้งหมดจากหน้าตั๋วลบราคาขาย แล้วกระจายให้ครบ 10 ปี ปีละ 2 งวด","why":"(100,000 − 89,406) ÷ 20 = 529.70 หรือประมาณ 530 ดอลลาร์ต่องวด ค่าใช้จ่ายงวดแรกจึงเป็น 6,000 + 530 = 6,530 ดอลลาร์"},{"type":"essay","label":"อธิบายยอดหนี้","q":"Why does the carrying amount rise while cash interest stays fixed? Compare the two methods.","th":"ทำไมยอดหนี้เพิ่มทั้งที่ดอกเบี้ยเงินสดคงเดิม อธิบายพร้อมเปรียบเทียบสองวิธี","hint":"เริ่มจากเงินที่ได้รับกับยอดต้องคืน ยกตัวเลขสองงวด แล้วเปรียบเทียบวิธีตัดส่วนลด","why":"บริษัทรับเงิน 89,406 ดอลลาร์ แต่ต้องคืน 100,000 ดอลลาร์ จึงทยอยรับรู้ส่วนลด 10,594 ดอลลาร์เป็นต้นทุนดอกเบี้ยเพิ่มจากเงินสดงวดละ 6,000 ดอลลาร์ วิธีดอกเบี้ยที่แท้จริงคิด 7% จากยอดหนี้ต้นงวด จึงตัดส่วนลด 258 และ 276 ดอลลาร์ ทำให้หนี้เพิ่มเป็น 89,664 และ 89,940 ดอลลาร์ตามลำดับ ส่วนวิธีเส้นตรงแบ่งส่วนลดเท่ากันงวดละ 529.70 ดอลลาร์"}]},{"title":"Lily · ฝั่งผู้ลงทุน","ref":"บท 13 · หน้า 114–117","intro":"คุณเป็นผู้ลงทุน A ซื้อหุ้นกู้ Lily ทั้งหมดเมื่อ 1 ม.ค. 2021 ใช้ราคาซื้อที่โจทย์กำหนด คิดดอกเบี้ยด้วยวิธีดอกเบี้ยที่แท้จริง ปัดเป็นดอลลาร์ทศนิยม 2 ตำแหน่งทุกงวด","head":["ข้อมูลเงินลงทุน","เงื่อนไข"],"rows":[["Face value · หน้าตั๋ว","$1,000"],["Purchase price · ราคาซื้อ","$900.65"],["Coupon · ดอกเบี้ยหน้าตั๋ว","10% ต่อปี"],["Yield · ผลตอบแทนตลาด","12% ต่อปี"],["อายุหุ้นกู้","8 ปี"],["รับดอกเบี้ยปีละครั้ง","31 ธ.ค."]],"steps":[{"label":"วันซื้อหุ้นกู้","q":"Which entry records the purchase on Investor A’s books?","th":"วันซื้อ ผู้ลงทุน A ลงบัญชีอย่างไร","o":["Dr Cash 900.65 / Cr Investment 900.65","Dr Investment 1,000 / Cr Cash 1,000","Dr Investment 900.65 / Cr Cash 900.65","Dr Cash 900.65 / Cr Bonds Payable 900.65"],"a":2,"hint":"ผู้ลงทุนจ่ายเงินเพื่อรับสินทรัพย์เข้ามา คิดจากราคาที่จ่ายจริง","why":"เดบิตเงินลงทุน 900.65 เพราะสินทรัพย์รายการนี้เพิ่ม และเครดิตเงินสด 900.65 เพราะเงินออกจากบัญชี"},{"label":"เงินสดรับต่อปี","q":"How much cash interest does A receive each December?","th":"ทุกสิ้นเดือนธันวาคม A ได้รับดอกเบี้ยเป็นเงินสดเท่าไร","a":100,"unit":"ดอลลาร์","hint":"ใช้หน้าตั๋วกับอัตราที่ระบุไว้ หุ้นกู้นี้จ่ายปีละครั้ง","why":"1,000 × 10% = 100 ดอลลาร์ต่อปี อัตรา 12% จะใช้คำนวณรายได้ดอกเบี้ยทางบัญชี"},{"label":"รายได้ดอกเบี้ย ปี 1","q":"How much interest revenue does A earn in 2021?","th":"ปี 2021 A รับรู้รายได้ดอกเบี้ยเท่าไร","a":108.08,"unit":"ดอลลาร์","hint":"ใช้มูลค่าเงินลงทุนต้นปีคูณอัตราผลตอบแทนตลาดต่อปี","why":"900.65 × 12% = 108.078 ปัดเป็น 108.08 ดอลลาร์ ปีนี้จึงมีรายได้สูงกว่าเงินสดที่รับ"},{"label":"ตัดส่วนลด ปี 1","q":"How much discount is amortized in 2021?","th":"ปี 2021 ต้องตัดส่วนลดเท่าไร","a":8.08,"unit":"ดอลลาร์","hint":"ดูส่วนของรายได้ดอกเบี้ยที่ยังไม่ได้รับเป็นเงินสด","why":"108.08 − 100 = 8.08 ดอลลาร์ บันทึกเพิ่มในบัญชีเงินลงทุนเพราะซื้อหุ้นกู้ต่ำกว่าหน้าตั๋ว"},{"label":"เงินลงทุนสิ้นปี 1","q":"What is the investment balance at the end of 2021?","th":"สิ้นปี 2021 เงินลงทุนมีมูลค่าตามบัญชีเท่าไร","a":908.73,"unit":"ดอลลาร์","hint":"นำราคาซื้อบวกส่วนลดที่ตัดปีแรก","why":"900.65 + 8.08 = 908.73 ดอลลาร์ ยอดนี้เป็นฐานคำนวณรายได้ปีถัดไป"},{"label":"รายได้ดอกเบี้ย ปี 2","q":"How much interest revenue should A record for 2022?","th":"ปี 2022 A ต้องบันทึกรายได้ดอกเบี้ยเท่าไร","a":109.05,"unit":"ดอลลาร์","hint":"ใช้เงินลงทุนที่ยกมาจากสิ้นปี 2021 คูณอัตราผลตอบแทนเดิม","why":"908.73 × 12% = 109.0476 ปัดเป็น 109.05 ดอลลาร์ ส่วนลดที่ตัดปีนี้เท่ากับ 109.05 − 100 = 9.05 ดอลลาร์"},{"label":"เงินลงทุนสิ้นปี 2","q":"What is the investment balance after the second interest receipt?","th":"รับดอกเบี้ยครั้งที่สองแล้ว เงินลงทุนมีมูลค่าตามบัญชีเท่าไร","a":917.78,"unit":"ดอลลาร์","hint":"เพิ่มมูลค่าเงินลงทุนด้วยส่วนต่างระหว่างรายได้กับเงินสดเฉพาะปีที่สอง","why":"908.73 + (109.05 − 100) = 917.78 ดอลลาร์ มูลค่าเงินลงทุนค่อย ๆ เข้าใกล้เงินต้นที่จะได้รับคืน 1,000 ดอลลาร์"},{"type":"essay","label":"บันทึกดอกเบี้ยรับ","q":"Write A’s entries for both interest receipts and explain why revenue exceeds cash.","th":"เขียนรายการบัญชีเมื่อรับดอกเบี้ยทั้งสองปี และอธิบายว่าทำไมรายได้สูงกว่าเงินสดที่รับ","hint":"ทั้งสองปีมีเดบิตสองรายการคือเงินสดและเงินลงทุน ส่วนเครดิตคือรายได้ดอกเบี้ย ตรวจให้สองฝั่งรวมกันเท่ากัน","why":"สิ้นปี 2021 เดบิตเงินสด 100 และเงินลงทุน 8.08 เครดิตรายได้ดอกเบี้ย 108.08 ดอลลาร์ สิ้นปี 2022 เดบิตเงินสด 100 และเงินลงทุน 9.05 เครดิตรายได้ดอกเบี้ย 109.05 ดอลลาร์ ผู้ลงทุนซื้อหุ้นกู้ต่ำกว่าหน้าตั๋ว จึงทยอยรับรู้ส่วนลดเป็นรายได้เพิ่มจากดอกเบี้ยเงินสดและเพิ่มมูลค่าเงินลงทุนไปพร้อมกัน"}]},{"title":"Denver · หาราคาขายหุ้นกู้","ref":"บท 11 · หน้า 43–46, 48–50","intro":"Denver ออกหุ้นกู้ในวันที่ตลาดต้องการผลตอบแทน 12% ใช้ตัวคูณมูลค่าปัจจุบัน 4 ตำแหน่งจากตารางในชีท ตอบเป็นดอลลาร์เต็ม","head":["ข้อมูลเสนอขาย","ค่า"],"rows":[["Face value · หน้าตั๋ว","$800,000"],["Coupon · ดอกเบี้ยหน้าตั๋ว","10% ต่อปี"],["Market rate · อัตราตลาด","12% ต่อปี"],["อายุหุ้นกู้","5 ปี"],["จ่ายดอกเบี้ย","ทุก 6 เดือน"],["PVIFA · ตัวคูณเงินงวด","7.3601"],["PVIF · ตัวคูณเงินก้อน","0.5584"]],"steps":[{"label":"อัตราและงวด","q":"Which discount rate and number of periods apply to both present values?","th":"ต้องใช้อัตราคิดลดต่องวดและจำนวนงวดเท่าไรสำหรับเงินทั้งสองส่วน","o":["5% × 10 งวด","6% × 10 งวด","12% × 5 งวด","10% × 5 งวด"],"a":1,"hint":"ใช้อัตราตลาดและแปลงทั้งอัตรากับเวลาให้เป็นหน่วยครึ่งปี","why":"อัตราตลาด 12% ÷ 2 = 6% ต่อครึ่งปี และ 5 ปี × 2 = 10 งวด จึงใช้ตัวคูณจากแถว 10 งวด คอลัมน์ 6%"},{"label":"เงินสดต่องวด","q":"What is the cash coupon paid every six months?","th":"ดอกเบี้ยเงินสดที่จ่ายทุกครึ่งปีเป็นเท่าไร","a":40000,"unit":"ดอลลาร์","hint":"อัตราหน้าตั๋วกำหนดจำนวนเงินที่จะจ่ายตามสัญญา","why":"800,000 × 10% ÷ 2 = 40,000 ดอลลาร์ต่อครึ่งปี"},{"label":"PV เงินต้น","q":"What is the present value of the principal due at maturity?","th":"เงินต้นที่คืนครั้งเดียวเมื่อครบกำหนดมีมูลค่าปัจจุบันเท่าไร","a":446720,"unit":"ดอลลาร์","hint":"เงินต้นจ่ายครั้งเดียว ใช้ตัวคูณเงินก้อน PVIF","why":"800,000 × 0.5584 = 446,720 ดอลลาร์ เป็นมูลค่าวันนี้ของเงินที่จะคืนในอีก 5 ปี"},{"label":"PV ดอกเบี้ย","q":"What is the present value of all coupon payments?","th":"ดอกเบี้ยทั้ง 10 งวดรวมกันมีมูลค่าปัจจุบันเท่าไร","a":294404,"unit":"ดอลลาร์","hint":"ดอกเบี้ยเท่ากันทุกงวด ใช้ตัวคูณเงินงวด PVIFA เพียงครั้งเดียว","why":"40,000 × 7.3601 = 294,404 ดอลลาร์ ตัวคูณนี้รวมการคิดลดครบทั้ง 10 งวดแล้ว"},{"label":"ราคาขาย","q":"How much should investors pay at issuance?","th":"วันออกหุ้นกู้ ผู้ลงทุนควรจ่ายเงินซื้อเท่าไร","a":741124,"unit":"ดอลลาร์","hint":"รวมมูลค่าปัจจุบันของเงินต้นกับมูลค่าปัจจุบันของดอกเบี้ย","why":"446,720 + 294,404 = 741,124 ดอลลาร์ เป็นเงินที่ Denver ได้รับในวันออกหุ้นกู้ตามตัวคูณในชีท"},{"label":"ส่วนลดวันออก","q":"What is the initial bond discount?","th":"ส่วนลดหุ้นกู้ ณ วันออกมีจำนวนเท่าไร","a":58876,"unit":"ดอลลาร์","hint":"เปรียบเทียบยอดที่ต้องคืนกับเงินที่ได้รับวันนี้","why":"800,000 − 741,124 = 58,876 ดอลลาร์ ส่วนต่างนี้จะทยอยเป็นต้นทุนดอกเบี้ยตลอดอายุหุ้นกู้"},{"type":"essay","label":"อธิบายราคาขาย","q":"Explain why investors pay less than face value even though Denver repays the full principal.","th":"ทำไมผู้ลงทุนจ่ายต่ำกว่าหน้าตั๋ว ทั้งที่ Denver จะคืนเงินต้นเต็มจำนวน","hint":"เทียบอัตราหน้าตั๋วกับอัตราตลาด แล้วโยงกับราคาที่จ่ายวันนี้และเงินที่จะได้รับคืน","why":"หุ้นกู้จ่ายดอกเบี้ยหน้าตั๋ว 10% ต่อปี ขณะที่ตลาดต้องการ 12% ผู้ลงทุนจึงยอมซื้อในราคาต่ำลงเหลือ 741,124 ดอลลาร์ เมื่อได้เงินต้นคืน 800,000 ดอลลาร์ ส่วนต่าง 58,876 ดอลลาร์จะช่วยชดเชยดอกเบี้ยเงินสดที่ต่ำกว่าผลตอบแทนที่ตลาดต้องการ"}]}],"flow":[{"title":"Silmaril · กระแสเงินสดวิธีทางอ้อม","ref":"บท 14 · หน้า 32–43","intro":"ปี 2026 หน่วยดอลลาร์ บริษัทจัดดอกเบี้ยรับและจ่ายไว้ในกิจกรรมดำเนินงาน (CFO) ข้อที่ถามยอดจ่ายให้ตอบเป็นบวก","head":["รายการ","จำนวน ($)"],"rows":[["กำไรก่อนภาษี","1,510"],["ดอกเบี้ยจ่าย / ค้างจ่ายลดลง","110 / 20"],["รายได้ดอกเบี้ย / ค้างรับลดลง","120 / 80"],["ค่าภาษี / ภาษีค้างจ่ายลดลง","250 / 60"],["ค่าเสื่อมราคา / กำไรขายอุปกรณ์","500 / 200"],["ลูกหนี้การค้าลดลง","500"],["สินค้าคงเหลือลดลง","80"],["ค่าเช่าจ่ายล่วงหน้าลดลง","80"],["เจ้าหนี้การค้าลดลง","80"]],"steps":[{"label":"ดอกเบี้ยจ่าย","q":"How much cash did Silmaril pay for interest?","th":"บริษัทจ่ายดอกเบี้ยเป็นเงินสดเท่าไร","a":130,"unit":"$","hint":"ดอกเบี้ยค้างจ่ายลดลง แปลว่าจ่ายส่วนที่ค้างจากปีก่อนด้วย","why":"ดอกเบี้ยของปีนี้ 110 บวกยอดค้างจ่ายที่ลดลง 20 จึงจ่ายจริง 130"},{"label":"ดอกเบี้ยรับ","q":"How much interest did Silmaril collect in cash?","th":"บริษัทได้รับดอกเบี้ยเป็นเงินสดเท่าไร","a":200,"unit":"$","hint":"ยอดดอกเบี้ยค้างรับที่ลดลงคือส่วนที่เก็บเงินได้เพิ่มจากรายได้ปีนี้","why":"ได้เงินสด 120 + 80 = 200 เพราะเก็บดอกเบี้ยที่เคยค้างรับได้อีก 80"},{"label":"จ่ายภาษี","q":"How much cash went to income taxes?","th":"บริษัทจ่ายภาษีเงินได้เป็นเงินสดเท่าไร","a":310,"unit":"$","hint":"ภาษีค้างจ่ายเป็นหนี้สิน ใช้หลักเดียวกับดอกเบี้ยค้างจ่าย","why":"ค่าภาษีของปีนี้ 250 และหนี้ภาษีลดลงอีก 60 จึงจ่ายจริง 250 + 60 = 310"},{"label":"ปรับกำไร","q":"Adjust pre-tax profit for accrued interest income and expense, depreciation and the gain on sale. What is the subtotal before working capital and cash interest and tax?","th":"เริ่มจากกำไรก่อนภาษี ตัดรายได้และค่าใช้จ่ายดอกเบี้ย ปรับค่าเสื่อมและกำไรขายอุปกรณ์แล้วเหลือเท่าไร ก่อนปรับเงินทุนหมุนเวียนและเงินสดดอกเบี้ยกับภาษี","a":1800,"unit":"$","hint":"บวกคืนค่าใช้จ่ายที่ต้องตัดออก แล้วหักรายได้และกำไรที่ต้องแยกไปคิดต่างหาก","why":"1,510 + 110 − 120 + 500 − 200 = 1,800 ตัดดอกเบี้ยตามบัญชีออกก่อน บวกคืนค่าเสื่อมที่ไม่ใช้เงินสด และหักกำไรจากการขายอุปกรณ์ออก"},{"label":"เงินทุนหมุนเวียน","q":"What is the net CFO adjustment for trade receivables, inventory, prepaid rent and trade payables?","th":"ลูกหนี้ สินค้า ค่าเช่าล่วงหน้า และเจ้าหนี้การค้า รวมกันปรับ CFO เพิ่มหรือลดเท่าไร ใส่เครื่องหมายลบถ้าลด","a":580,"unit":"$","hint":"ในสี่รายการนี้ สินทรัพย์ลดให้บวก หนี้สินลดให้ลบ","why":"ลูกหนี้ลด 500 สินค้าลด 80 และค่าเช่าล่วงหน้าลด 80 ช่วยเพิ่ม CFO ส่วนเจ้าหนี้ลดต้องหัก 80 รวม 500 + 80 + 80 − 80 = 580"},{"label":"รวม CFO","q":"What is net cash from operating activities under the indirect method?","th":"วิธีทางอ้อมให้กระแสเงินสดสุทธิจากกิจกรรมดำเนินงานเท่าไร","a":2140,"unit":"$","hint":"นำยอดปรับกำไรมารวมกับผลจากเงินทุนหมุนเวียน แล้วบวกเงินรับ หักเงินจ่ายดอกเบี้ยและภาษี","why":"1,800 + 580 + 200 − 130 − 310 = 2,140 บริษัทนับทั้งดอกเบี้ยรับและจ่ายใน CFO ตามนโยบายของโจทย์"},{"type":"essay","label":"อธิบายผล","q":"Why does operating cash flow exceed net income? Use two figures to support your answer.","th":"เขียนอธิบายว่าทำไม CFO จึงสูงกว่ากำไรสุทธิ ใช้ตัวเลขสนับสนุนอย่างน้อยสองรายการ","hint":"หากำไรสุทธิจากกำไรก่อนภาษีหักค่าภาษี แล้วดูค่าเสื่อมกับการเก็บหนี้","why":"กำไรสุทธิเท่ากับ 1,510 − 250 = 1,260 ดอลลาร์ ขณะที่ CFO เท่ากับ 2,140 ดอลลาร์ สูงกว่า 880 ดอลลาร์ สาเหตุสำคัญคือค่าเสื่อม 500 ดอลลาร์ลดกำไรโดยไม่มีเงินสดออก และลูกหนี้การค้าลดลง 500 ดอลลาร์ แสดงว่าเก็บเงินได้มากกว่ายอดขายของปีนี้"}]},{"title":"Silmaril · ปิดงบกระแสเงินสด","ref":"บท 14 · หน้า 32 และ 48–54","intro":"ปี 2026 หน่วยดอลลาร์ บริษัทจัดเงินปันผลจ่ายไว้ในกิจกรรมจัดหาเงิน (CFF) ใช้เครื่องหมายลบเมื่อกระแสเงินสดสุทธิไหลออก","head":["รายการ","จำนวน ($)"],"rows":[["เงินสดต้นปี","300"],["เงินสดจากการดำเนินงาน (CFO)","2,140"],["ราคาที่ดิน / ส่วนที่ออกตั๋วเงินค้างไว้","1,700 / 50"],["ขายอุปกรณ์รับเงินสด","600"],["ต้นทุนอุปกรณ์ที่ขาย / ค่าเสื่อมสะสม","1,200 / 800"],["รับเงินกู้ใหม่ / คืนเงินต้น","250 / 200"],["ออกหุ้นสามัญรับเงินสด","500"],["จ่ายเงินปันผล","510"]],"steps":[{"label":"ขายอุปกรณ์","q":"Which amount belongs in investing cash inflows from the equipment sale?","th":"การขายอุปกรณ์ครั้งนี้ต้องลงเงินสดรับจากกิจกรรมลงทุนเท่าไร","o":["$200","$400","$600","$1,200"],"a":2,"hint":"แยกราคาขายออกจากมูลค่าตามบัญชีและกำไรที่เกิดขึ้น","why":"มูลค่าตามบัญชี 1,200 − 800 = 400 ขายได้ 600 จึงมีกำไร 200 แต่เงินสดที่เข้าจริงในกิจกรรมลงทุนคือ 600"},{"label":"ซื้อที่ดิน","q":"How much cash did the land purchase require? Enter a positive amount.","th":"บริษัทใช้เงินสดซื้อที่ดินเท่าไร ตอบเป็นจำนวนบวก","a":1650,"unit":"$","hint":"ตั๋วเงินที่บริษัทยังไม่ได้จ่ายเป็นส่วนหนึ่งของราคาที่ดิน","why":"จ่ายเงินสด 1,700 − 50 = 1,650 ส่วนตั๋วเงิน 50 เป็นรายการที่ไม่ใช้เงินสด ต้องเปิดเผยแยกต่างหาก"},{"label":"รวม CFI","q":"What is net cash flow from investing activities (CFI)?","th":"กระแสเงินสดสุทธิจากกิจกรรมลงทุนเท่าไร","a":-1050,"unit":"$","hint":"นำเงินสดรับจากการขายอุปกรณ์มาหักเงินสดที่ใช้ซื้อที่ดิน","why":"CFI = 600 − 1,650 = −1,050 จ่ายเงินลงทุนมากกว่าเงินที่รับจากการขายอุปกรณ์"},{"label":"รวม CFF","q":"What is net cash flow from financing activities (CFF)?","th":"กระแสเงินสดสุทธิจากกิจกรรมจัดหาเงินเท่าไร","a":40,"unit":"$","hint":"แยกกู้ใหม่กับคืนเงินต้น แล้วดูว่าออกหุ้นและจ่ายปันผลทำให้เงินเข้าหรือออก","why":"CFF = 250 − 200 + 500 − 510 = 40 เงินกู้และการออกหุ้นเป็นเงินเข้า การคืนต้นเงินกู้และปันผลเป็นเงินออก"},{"label":"เงินสดเปลี่ยนไป","q":"What was the net change in cash during 2026?","th":"ระหว่างปี 2026 เงินสดเปลี่ยนไปสุทธิเท่าไร","a":1130,"unit":"$","hint":"รวม CFO, CFI และ CFF ตามเครื่องหมาย ยังไม่ต้องใช้เงินสดต้นปี","why":"2,140 − 1,050 + 40 = 1,130 เงินสดเพิ่มขึ้นสุทธิในปีนี้"},{"label":"เงินสดปลายปี","q":"What cash balance should appear on the year-end balance sheet?","th":"งบแสดงฐานะการเงินสิ้นปีควรแสดงยอดเงินสดเท่าไร","a":1430,"unit":"$","hint":"นำเงินสดต้นปีบวกการเปลี่ยนแปลงสุทธิของปี","why":"เงินสดต้นปี 300 + เงินสดเพิ่มสุทธิ 1,130 = เงินสดปลายปี 1,430 ใช้ยอดนี้ตรวจกับงบแสดงฐานะการเงิน"},{"type":"essay","label":"วิเคราะห์แหล่งเงิน","q":"Did operations cover net investing outflows? Explain the cash increase and the treatment of the note.","th":"เงินจากการดำเนินงานพอกับเงินลงทุนสุทธิหรือไม่ อธิบายว่าเงินสดเพิ่มได้อย่างไร และควรแสดงตั๋วเงินอย่างไร","hint":"เปรียบเทียบ CFO กับเงินที่ใช้ลงทุนสุทธิ แล้วดูว่า CFF ช่วยเพิ่มเงินเท่าไร","why":"การดำเนินงานสร้างเงินสด 2,140 ดอลลาร์ เพียงพอกับเงินลงทุนสุทธิ 1,050 ดอลลาร์ จึงเหลือ 1,090 ดอลลาร์ เมื่อรวมเงินจากการจัดหาเงินสุทธิ 40 ดอลลาร์ เงินสดจึงเพิ่ม 1,130 ดอลลาร์ ส่วนตั๋วเงินซื้อที่ดิน 50 ดอลลาร์ยังไม่มีการจ่ายเงิน จึงเปิดเผยแยกจากกระแสเงินสดทั้งสามกิจกรรม"}]},{"title":"Silmaril · กระแสเงินสดวิธีทางตรง","ref":"บท 14 · หน้า 62–68","intro":"ปี 2026 หน่วยดอลลาร์ เครื่องหมาย → แสดงยอดต้นปีไปปลายปี ดอกเบี้ยรับและจ่ายอยู่ใน CFO ให้กรอกยอดจ่ายเป็นจำนวนบวก","head":["รายการ","จำนวน ($)"],"rows":[["ยอดขาย / ต้นทุนขาย","10,000 / 7,900"],["ลูกหนี้การค้า","2,500 → 2,000"],["สินค้าคงเหลือ","2,080 → 2,000"],["เจ้าหนี้การค้า","1,800 → 1,720"],["ค่าเช่าจ่ายล่วงหน้า","100 → 20"],["ค่าเช่าของปี / ค่าจ้างจ่ายจริง","110 / 190"],["รับดอกเบี้ย / จ่ายดอกเบี้ยจริง","200 / 130"],["จ่ายภาษีจริง","310"]],"steps":[{"label":"เก็บเงินลูกค้า","q":"How much cash did Silmaril collect from customers?","th":"บริษัทเก็บเงินสดจากลูกค้าได้เท่าไร","a":10500,"unit":"$","hint":"เริ่มที่ยอดขาย บวกลูกหนี้ต้นปี แล้วหักส่วนที่ยังเก็บไม่ได้ปลายปี","why":"10,000 + 2,500 − 2,000 = 10,500 ลูกหนี้ลดลงจึงเก็บเงินได้มากกว่ายอดขายของปี"},{"label":"ยอดซื้อสินค้า","q":"What was the cost of inventory purchased during the year?","th":"ระหว่างปีบริษัทซื้อสินค้าเข้ามาเท่าไร","a":7820,"unit":"$","hint":"สินค้าต้นปี + ซื้อเข้า − ต้นทุนขาย = สินค้าปลายปี ลองย้ายข้างเพื่อหายอดซื้อ","why":"ต้นทุนขาย + สินค้าปลายปี − สินค้าต้นปี = 7,900 + 2,000 − 2,080 = 7,820 บริษัทใช้สินค้าเก่าไปด้วย 80"},{"label":"จ่ายคู่ค้า","q":"How much cash did Silmaril pay its inventory suppliers?","th":"บริษัทจ่ายเงินสดให้ผู้ขายสินค้าเท่าไร","a":7900,"unit":"$","hint":"ใช้ยอดซื้อจากข้อก่อน แล้วปรับด้วยเจ้าหนี้การค้าต้นปีและปลายปี","why":"ยอดซื้อ 7,820 + เจ้าหนี้ต้นปี 1,800 − เจ้าหนี้ปลายปี 1,720 = 7,900 จ่ายมากกว่าที่ซื้อเพราะจ่ายหนี้เก่าด้วย"},{"label":"จ่ายค่าเช่า","q":"How much rent did the company pay in cash?","th":"บริษัทจ่ายค่าเช่าเป็นเงินสดเท่าไร","a":30,"unit":"$","hint":"ปีนี้ใช้สิทธิค่าเช่าที่เคยจ่ายล่วงหน้าไปเท่าไร ลองหักออกจากค่าเช่าของปี","why":"ค่าเช่าจ่ายล่วงหน้าลดลง 100 − 20 = 80 จึงจ่ายเงินจริงเพียง 110 − 80 = 30"},{"label":"รวม CFO","q":"Using the direct method, what is net cash from operations?","th":"รวมเงินรับและเงินจ่ายจริงตามวิธีทางตรงแล้ว CFO เท่าไร","a":2140,"unit":"$","hint":"รวมเงินรับจากลูกค้าและดอกเบี้ย หักเงินที่จ่ายให้คู่ค้า ค่าเช่า ค่าจ้าง ดอกเบี้ย และภาษี","why":"10,500 + 200 − 7,900 − 30 − 190 − 130 − 310 = 2,140 ใช้ยอดที่จ่ายคู่ค้าเพียงครั้งเดียว เพราะรวมการซื้อสินค้าแล้ว"},{"type":"essay","label":"เทียบสองวิธี","q":"The indirect method also gives $2,140. Why must both methods agree, and what does the direct method reveal?","th":"วิธีทางอ้อมก็ได้ 2,140 ดอลลาร์ เพราะอะไรสองวิธีจึงต้องได้ยอดเท่ากัน และวิธีทางตรงทำให้เห็นอะไรชัดขึ้น","hint":"นึกถึงจุดเริ่มต้นของแต่ละวิธี แล้วเลือกยอดรับหรือจ่ายจริงมาหนึ่งรายการ","why":"ทั้งสองวิธีวัดเงินสดสุทธิจากกิจกรรมดำเนินงานชุดเดียวกัน จึงได้ 2,140 ดอลลาร์เท่ากัน วิธีทางอ้อมเริ่มจากกำไรแล้วปรับเป็นเงินสด ส่วนวิธีทางตรงแสดงเงินรับจ่ายจริง จึงเห็นชัดว่าบริษัทเก็บเงินจากลูกค้าได้ 10,500 ดอลลาร์ และจ่ายให้คู่ค้า 7,900 ดอลลาร์"}]}],"quiz":[{"ch":9,"ref":"บท 9 · หน้า 39–40","q":"AMC bought 10 notebooks for NT$200,000 in total and sold them all for NT$220,000. Both totals exclude 5% VAT. With full input tax credit, how much VAT must AMC remit?","th":"AMC ซื้อโน้ตบุ๊ก 10 เครื่องรวม 200,000 และขายรวม 220,000 ดอลลาร์ไต้หวัน ทั้งสองยอดยังไม่รวม VAT 5% ถ้าหักภาษีซื้อได้เต็มจำนวน ต้องนำส่ง VAT เท่าไร","o":["NT$10,000","NT$1,000","NT$11,000","NT$21,000"],"a":1,"hint":"แยกภาษีที่เก็บจากลูกค้าออกจากภาษีที่จ่ายให้ผู้ขาย แล้วหาส่วนต่าง","why":"ภาษีขาย 220,000 × 5% = 11,000 หักภาษีซื้อ 200,000 × 5% = 10,000 เหลือภาษีที่ต้องนำส่ง 1,000 ดอลลาร์ไต้หวัน"},{"ch":9,"ref":"บท 9 · หน้า 42–43","q":"Yokum prepaid $3,600 in property taxes for July 1, 2025 through June 30, 2026. After the December 31, 2025 adjustment, how much remains in Prepaid Property Taxes?","th":"Yokum จ่ายภาษีทรัพย์สินล่วงหน้า $3,600 ครอบคลุม 1 ก.ค. 2025 ถึง 30 มิ.ย. 2026 หลังปรับปรุงบัญชีสิ้นปี 2025 ยังเหลือสินทรัพย์จ่ายล่วงหน้าเท่าไร","o":["$0","$300","$3,600","$1,800"],"a":3,"hint":"นับเฉพาะเดือนที่ยังได้รับประโยชน์หลังวันปิดงบ","why":"ภาษีเฉลี่ยเดือนละ 3,600 ÷ 12 = $300 ใช้ไปแล้ว 6 เดือน ส่วนที่เหลือสำหรับ ม.ค.–มิ.ย. 2026 จึงเป็นสินทรัพย์ 6 × 300 = $1,800"},{"ch":9,"ref":"บท 9 · หน้า 54–55","q":"Sun Co. estimates warranty costs at 4% of NT$50,000 in sales. Its only claim used NT$800 in parts and NT$50 in labor. With no opening balance, what provision remains?","th":"Sun ตั้งประมาณการรับประกัน 4% ของยอดขาย 50,000 ดอลลาร์ไต้หวัน มีเคลมครั้งเดียว ใช้อะไหล่ 800 และค่าแรง 50 ถ้าไม่มียอดยกมา จะเหลือประมาณการหนี้สินเท่าไร","o":["NT$1,150","NT$850","NT$1,200","NT$2,000"],"a":0,"hint":"ตั้งยอดที่คาดว่าจะต้องจ่ายก่อน แล้วดูว่าใช้ไปกับการซ่อมเท่าไร","why":"ตั้งประมาณการไว้ 50,000 × 4% = 2,000 เมื่อซ่อมจริงใช้ไป 800 + 50 = 850 จึงเหลือหนี้สิน 2,000 − 850 = 1,150 ดอลลาร์ไต้หวัน"},{"ch":9,"ref":"บท 9 · หน้า 66–67","q":"Burt earned NT$300,000 for common shareholders. It had 100,000 shares outstanding all year plus options for 50,000 free shares throughout the year. What is diluted EPS?","th":"Burt มีกำไรส่วนของผู้ถือหุ้นสามัญ 300,000 ดอลลาร์ไต้หวัน มีหุ้นสามัญ 100,000 หุ้นและสิทธิรับหุ้นฟรีอีก 50,000 หุ้นตลอดปี กำไรต่อหุ้นปรับลดเท่าไร","o":["NT$3.00","NT$6.00","NT$2.00","NT$1.50"],"a":2,"hint":"ลองคิดว่าทุกคนใช้สิทธิรับหุ้นฟรีตั้งแต่ต้นปี จำนวนหุ้นที่แบ่งกำไรจะเป็นเท่าไร","why":"เมื่อใช้สิทธิครบจะมี 100,000 + 50,000 = 150,000 หุ้น กำไรต่อหุ้นปรับลดจึงเท่ากับ 300,000 ÷ 150,000 = 2 ดอลลาร์ไต้หวัน ส่วน 3 คือกำไรต่อหุ้นขั้นพื้นฐาน"},{"ch":11,"ref":"บท 11 · หน้า 65–66","q":"Central Trucking issued $100,000 of 10-year bonds for $89,406. Interest is paid twice a year. Under straight-line amortization, how much discount is amortized per period, rounded to the nearest dollar?","th":"Central Trucking ออกหุ้นกู้อายุ 10 ปี มูลค่าหน้าตั๋ว $100,000 ขายได้ $89,406 จ่ายดอกเบี้ยปีละ 2 ครั้ง ถ้าตัดส่วนลดแบบเส้นตรง จะตัดงวดละกี่ดอลลาร์เมื่อปัดเป็นจำนวนเต็ม","o":["$530","$1,059","$258","$10,594"],"a":0,"hint":"วิธีเส้นตรงแบ่งส่วนลดเท่ากันทุกงวด ลองนับจำนวนงวดทั้งหมดก่อน","why":"ส่วนลดทั้งก้อนคือ 100,000 − 89,406 = $10,594 มี 10 × 2 = 20 งวด เฉลี่ย 10,594 ÷ 20 = $529.70 ปัดได้ $530 ต่องวด"},{"ch":11,"ref":"บท 11 · หน้า 70–71","q":"Central Trucking begins the first six months with bonds carried at $89,406. The effective rate is 7% per half-year and the cash coupon is $6,000. What is the carrying amount after the first payment, rounded to the nearest dollar?","th":"หุ้นกู้ของ Central Trucking มียอดต้นงวด $89,406 ดอกเบี้ยที่แท้จริง 7% ต่อครึ่งปี จ่ายดอกเบี้ยเงินสด $6,000 หลังจ่ายงวดแรก มูลค่าตามบัญชีเป็นกี่ดอลลาร์เมื่อปัดเป็นจำนวนเต็ม","o":["$89,148","$95,664","$89,936","$89,664"],"a":3,"hint":"ดอกเบี้ยจ่ายตามบัญชีกับเงินสดที่จ่ายต่างกันเท่าไร ส่วนลดที่เหลือเปลี่ยนอย่างไร","why":"ดอกเบี้ยตามบัญชี 89,406 × 7% ≈ $6,258 สูงกว่าเงินสด $6,000 อยู่ $258 ส่วนลดจึงลดลง $258 ทำให้มูลค่าหนี้เพิ่มเป็น 89,406 + 258 = $89,664"},{"ch":12,"ref":"บท 12 · หน้า 13","q":"UBM sells 1,000 common shares with a $1 par value for $50 each. How much is credited to Paid-in Capital in Excess of Par?","th":"UBM ออกหุ้นสามัญ 1,000 หุ้น มูลค่าที่ตราไว้หุ้นละ $1 ขายหุ้นละ $50 ต้องเครดิตส่วนเกินมูลค่าหุ้นสามัญเท่าไร","o":["$1,000","$50,000","$49,000","$51,000"],"a":2,"hint":"แยกเงินที่รับต่อหุ้นเป็นมูลค่าที่ตราไว้กับส่วนที่เกิน แล้วคูณจำนวนหุ้น","why":"ส่วนเกินต่อหุ้นคือ 50 − 1 = $49 รวม 1,000 × 49 = $49,000 อีก $1,000 บันทึกเป็นทุนหุ้นสามัญ"},{"ch":12,"ref":"บท 12 · หน้า 20–21","q":"UBM bought back 100 shares at $60 each and reissued 40 at $80 each. Under the cost method, where does the excess over cost go?","th":"UBM ซื้อหุ้นตัวเองคืน 100 หุ้น หุ้นละ $60 แล้วขายออก 40 หุ้น หุ้นละ $80 ถ้าใช้วิธีราคาทุน ต้องบันทึกส่วนเกินอย่างไร","o":["$800 gain in profit or loss","$800 paid-in capital, treasury stock","$3,200 gain in profit or loss","$2,400 retained earnings"],"a":1,"hint":"คิดเฉพาะหุ้นที่นำออกขาย แล้วพิจารณาว่าบริษัทกำลังซื้อขายหุ้นของใคร","why":"ขายหุ้นที่ซื้อคืน 40 หุ้น ได้ส่วนเกิน 40 × (80 − 60) = $800 ธุรกรรมเกี่ยวกับหุ้นของบริษัทเองจึงเครดิตส่วนเกินทุนหุ้นซื้อคืนในส่วนของผู้ถือหุ้น และไม่บันทึกกำไรในงบกำไรขาดทุน"},{"ch":12,"ref":"บท 12 · หน้า 36–39","q":"UBM has 1,000 cumulative preferred shares, $40 par, paying 5% annually. It skipped two years and now declares $11,000 in total dividends. How much goes to common shareholders?","th":"UBM มีหุ้นบุริมสิทธิชนิดสะสม 1,000 หุ้น พาร์ $40 ปันผลปีละ 5% ค้างมา 2 ปี ปีนี้ประกาศปันผลรวม $11,000 ผู้ถือหุ้นสามัญได้เท่าไร","o":["$9,000","$7,000","$6,000","$5,000"],"a":3,"hint":"สิทธิของหุ้นบุริมสิทธิสะสมรวมทั้งปีที่ค้างและปีปัจจุบัน แล้วจึงแบ่งส่วนที่เหลือให้หุ้นสามัญ","why":"หุ้นบุริมสิทธิได้ปีละ 1,000 × 40 × 5% = $2,000 รวม 3 ปีเป็น $6,000 หุ้นสามัญจึงได้ 11,000 − 6,000 = $5,000"},{"ch":12,"ref":"บท 12 · หน้า 43–44","q":"Hess declares a 15% small stock dividend of 7,500 shares. Par value is €1 and market price is €2.50. By how much will retained earnings decrease?","th":"Hess ประกาศหุ้นปันผลขนาดเล็ก 15% คิดเป็นหุ้นใหม่ 7,500 หุ้น พาร์ €1 ราคาตลาด €2.50 กำไรสะสมจะลดลงเท่าไร","o":["€18,750","€7,500","€11,250","€0"],"a":0,"hint":"หุ้นปันผลขนาดเล็กในตัวอย่างนี้ใช้ราคาตลาด และโจทย์บอกจำนวนหุ้นใหม่มาแล้ว","why":"โอนจากกำไรสะสม 7,500 × €2.50 = €18,750 แบ่งเป็นทุนหุ้นสามัญ €7,500 และส่วนเกินมูลค่าหุ้น €11,250 ส่วนของผู้ถือหุ้นรวมยังเท่าเดิม"},{"ch":13,"ref":"บท 13 · หน้า 23–27","q":"Eastmen bought Formosa bonds at par for NT$20,000 and measures them at amortized cost. Their market value rises to NT$21,000. With no impairment or accrued interest included, what amount is reported for the bonds?","th":"Eastmen ซื้อหุ้นกู้ Formosa ที่พาร์ 20,000 ดอลลาร์ไต้หวัน ใช้วิธีราคาทุนตัดจำหน่าย ราคาตลาดขึ้นเป็น 21,000 หากไม่มีการด้อยค่าและแยกดอกเบี้ยค้างรับออก จะรายงานหุ้นกู้เท่าไร","o":["NT$21,000","NT$1,000","NT$20,000","NT$19,000"],"a":2,"hint":"ดูวิธีวัดมูลค่าก่อน ราคาตลาดที่เปลี่ยนไปต้องปรับเข้าบัญชีทุกวิธีหรือไม่","why":"ซื้อที่พาร์จึงไม่มีส่วนลดหรือส่วนเกินให้ตัดจำหน่าย วิธีราคาทุนตัดจำหน่ายไม่ปรับยอดตามราคาตลาดที่เพิ่มขึ้น 1,000 ยอดหุ้นกู้จึงยังเป็น 20,000 ดอลลาร์ไต้หวัน"},{"ch":13,"ref":"บท 13 · หน้า 51–53","q":"Stefan bought FVTOCI debt securities for £500,000. Their value rose to £575,000 in 2021 and fell to £430,000 just before sale in 2022. What is the 2022 fair value change before recycling?","th":"Stefan ซื้อตราสารหนี้ FVTOCI ที่ £500,000 สิ้นปี 2021 มีมูลค่า £575,000 และก่อนขายปี 2022 เหลือ £430,000 เฉพาะปี 2022 มูลค่ายุติธรรมเปลี่ยนไปเท่าไรก่อนโอนผลสะสมเข้ากำไรขาดทุน","o":["£70,000 loss","£145,000 loss","£75,000 gain","£145,000 gain"],"a":1,"hint":"โจทย์ถามการเปลี่ยนแปลงในปีเดียว เลือกยอดตั้งต้นของปี 2022 ให้ถูก","why":"ต้นปีมีมูลค่า £575,000 ก่อนขายเหลือ £430,000 จึงลดลง £145,000 ในปีนี้ ส่วนผลขาดทุนสะสมตั้งแต่ซื้อคือ £500,000 − £430,000 = £70,000"},{"ch":13,"ref":"บท 13 · หน้า 82–84","q":"Stefan elected FVTOCI for an equity portfolio bought for £500,000 and sold for £430,000. After the final fair value update, how much of the cumulative loss is recycled to profit or loss on sale?","th":"Stefan เลือกวัดเงินลงทุนในหุ้นแบบ FVTOCI ซื้อ £500,000 ขาย £430,000 หลังปรับมูลค่ายุติธรรมครั้งสุดท้าย ต้องโอนผลขาดทุนสะสมเข้ากำไรขาดทุนตอนขายเท่าไร","o":["£70,000","£430,000","£500,000","£0"],"a":3,"hint":"สังเกตคำว่า equity กติกาโอนผลสะสมเมื่อขายต่างจากตราสารหนี้ FVTOCI","why":"ขาดทุนสะสม 500,000 − 430,000 = £70,000 สำหรับหุ้นที่เลือก FVTOCI ไม่โอนผลสะสมเข้ากำไรขาดทุน จึงตอบ £0 ตัวอย่างในชีทโอน £70,000 ไปกำไรสะสมภายในส่วนของผู้ถือหุ้น"},{"ch":13,"ref":"บท 13 · หน้า 55–56","q":"Westhood bought an ABM bond for £5,000 and Jaquar shares for £27,500, both at FVTPL. It also paid £600 in broker fees. What is the combined initial investment balance when fees are expensed?","th":"Westhood ซื้อหุ้นกู้ ABM ราคา £5,000 และหุ้น Jaquar ราคา £27,500 ทั้งคู่จัดเป็น FVTPL มีค่านายหน้าอีก £600 เมื่อบันทึกค่านายหน้าเป็นค่าใช้จ่าย มูลค่าเงินลงทุนเริ่มแรกรวมเท่าไร","o":["£33,100","£32,500","£31,900","£27,500"],"a":1,"hint":"แยกยอดเดบิตบัญชีเงินลงทุนออกจากยอดเงินสดทั้งหมดที่จ่าย","why":"รวมราคาตราสารสองรายการ 5,000 + 27,500 = £32,500 ค่านายหน้า £600 ลงเป็นค่าใช้จ่ายต่างหาก จึงจ่ายเงินสดรวม £33,100"},{"ch":13,"ref":"บท 13 · หน้า 86–91","q":"Kimball paid €200,000 for 20% of Holland and uses the equity method. Holland earned €50,000 and paid Kimball €5,000 in dividends. What is the year-end investment balance?","th":"Kimball ซื้อหุ้น Holland 20% ด้วยเงิน €200,000 ใช้วิธีส่วนได้เสีย ปีนี้ Holland มีกำไร €50,000 และจ่ายเงินปันผลให้ Kimball €5,000 สิ้นปีเงินลงทุนมียอดเท่าไร","o":["€205,000","€210,000","€215,000","€195,000"],"a":0,"hint":"บวกส่วนแบ่งกำไร แล้วคิดว่าปันผลที่ได้รับไปแล้วมีผลต่อยอดเงินลงทุนอย่างไร","why":"ส่วนแบ่งกำไรคือ 50,000 × 20% = €10,000 ปันผล €5,000 เป็นยอดที่ Kimball ได้รับแล้ว จึงหักเต็มจำนวน ยอดปลายปี = 200,000 + 10,000 − 5,000 = €205,000"},{"ch":14,"ref":"บท 14 · หน้า 32, 48–50","q":"Silmaril bought land for $1,700, paying $1,650 cash and issuing an unpaid $50 note. Which cash flow arises from this purchase this year?","th":"Silmaril ซื้อที่ดินราคา $1,700 จ่ายเงินสด $1,650 และออกตั๋วเงิน $50 ที่ยังไม่ได้ชำระ ปีนี้ต้องแสดงกระแสเงินสดจากการซื้อที่ดินอย่างไร","o":["$1,700 investing outflow","$50 financing inflow","$1,650 investing outflow","$1,650 operating outflow"],"a":2,"hint":"วงเฉพาะยอดที่เงินสดเคลื่อนไหวจริง แล้วจัดหมวดจากประเภทสินทรัพย์ที่ซื้อ","why":"ซื้อที่ดินเป็นกิจกรรมลงทุน เงินสดออกจริง 1,700 − 50 = $1,650 ส่วนที่ออกตั๋วเงิน $50 ยังไม่มีเงินสดเคลื่อนไหว จึงแยกเป็นรายการที่ไม่ใช้เงินสด"},{"ch":14,"ref":"บท 14 · หน้า 32, 41, 49–50","q":"Silmaril sold equipment for $600 cash. Cost was $1,200 and accumulated depreciation was $800. Under the indirect method, how should pretax income be adjusted for the sale, and what is the investing inflow?","th":"Silmaril ขายอุปกรณ์ได้เงินสด $600 ราคาทุน $1,200 ค่าเสื่อมราคาสะสม $800 ถ้าเริ่มงบกระแสเงินสดวิธีทางอ้อมจากกำไรก่อนภาษี ต้องปรับกำไรจากการขายในกิจกรรมดำเนินงานอย่างไร และมีเงินสดเข้าจากการลงทุนเท่าไร","o":["Deduct $200, inflow $600","Add $200, inflow $600","Deduct $600, inflow $200","Deduct $200, inflow $400"],"a":0,"hint":"หามูลค่าตามบัญชีของเครื่องก่อน แยกกำไรที่รวมอยู่ในกำไรก่อนภาษีออกจากเงินสดที่รับทั้งก้อน","why":"อุปกรณ์เหลือมูลค่า 1,200 − 800 = $400 ขาย $600 จึงมีกำไร $200 ให้หักกำไรนี้ออกจากกิจกรรมดำเนินงาน แล้วแสดงเงินสดรับเต็ม $600 ในกิจกรรมลงทุน"},{"ch":15,"ref":"บท 15 · หน้า 50","q":"A and B both have EBIT margins of 10%. Interest expense is 3% of sales for A and zero for B. Each pays tax at 30% of pretax income. By how many percentage points does B’s net profit margin exceed A’s?","th":"A และ B มีกำไรก่อนดอกเบี้ยและภาษี 10% ของยอดขายเท่ากัน A มีดอกเบี้ยจ่าย 3% ของยอดขาย ส่วน B ไม่มี ทั้งคู่เสียภาษี 30% ของกำไรก่อนภาษี อัตรากำไรสุทธิของ B สูงกว่า A กี่จุดเปอร์เซ็นต์","o":["3.0 points","0.9 points","7.0 points","2.1 points"],"a":3,"hint":"สมมติแต่ละบริษัทขายได้ 100 บาท หักดอกเบี้ยก่อน แล้วค่อยคิดภาษีของแต่ละบริษัท","why":"A เหลือกำไรสุทธิ (10 − 3) × 70% = 4.9 บาท ส่วน B เหลือ 10 × 70% = 7 บาท ต่อรายได้ 100 บาท B จึงมีอัตรากำไรสุทธิสูงกว่า 7% − 4.9% = 2.1 จุดเปอร์เซ็นต์"}]};
+const inClass=new URLSearchParams(location.search).get('mode')!=='cafe';
+const warmLesson=[{
+ title:'Sun Co. · รับประกันสินค้า',ref:'บท 9 · หน้า 54–55',
+ intro:'ร้านขายเครื่องใช้ไฟฟ้าพร้อมประกัน 1 ปี สมมติว่าต้นงวดไม่มียอดค้าง และมีลูกค้าเคลมเพียงครั้งเดียว',
+ head:['ข้อมูลที่ใช้','จำนวน'],rows:[['ก.ค. · ยอดขาย','NT$50,000'],['ค่าซ่อมที่คาดไว้','4% ของยอดขาย'],['ธ.ค. · ค่าอะไหล่','NT$800'],['ธ.ค. · ค่าแรงค้างจ่าย','NT$50']],
+ steps:[
+ {label:'ช่วงเวลาบันทึก',q:'When should Sun first recognize the estimated warranty expense?',th:'ควรบันทึกประมาณการค่ารับประกันครั้งแรกเมื่อไหร่',o:['In July, when the goods are sold','In December, on the first claim','When the warranty expires','Only when wages are paid'],a:0,hint:'การขายครั้งนี้ทำให้ร้านมีหน้าที่ซ่อมสินค้าให้ลูกค้าตั้งแต่เมื่อไหร่',why:'ในเดือนกรกฎาคม การขายพร้อมประกันทำให้ร้านมีภาระแล้ว และประมาณค่าซ่อมได้ จึงลงค่าใช้จ่ายและตั้งหนี้สินไว้ในงวดที่ขาย'},
+ {label:'ตั้งประมาณการ',q:'How much warranty expense should Sun recognize in July?',th:'จากยอดขายเดือนกรกฎาคม ต้องบันทึกค่ารับประกันเท่าไหร่',a:2000,unit:'NT$',hint:'คูณยอดขายด้วยสัดส่วนค่าซ่อมที่คาดไว้ แปลง 4% เป็น 0.04 ก่อน',why:'50,000 × 0.04 = 2,000 ลงเดบิตค่าใช้จ่ายรับประกันและเครดิตประมาณการหนี้สิน การตั้งยอดนี้ยังไม่มีเงินสดออก'},
+ {label:'ใช้สิทธิ์ซ่อม',q:'How much of the provision is used by the December claim?',th:'การซ่อมในเดือนธันวาคมทำให้ประมาณการหนี้สินลดลงเท่าไหร่',a:850,unit:'NT$',hint:'รวมค่าอะไหล่และค่าแรง แม้ค่าแรงยังค้างจ่าย',why:'800 + 50 = 850 เดบิตประมาณการหนี้สิน 850 และเครดิตวัสดุ 800 กับค่าแรงค้างจ่าย 50 เพราะรับรู้ค่าใช้จ่ายไว้แล้วในเดือนขาย'},
+ {label:'ยอดคงเหลือ',q:'What is the remaining warranty provision after the claim?',th:'หลังซ่อมเสร็จ ยังเหลือประมาณการหนี้สินรับประกันเท่าไหร่',a:1150,unit:'NT$',hint:'เริ่มจากยอดที่ตั้งไว้ตอนขาย แล้วหักยอดที่ใช้ซ่อมไป',why:'2,000 − 850 = 1,150 เป็นหนี้สินที่เหลือไว้รองรับการซ่อมในอนาคต ยอดนี้จึงต่างจากค่าใช้จ่าย 2,000 ที่บันทึกตอนขาย'}
+ ]}];
+const ratioLabels=[['กำไรขั้นต้น B','กำไรดำเนินงาน B','กำไรสุทธิ A','ส่วนต่างกำไรสุทธิ','วิเคราะห์ A กับ B'],['กำไรขั้นต้น','เทียบกับปีฐาน','ปีที่กำไรสูงสุด','ยอดขายเปลี่ยนไป','กำไรเปลี่ยนไป','วิเคราะห์ 5 ปี'],['Net margin','Asset turnover','Equity multiplier','ROE','ตัวขับเคลื่อน ROE','เขียนวิเคราะห์ ROE']];
+const lessons=[warmLesson,courseData.ratio,courseData.bond,courseData.flow];
+const shortCases=[['Sun Co.'],['A vs B','ASUS · 5 ปี','DuPont'],['Central Trucking','Lily','Denver'],['ทางอ้อม','ปิดงบ','ทางตรง']];
+function flatten(group,t){
+ return group.flatMap((lesson,c)=>lesson.steps.map((q,s)=>({...q,lesson,c,s,label:q.label||ratioLabels[c][s],type:q.type||(q.o?'choice':'number')})))
+}
+const sets=inClass?[...lessons.map(flatten),courseData.quiz.map(q=>({...q,label:q.ref,type:'choice'}))]:[warm,ratios,bonds,cash,tests];
+const storageKey='ba5300.practice.2026.'+(inClass?'class':'cafe');
+function boot(){
+ let state=fresh();
+ try{state=loadState(JSON.parse(localStorage.getItem(storageKey)))}catch{el('warn').hidden=false}
+ el('mode').innerHTML=[['happy','ticket-percent','Happy Bond'],['class','book-open','ตามชีท'],['cafe','coffee','ร้านกาแฟ']].map(([m,ic,label])=>'<a href="?mode='+m+'" '+(m===(inClass?'class':'cafe')?'aria-current="page"':'')+'>'+icon(ic,16)+label+'</a>').join('');
+ el('caption').textContent=inClass?'ตัวเลขจากชีท · โจทย์เรียบเรียงใหม่':'ลองทำบัญชีร้านกาแฟ';
+ el('badge').innerHTML=icon(inClass?'book-open-check':'coffee',22);
+ el('brand').textContent=inClass?'BA5300 · ฝึกตามชีท':'Bean & Books';
+ el('credit').textContent=(inClass?'อ้างอิงเลขหน้า PDF บท 9 และ 11–15 · ':'')+'เก็บคำตอบแยกแต่ละชุดในเบราว์เซอร์นี้';
+ return state
+}
+function switcher(q){
+ if(!inClass||tab()===4||!q.lesson||lessons[tab()].length<2||st.review)return '';
+ return '<nav class="casenav" aria-label="เลือกกรณีฝึก">'+shortCases[tab()].map((label,c)=>{
+  const start=sets[tab()].findIndex(v=>v.c===c),first=sets[tab()].findIndex((v,j)=>v.c===c&&!stat(tab(),j).done);
+  const dest=first<0?start:first;
+  return btn('jump','<span>'+(c+1)+'</span>'+label,'casebtn','aria-pressed="'+(q.c===c)+'" data-value="'+dest+'"')
+ }).join('')+'</nav>'
+}
+function historyBlock(q){
+ const done=s=>s<=q.s&&stat(tab(),idx()-q.s+s).done;
+ const solved=q.lesson.steps.map((s,j)=>({...s,j})).filter(v=>!v.o&&v.type!=='essay'&&done(v.j));
+ if(tab()===2&&q.c===0){
+   const amt=s=>done(s)?money(q.lesson.steps[s].a):'<span class="blank">···</span>';
+   return '<div class="record ledger"><div class="tiny">ตารางตัดส่วนลด · เติมเมื่อทำแต่ละขั้นเสร็จ</div>'+table(['งวด','จ่ายสด','ดอกเบี้ย','ตัดลด','ยอดปลายงวด'],[[1,amt(0),amt(1),amt(2),amt(3)],[2,amt(0),amt(4),amt(5),amt(6)]],q.s<7?[q.s<=3?0:1]:[])+'</div>'
+ }
+ if(!solved.length)return '';
+ return '<div class="trail" aria-label="คำตอบที่ทำแล้ว">'+solved.map(v=>'<div><span>'+escape(sets[tab()][idx()-q.s+v.j].label)+'</span><b>'+money(v.a)+' '+escape(v.unit)+'</b></div>').join('')+'</div>'
+}
+function classScene(q){
+ const d=q.lesson,t=tab();
+ let graph='';
+ if(t===1&&q.c===1){
+  graph='<div class="spark" aria-label="กราฟยอดขายและต้นทุนขาย ปี 2019 ถึง 2023">'+d.rows.map(r=>'<div><div class="bars2">'+r.slice(1).map(v=>'<i style="height:'+parseNum(v)/4600+'%"></i>').join('')+'</div><span>'+r[0]+'</span></div>').join('')+'</div><div class="spark-key"><i></i>ยอดขาย<i></i>ต้นทุนขาย</div>'
+ }
+ const data='<div class="record sheetdata">'+table(d.head.map(escape),d.rows.map(r=>r.map(escape)))+'</div>';
+ return panel('course','<div class="row wrap"><span class="src">'+icon('book-open',15)+escape(d.ref)+'</span><span class="tiny">ขั้นที่ '+(q.s+1)+' / '+d.steps.length+'</span></div><div><h3>'+escape(d.title)+'</h3><p class="intro">'+escape(d.intro)+'</p></div>'+graph+data+historyBlock(q))
+}
+
+const refs=['บัญชีเบื้องต้น','บท 15 · วิเคราะห์งบ','บท 11 และ 13 · หุ้นกู้','บท 14 · กระแสเงินสด','บท 9 และ 11–15'];
+const all=sets.reduce((a,b)=>a+b.length,0);
+const fresh=()=>({v:3,tab:0,ix:sets.map(()=>0),records:{},th:true,notes:{},review:null,recap:false});
+const valid=x=>x?.v===3&&Array.isArray(x.ix)&&x.ix.length===5&&x.ix.every((v,i)=>Number.isInteger(v)&&v>=0&&v<sets[i].length)&&!!sets[x.tab]&&x.records&&x.notes;
+const loadState=x=>valid(x?.privateContent)?x.privateContent:valid(x)?x:fresh();
+let st=boot();
+let chosen=null,typed='',hint=false,wrong=false,picking=false,error='',drag=null,confirmAgain=false;
+const tab=()=>st.tab;
+const idx=()=>st.ix[tab()];
+const key=(t=tab(),i=idx())=>t+'-'+i;
+const stat=(t=tab(),i=idx())=>st.records[key(t,i)]||{};
+const asked=()=>sets[tab()][idx()];
+const count=(t,f)=>sets[t].filter((_,i)=>f(stat(t,i))).length;
+const achieved=r=>!!r.done;
+const passed=t=>count(t,achieved);
+const whole=()=>sets.reduce((a,_,i)=>a+passed(i),0);
+const needs=r=>!!(r.fail||r.peek);
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(st))}catch{el('warn').hidden=false}
+}
+function clear(){chosen=null;typed='';hint=false;wrong=false;error='';drag=null;picking=false;confirmAgain=false}
+function go(t,i){
+ const same=tab()===t&&asked()?.lesson===sets[t][i]?.lesson;
+ clear();st.tab=t;st.ix[t]=i;st.recap=false;render();save();
+ if(window.matchMedia?.('(max-width: 740px)').matches&&window.scrollY>80){
+  const point=root.querySelector(same&&inClass&&t<4?'.ask':'#fb-status');
+  point?.scrollIntoView({block:'start'})
+ }
+}
+function row(a,b){return '<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'}
+const btn=(act,text,cls='soft',attrs='')=>'<button type="button" class="'+cls+'" data-act="'+act+'" '+attrs+'>'+text+'</button>';
+const note=(s)=>{el('note').textContent=s};
+const panel=(cl,html)=>'<section class="scene '+cl+'">'+html+explore()+'</section>';
+const title=(iconName,txt)=>'<div class="row left sheettitle">'+icon(iconName,19)+txt+'</div>';
+function receipt(){
+ const late=idx()===3;
+ return panel('dotted','<div class="receipt"><span class="tape"></span><div class="center green">'+icon('coffee',28)+'</div><div class="coffeeName">Bean &amp; Books</div><div class="center tiny">'+(late?'เดือนถัดมา · ลูกค้าชำระครบ':'ORDER 024 · ส่งของครบแล้ว')+'</div><div class="dash"></div>'+row('Iced latte × 12','฿1,200')+row('Cost of goods sold','฿720')+'<div class="dash"></div>'+row('Paid on delivery','฿300')+row(late?'Paid next month':'Due next month',late?'฿900':'?')+'<div class="barcd"></div></div><div class="tiny center">'+(st.th?'ขาย 1,200 · ต้นทุน 720 · รับวันส่ง 300 บาท':'THB · Payment in two instalments')+'</div>')
+}
+function table(head,rows,lit=[]){
+ return '<table><thead><tr>'+head.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(lit.includes(i)?'lit':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function ratioScene(){
+ const i=idx(),full=i>=6,liquidity=i===2||i===3,solv=i===5;
+ const data=[['Sales', '1,000','1,200','1,500'],['Net income',100,96,90],['CFO',120,86,45],['Current assets',300,380,480],['Inventory',100,150,240],['Prepaid',20,30,30],['Current liabilities',150,200,300],['EBIT',160,160,160],['Interest',20,32,40]];
+ const ids=liquidity?[3,4,5,6]:solv?[7,8]:full?[0,1,2,4]:[0,1,2];
+ const data2=[['ยอดขาย','กำไรสุทธิ','เงินสดงานหลัก','สินทรัพย์หมุนเวียน','สินค้า','จ่ายล่วงหน้า','หนี้หมุนเวียน','กำไรก่อนดอกเบี้ยและภาษี','ดอกเบี้ยจ่าย']];
+ const chosenRows=ids.map(k=>[st.th?data2[0][k]:data[k][0],...data[k].slice(1)]);
+ const cols=liquidity?[[300,100],[380,150],[480,240]]:solv?[[160,20],[160,32],[160,40]]:[[1000,100],[1200,96],[1500,90]];
+ const high=Math.max(...cols.map(a=>a[0]));
+ const bars=cols.map(([v,n],j)=>'<div class="year"><span>'+money(v)+'</span><div class="stack" style="height:'+Math.round(109*v/high)+'px"><div class="money" style="height:'+(100*n/v)+'%"></div></div><span class="tiny">ปี '+(j+1)+'</span></div>').join('');
+ const first=liquidity?'สินทรัพย์หมุนเวียน':solv?'EBIT':'ยอดขาย',second=liquidity?'สินค้า':solv?'ดอกเบี้ย':'กำไรสุทธิ';
+ return panel('',title('store','Bean &amp; Books · 3 ปี')+'<div class="stats" role="img" aria-label="'+first+' และสัดส่วน'+second+' ปี 1 ถึงปี 3 ดูยอดในตาราง">'+bars+'</div><div class="legend"><span><i class="square sky"></i>ส่วนที่เหลือของ'+first+'</span><span><i class="square"></i>'+second+'</span></div><div class="record"><div class="tiny">หน่วยพันบาท</div>'+table(['รายการ','ปี 1','ปี 2','ปี 3'],chosenRows)+'</div>')
+}
+function bondScene(){
+ const i=idx();
+ const shown=n=>stat(2,n).done||i>n;
+ const val=(n,x)=>shown(n)?x:i===n?'?':'·';
+ const h=shown(6)?89940:shown(5)?89664:89406;
+ return panel('',title('landmark','Issuer · บริษัทผู้ออก')+'<div class="record">'+row('Face value','100,000')+row('Issue price','89,406')+row('Coupon / Market ต่อปี','12% / 14%')+row('10 ปี · Semiannual','ปีละ 2 ครั้ง')+'</div><div class="row"><div class="tiny">มูลค่าหนี้ตามบัญชี</div><div class="tiny">หน้าตั๋ว</div></div><div class="ruler"><i style="width:'+h/1000+'%"></i><em style="left:'+h/1000+'%"></em></div><div class="row"><b class="green">'+money(h)+'</b><b>100,000</b></div>'+(i<7?'<div class="record"><div class="tiny">Effective interest · บาทเต็ม</div>'+table(['งวด','จ่ายสด','ดอกเบี้ย','ตัดลด','ปลายงวด'],[[1,val(2,'6,000'),val(3,'6,258'),val(4,'258'),val(5,'89,664')],[2,shown(2)?'6,000':'·',val(6,'6,276'),shown(6)?'276':'·',shown(6)?'89,940':'·']],i>=2?[i>=6?1:0]:[])+'</div>':'<div class="record">'+row('ส่วนลดทั้งหมด','10,594')+row('จำนวนงวด','20')+'</div>'))
+}
+function flowScene(){
+ const i=idx(),f=flows[i],known=flows.map((e,j)=>stat(3,j).done||j<i);
+ let totals=[0,0,0];flows.forEach((x,j)=>{if(known[j]&&x[3]<3)totals[x[3]]+=x[2]});
+ const card=f?'<div class="voucher" '+(stat().done?'':'draggable="true" data-ticket="true"')+'><div class="row"><span class="kicker">TRANSACTION 0'+(i+1)+'</span>'+icon(f[6],22)+'</div><b>'+f[0]+'</b>'+(st.th?'<div class="sub">'+f[1]+'</div>':'')+'<div class="dash"></div><div class="row"><span class="tiny">'+(f[3]===3?'มูลค่าตามตั๋ว':f[2]>0?'เงินสดรับ':'เงินสดจ่าย')+'</span><span class="large">฿'+money(Math.abs(f[2]))+'</span></div></div>':'';
+ const ledger='<div class="subtotal"><div class="tiny">'+(f?'ยอดสะสมถึงรายการที่จัดแล้ว':'ยอดสุทธิทั้งงวด · บาท')+'</div>'+['CFO · งานหลัก','CFI · ลงทุน','CFF · จัดหาเงิน'].map((n,j)=>'<div class="slot"><span>'+n+'</span><b>'+signed(totals[j])+'</b></div>').join('')+'</div>';
+ if(i===10)return panel('',title('list-plus','Indirect method')+'<div class="record">'+row('Net income','530')+row('Depreciation','60')+row('Gain on sale','30')+row('AR เพิ่ม','80')+row('AP เพิ่ม','40')+'</div><div class="tiny center">มีเพียง 4 รายการที่ต้องปรับ</div>');
+ if(i===9)return panel('',title('receipt-text','เครื่องบดกาแฟ')+'<div class="record">'+row('Book value','90')+row('Cash received','120')+'</div>'+ledger);
+ return panel('',card||title('wallet','เงินสดต้นงวด 300 บาท'),ledger+(f?'<div class="tiny center">ลากบัตรไปวาง หรือแตะหมวดที่เลือก</div>':''))
+}
+
+const playData={
+ '0-2':['รับเงินวันส่ง',0,1200,100,300,' บาท'],
+ '1-3':['สต๊อกในสินทรัพย์ 480',0,400,10,240,' พัน'],
+ '2-0':['ดอกเบี้ยตลาดต่อปี',8,18,1,14,'%']
+};
+const played={};
+function tryVal(k,v){
+ if(k==='0-2')return 'ลูกหนี้ '+money(1200-v)+' บาท · กำไรขั้นต้น 480 บาท';
+ if(k==='1-3')return 'Current 1.60 เท่า · Quick '+((480-v-30)/300).toFixed(2)+' เท่า';
+ const rate=v/200,disc=Math.pow(1+rate,-20),price=100000*disc+6000*(1-disc)/rate;
+ return (v===12?'At par':v>12?'Discount':'Premium')+' · ราคา '+money(Math.round(price))+' บาท'
+}
+function explore(){
+ if(inClass)return '';
+ const k=key(),a=playData[k];if(!a||!stat().done)return '';
+ const [label,min,max,step,def,unit]=a,v=played[k]??def;
+ return '<div class="lab-try"><div class="kicker">WHAT IF · ลองเลื่อนดูผล</div><div class="row"><label for="fb-slider">'+label+'</label><b id="fb-val">'+money(v)+unit+'</b></div><input id="fb-slider" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-describedby="fb-read"><div class="green" id="fb-read" aria-live="polite">'+tryVal(k,v)+'</div></div>'
+}
+function slide(v){
+ const k=key();played[k]=v;
+ el('val').textContent=money(v)+playData[k][5];el('read').textContent=tryVal(k,v);
+}
+
+const answerText=q=>q.type==='number'?money(q.a)+' '+q.unit:q.o?q.o[q.a]:'';
+function scoreInfo(t){
+ const objective=sets[t].filter(q=>q.type!=='essay').length;
+ const first=count(t,r=>r.done&&!needs(r)&&!r.essay&&!r.help&&!r.retried);
+ return {objective,first,review:count(t,needs)}
+}
+function showHeader(){
+ const t=tab(),i=idx(),a=sets[t];
+ el('total').innerHTML=icon('circle-check',16)+'<span>ทำแล้ว '+whole()+' / '+all+'</span>';
+ el('menu').innerHTML=sections.map((v,j)=>btn('tab',icon(icons[j],17)+v,'tab','data-value="'+j+'" aria-pressed="'+(j===t)+'" aria-label="'+v+' ทำแล้ว '+passed(j)+' จาก '+sets[j].length+'"')).join('');
+ el('status').innerHTML='<span class="tiny">'+(st.review?'ทวนข้อที่พลาด':'ข้อ '+(i+1)+' / '+a.length)+'</span><div class="beads" role="progressbar" aria-label="ทำแล้วในบทนี้" aria-valuemin="0" aria-valuenow="'+passed(t)+'" aria-valuemax="'+a.length+'">'+a.map((q,j)=>{let r=stat(t,j);return '<i class="bead '+(j===i&&!st.recap&&!picking?'sel':needs(r)?'retry':r.done?'done':'')+'"></i>'}).join('')+'</div>'+btn('thai',icon('languages',16)+(st.th?'ไทย + EN':'EN'),'mini '+(st.th?'on':''),'aria-pressed="'+st.th+'" aria-label="แสดงคำแปลไทย"');
+}
+function choices(q,r){
+ const isDone=r.done;
+ const pick=isDone?q.a:chosen;
+ if(q.type==='essay')return '<textarea class="boxwrite" aria-label="คำตอบภาษาไทย" maxlength="1500" rows="4" placeholder="จากตัวเลขที่เห็น… จึงควร…">'+escape(st.notes[key()]||'')+'</textarea>';
+ if(q.type==='number')return '<div class="entry">'+icon('calculator',20)+'<input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="ใส่คำตอบ" aria-label="คำตอบ '+q.unit+'" value="'+escape(isDone?money(q.a):typed)+'" '+(isDone?'readonly':'')+'><span>'+q.unit+'</span>'+(inClass&&!isDone?btn('neg','±','neg','aria-label="สลับเครื่องหมายบวกหรือลบ"'):'')+'</div>';
+ const draggable=q.type==='drag',sort=q.type==='sort';
+ const single=q.o.some(s=>s.length>19)||tab()===4||sort;
+ let s=draggable&&!isDone?'<div class="drop '+(chosen!==null?'active':'')+'" data-target="amount">'+(chosen!==null?icon('check',16)+q.o[chosen]:icon('move',16)+'ลากยอดมาวาง หรือแตะคำตอบ')+'</div>':'';
+ s+='<div class="ansgrid '+(single?'list':'')+'">';
+ s+=q.o.map((v,j)=>{
+ const pressed=pick===j;
+ let symbol=String.fromCharCode(65+j);
+ if(sort)symbol=icon(['store','construction','landmark','file-minus'][j],17);
+ if(isDone&&q.a===j)symbol=icon('check',16);
+ const mark=pressed&&(wrong||isDone)?(isDone?' good':' bad'):'';
+ return btn('choose','<span class="letter">'+symbol+'</span><span>'+escape(v)+'</span>','pick'+mark,'data-value="'+j+'" aria-pressed="'+pressed+'" '+(isDone?'disabled':(draggable?'draggable="true" data-amount="'+j+'"':sort?'data-bucket="'+j+'"':'')))
+ }).join('');
+ return s+'</div>'
+}
+
+
+function markHelp(){st.records[key()]={...stat(),help:true}}
+function promptArea(q,r){
+ const mc=tab()===4;
+ const top='<div class="metas"><span class="step-label">'+escape(q.label)+'</span>'+(q.type==='essay'?'<span class="chip">Essay</span>':r.done?'<span class="chip">'+icon('check',14)+(r.peek?'ดูเฉลยแล้ว':'ทำแล้ว')+'</span>':'')+'</div>';
+ const prompt='<div><h2>'+escape(q.q)+'</h2>'+(st.th?'<p class="tha">'+escape(q.th)+'</p>':'')+'</div>';
+ let why='',actions='';
+ if(r.done){
+  const essay=q.type==='essay',peek=r.peek;
+  why=essay?'<div class="model"><b>แนวคำตอบสำหรับเทียบ</b><div>'+(inClass?escape(q.why):q.why)+'</div></div><div class="tiny">ลองเช็กว่ามีตัวเลข เหตุผล และผลที่ตามมา ข้อนี้ประเมินด้วยตัวเอง</div>':'<div class="result '+(!peek?'yes':'')+'">'+icon(peek?'book-open-check':'circle-check-big',19)+'<div><b>'+(peek?'เฉลย · '+answerText(q):(r.fail||r.retried)?'ถูกแล้ว · ลองใหม่จนได้คำตอบ':'ถูกต้อง · '+answerText(q))+'</b>'+q.why+'</div></div>';
+  const last=st.review?st.review.length<=1:idx()===sets[tab()].length-1;
+  actions=(essay?'':btn('again',icon('rotate-ccw')+'ลองอีกครั้ง'))+btn('next',(last?'ดูผลบทนี้':'ข้อถัดไป')+icon('arrow-right',18),'main');
+ }else{
+  if(error)why='<div class="tip" role="alert">'+icon('circle-alert')+'<div>'+error+'</div></div>';
+  else if(wrong||hint){
+   const failText=(q.mist&&q.mist[chosen])||(q.traps&&q.traps[String(parseNum(typed))])||q.hint;
+   why='<div class="tip">'+icon('lightbulb',18)+'<div>'+(wrong?'<b>ยังไม่ตรง ลองคิดอีกครั้ง</b><br>':'')+(wrong?failText:q.hint)+'</div></div>'
+  }
+  const can=q.type==='essay'?(st.notes[key()]||'').trim().length>0:q.type==='number'?typed.trim().length>0:chosen!==null;
+  actions=btn('hint',icon('lightbulb',17)+(hint?'ซ่อนคำใบ้':'คำใบ้'),'soft','aria-pressed="'+hint+'"')+((r.fail||hint)&&q.type!=='essay'?btn('peek','ดูเฉลย','soft'):'')+btn('check',q.type==='essay'?'เทียบคำตอบ':wrong?'ตรวจอีกครั้ง':'ตรวจคำตอบ','main',can?'':'disabled');
+ }
+ const form='<div class="ask">'+(mc?'':top+prompt)+choices(q,r)+why+'<div class="action">'+actions+'</div></div>';
+ if(mc)return '<div class="exam">'+panel('','<div class="row"><div class="logo">'+icon(chapterIcons[q.ch],20)+'</div><span class="kicker">BA5300 · Q'+String(idx()+1).padStart(2,'0')+'</span></div>'+top+prompt)+form+'</div>';
+ return '<div class="stage">'+(inClass?classScene(q):[receipt,ratioScene,bondScene,flowScene][tab()]())+form+'</div>'
+}
+function listView(){
+ const t=tab();
+ return '<div class="picker"><div class="row"><b>เลือกข้อฝึก · '+sections[t]+'</b>'+btn('map',icon('x')+'ปิด','mini')+'</div><div class="tiny">✓ ทำแล้ว　↻ เคยพลาดหรือดูเฉลย</div><div class="pickgrid '+(inClass?'bycase':'')+'">'+sets[t].map((q,j)=>{
+ const r=stat(t,j);
+ return btn('jump','<span>'+String(j+1).padStart(2,'0')+'</span><span>'+(inClass?(t===4?q.ref:'<small>'+escape(shortCases[t][q.c])+'</small>'+escape(q.label)):t===4?'บท '+q.ch:t===3&&j<8?['เก็บเงิน','วัตถุดิบ','เครื่องชง','เงินกู้','ออกตั๋ว','เครื่องบด','คืนหนี้','ค่าแรง'][j]:q.label)+'</span>'+((r.done||r.fail)?icon(needs(r)?'rotate-ccw':'check',14):''),'mapitem '+(needs(r)?'retry':r.done?'pass':'')+(idx()===j?' current':''),'data-value="'+j+'"')
+ }).join('')+'</div></div>'
+}
+function finish(){
+ const t=tab(),ct=passed(t),full=ct===sets[t].length,s=scoreInfo(t);
+ const nxt=sets.findIndex((a,j)=>j>t&&passed(j)<a.length);
+ const other=nxt===-1?sets.findIndex((a,j)=>passed(j)<a.length):nxt;
+ const counts=sections.map((n,j)=>'<div class="row">'+btn('tab',icon(icons[j],17)+n,'soft','data-value="'+j+'"')+'<div class="tiny">'+passed(j)+' / '+sets[j].length+' ข้อ</div></div>').join('');
+ return '<div class="finish"><div class="row left"><div class="checkmark">'+icon('award',23)+'</div><h2>'+(full?'จบชุด '+sections[t]:'ผลการฝึก · '+sections[t])+'</h2></div><div class="sumroot"><div class="green large">'+s.first+' / '+s.objective+'</div><p class="sub">ข้อที่ตอบถูกครั้งแรกโดยไม่เปิดคำใบ้ · ไม่นับข้อเขียน</p></div><div class="record">'+counts+'</div>'+(s.review?btn('review',icon('repeat-2')+'ทวนเฉพาะข้อที่พลาดหรือดูเฉลย '+s.review+' ข้อ','main'):'')+(!full?btn('resume','ไปข้อที่ยังไม่ได้ทำ '+icon('arrow-right'),'main'):other>=0?btn('tab','ไปต่อ · '+sections[other]+icon('arrow-right'),'main','data-value="'+other+'"'):'<div class="result yes">'+icon('trophy')+'ฝึกครบทั้ง 5 ชุดแล้ว เลือกบทที่อยากทวนได้เลย</div>')+(confirmAgain?'<div class="tip">ล้างคำตอบเฉพาะบท '+sections[t]+' แล้วเริ่มใหม่ไหม</div><div class="action">'+btn('cancel','เก็บคำตอบไว้')+btn('reset','ยืนยันเริ่มใหม่','mini')+'</div>':btn('confirm',icon('rotate-ccw')+'เริ่มบทนี้ใหม่'))+'</div>'
+}
+function render(){
+ const t=tab(),i=idx(),q=asked(),r=stat();
+ showHeader();
+ el('board').innerHTML=picking?listView():st.recap?finish():switcher(q)+promptArea(q,r);
+ el('foot').innerHTML=(!picking&&!st.recap?btn('prev',icon('chevron-left',16)+'ย้อนกลับ','soft',i===0||st.review?'disabled':''):btn('back',icon('chevron-left')+'กลับไปทำโจทย์'))+btn('map',icon('layout-grid',15)+'เลือกข้อ','soft')+btn('summary',icon('chart-pie',15)+'ผลการฝึก','soft');
+ try{if(window.lucide)window.lucide.createIcons({attrs:{width:17,height:17}})}catch{}
+}
+function parseNum(text){
+ const v=text.trim().replaceAll('−','-').replaceAll('٫','.').replace(/[๐-๙]/g,x=>String(x.charCodeAt(0)-3664)).replace(/NT\$|[฿%$]/gi,'').trim();
+ if(!/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)$/.test(v))return NaN;
+ return Number(v.replaceAll(',',''))
+}
+function submit(peek=false){
+ const q=asked(),r=stat();
+ if(r.done)return;
+ const k=key();
+ error='';
+ if(q.type==='essay'){
+  if(!(st.notes[k]||'').trim()){error='ลองเขียนสักประโยคก่อนเทียบกับตัวอย่าง';render();return}
+  st.records[k]={...r,done:true,essay:true};render();save();note('เปิดแนวคำตอบแล้ว');return
+ }
+ let yes=false;
+ if(q.type==='number'&&!peek){
+  const n=parseNum(typed);
+  if(!Number.isFinite(n)){error='ตอบเป็นตัวเลข เช่น 250 หรือ 1.25';render();note(error);return}
+  yes=Math.abs(n-q.a)<0.000001
+ }else if(!peek){
+  if(chosen===null)return;
+  yes=chosen===q.a
+ }
+ if(!yes&&!peek){
+  wrong=true;st.records[k]={...r,fail:true};render();save();note('ยังไม่ถูก '+q.hint);return
+ }
+ st.records[k]={...r,done:true,peek:peek||!!r.peek};
+ wrong=false;hint=false;render();save();note((peek?'เฉลย ':'ถูกต้อง ')+q.why)
+}
+function selectChoice(j){if(stat().done||!asked().o||!Number.isInteger(j)||j<0||j>=asked().o.length)return;chosen=j;wrong=false;error='';render();note('เลือก '+asked().o[j])}
+function recap(){clear();st.recap=true;st.review=null;render();save()}
+function next(){
+ if(!stat().done)return;
+ if(st.review){
+  st.review.shift();
+  if(!st.review.length){recap();return}
+  const t=tab(),j=st.review[0];st.records[key(t,j)]={retried:true};go(t,j);return
+ }
+ if(idx()+1>=sets[tab()].length){recap();return}
+ go(tab(),idx()+1)
+}
+function jump(t,j){st.review=null;go(t,j)}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled||!root.contains(b))return;
+ const a=b.dataset.act,n=Number(b.dataset.value),t=tab(),i=idx();
+ switch(a){
+ case 'tab':{
+ const j=st.ix[n],start=passed(n)===sets[n].length;
+ jump(n,j);if(start)recap();break}
+ case 'map':picking=!picking;confirmAgain=false;render();break;
+ case 'jump':jump(t,n);break;
+ case 'thai':st.th=!st.th;render();save();break;
+ case 'choose':selectChoice(n);break;
+ case 'neg':{
+  const field=root.querySelector('.entry input');
+  if(!field||field.readOnly)break;
+  typed=field.value.trim().replace(/^\+/,'');typed=/^[-−]/.test(typed)?typed.slice(1):'-'+typed;
+  field.value=typed;field.focus();wrong=false;error='';
+  const ok=root.querySelector('[data-act="check"]');if(ok)ok.disabled=!typed||typed==='-';
+  root.querySelector('.tip')?.remove();break}
+ case 'check':submit();break;
+ case 'hint':hint=!hint;wrong=false;error='';if(hint)markHelp();render();save();note(hint?asked().hint:'ซ่อนคำใบ้แล้ว');break;
+ case 'peek':submit(true);break;
+ case 'again':st.records[key()]={...stat(),done:false,retried:true,peek:false};go(t,i);break;
+ case 'next':next();break;
+ case 'prev':if(i>0)jump(t,i-1);break;
+ case 'summary':recap();break;
+ case 'back':picking=false;st.recap=false;render();save();break;
+ case 'resume':{let j=sets[t].findIndex((_,k)=>!stat(t,k).done);if(j>=0)jump(t,j);break}
+ case 'review':{
+ const arr=sets[t].map((_,j)=>j).filter(j=>needs(stat(t,j)));
+ if(arr.length){st.review=arr;st.records[key(t,arr[0])]={retried:true};go(t,arr[0])}break}
+ case 'confirm':confirmAgain=true;render();break;
+ case 'cancel':confirmAgain=false;render();break;
+ case 'reset':if(confirmAgain){sets[t].forEach((_,j)=>{delete st.records[key(t,j)];delete st.notes[key(t,j)]});jump(t,0)}break;
+ }
+});
+let editTimer;
+root.addEventListener('input',e=>{
+ const e1=e.target;if(e1.id==='fb-slider'){slide(Number(e1.value));return}
+ if(e1.tagName==='TEXTAREA'){
+  st.notes[key()]=e1.value.slice(0,1500);clearTimeout(editTimer);editTimer=setTimeout(()=>{save();editTimer=null},220)
+ }else if(e1.tagName==='INPUT'){typed=e1.value.slice(0,30);wrong=false;error=''}else return;
+ const b=root.querySelector('[data-act="check"]');if(b)b.disabled=!e1.value.trim(); if(e1.tagName==='INPUT'){const tip=root.querySelector('.tip');if(tip?.remove)tip.remove()}
+});
+root.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.type!=='range'&&e.target.tagName==='INPUT'&&!stat().done){e.preventDefault();submit()}
+});
+root.addEventListener('dragstart',e=>{
+ const card=e.target.closest('[data-amount],[data-ticket]');if(!card)return;
+ drag=card.hasAttribute('data-ticket')?'ticket':Number(card.dataset.amount);
+ if(e.dataTransfer){e.dataTransfer.setData('text/plain',String(drag));e.dataTransfer.effectAllowed='copy'}
+});
+function getDrop(t){return t.closest(drag==='ticket'?'[data-bucket]':'[data-target]')}
+root.addEventListener('dragover',e=>{if(drag===null)return;const b=getDrop(e.target);if(b){e.preventDefault();b.classList.add('dragover');if(e.dataTransfer)e.dataTransfer.dropEffect='copy'}});
+root.addEventListener('dragleave',e=>{const b=e.target.closest('.dragover');if(b&&!b.contains(e.relatedTarget))b.classList.remove('dragover')});
+root.addEventListener('dragend',()=>{drag=null;root.querySelectorAll('.dragover').forEach(z=>z.classList.remove('dragover'))});
+root.addEventListener('drop',e=>{if(drag===null)return;const b=getDrop(e.target);if(!b)return;e.preventDefault();let value=drag==='ticket'?Number(b.dataset.bucket):drag;drag=null;selectChoice(value)});
+window.addEventListener('pagehide',()=>{if(editTimer){clearTimeout(editTimer);save()}});
+
+render();
+})();
+
+}else{
+const coaching=[
+  {
+    "name": "A",
+    "intro": "ขีดเส้นใต้สองวันก่อน วันสิ้นปีคือวันที่รับรู้ค่าใช้จ่าย ส่วนวันขึ้นปีใหม่คือวันที่จ่ายเงินจริง",
+    "q": "At a 10% market rate, why does Happy report interest expense in 2024 even though its first cash payment is on January 1, 2025? Explain the entries on both dates.",
+    "th": "เมื่อตลาดให้ผลตอบแทน 10% ทำไม Happy จึงมีค่าใช้จ่ายดอกเบี้ยในปี 2024 ทั้งที่จ่ายเงินครั้งแรกวันที่ 1 ม.ค. 2025 อธิบายการบันทึกบัญชีสิ้นปีและวันจ่ายเงิน",
+    "hint": "บริษัทใช้เงินกู้มาครบกี่เดือน ณ 31 ธ.ค. 2024 แล้ววันถัดไปต้องล้างหนี้บัญชีไหน",
+    "why": "Happy ใช้เงินกู้ 200,000 บาทตลอดปี 2024 จึงมีต้นทุนดอกเบี้ย 200,000 × 10% = 20,000 บาท วันที่ 31 ธ.ค. 2024 บันทึกเดบิตดอกเบี้ยจ่ายและเครดิตดอกเบี้ยค้างจ่าย 20,000 บาท แม้เงินสดยังไม่ออก วันที่ 1 ม.ค. 2025 จึงเดบิตดอกเบี้ยค้างจ่ายและเครดิตเงินสด 20,000 บาท เพื่อล้างหนี้โดยไม่ลงค่าใช้จ่ายซ้ำ",
+    "checks": ["คำนวณดอกเบี้ยครบหนึ่งปี", "ตั้งดอกเบี้ยค้างจ่าย ณ สิ้นปี 2024", "ล้างหนี้เมื่อจ่ายเงินจริงในปี 2025"]
+  },
+  {
+    "name": "B",
+    "intro": "แยกฐานคำนวณสองยอด ดอกเบี้ยเงินสดใช้ราคาหน้าตั๋ว ส่วนค่าใช้จ่ายดอกเบี้ยใช้มูลค่าตามบัญชีต้นงวด",
+    "q": "With a 12% market rate, why are the bonds issued at a discount? Use the first year’s figures to explain how amortization affects the carrying amount.",
+    "th": "เมื่อตลาดให้ผลตอบแทน 12% ทำไมจึงขายหุ้นกู้ได้ต่ำกว่าหน้าตั๋ว ใช้ตัวเลขปีแรกอธิบายว่าการตัดส่วนลดส่งผลอย่างไรต่อมูลค่าตามบัญชี",
+    "hint": "ผู้ลงทุนต้องการ 12% แต่หุ้นกู้จ่ายเพียง 10% เขาจะยอมจ่ายเต็มหน้าตั๋วไหม ลองหาส่วนต่างระหว่างค่าใช้จ่ายดอกเบี้ยกับดอกเบี้ยตามสัญญา",
+    "why": "หุ้นกู้จ่าย 10% ต่ำกว่าผลตอบแทนตลาด 12% ผู้ลงทุนจึงซื้อที่ 190,392.67 บาท เกิดส่วนลด 9,607.33 บาท ปีแรก Happy รับรู้ดอกเบี้ยจ่าย 190,392.67 × 12% = 22,847.12 บาท สูงกว่าดอกเบี้ยตามสัญญา 20,000 บาทอยู่ 2,847.12 บาท ส่วนต่างนี้ใช้ตัดส่วนลด ทำให้มูลค่าตามบัญชีเพิ่มเป็น 193,239.79 บาท และจะเพิ่มจนถึง 200,000 บาทเมื่อครบกำหนด",
+    "checks": ["เทียบอัตราหน้าตั๋วกับอัตราตลาด", "ใช้ยอดต้นงวดคูณ 12% แล้วหาส่วนต่าง", "บวกส่วนลดที่ตัดเข้ากับมูลค่าต้นงวด"]
+  },
+  {
+    "name": "C",
+    "intro": "ผู้ลงทุนยอมจ่ายเพิ่มตั้งแต่วันซื้อ ลองคิดว่าเงินส่วนเกินนี้ช่วยลดต้นทุนดอกเบี้ยของบริษัทในแต่ละปีอย่างไร",
+    "q": "At an 8% market rate, why does Happy pay a fixed coupon while its interest expense falls each year? Use the first two years to explain the effect of the premium.",
+    "th": "เมื่อตลาดให้ผลตอบแทน 8% ทำไมดอกเบี้ยตามสัญญาจึงคงที่ แต่ค่าใช้จ่ายดอกเบี้ยของ Happy ลดลงทุกปี ใช้ตัวเลขสองปีแรกอธิบายผลของส่วนเกินมูลค่าหุ้นกู้",
+    "hint": "เริ่มจากราคาขายที่สูงกว่าหน้าตั๋ว หักค่าใช้จ่ายดอกเบี้ยออกจากดอกเบี้ยตามสัญญา เมื่อหนี้ตามบัญชีลดลง ปีถัดไปฐานที่ใช้คูณ 8% จะเป็นอย่างไร",
+    "why": "หุ้นกู้จ่าย 10% สูงกว่าผลตอบแทนตลาด 8% จึงขายได้ 210,308.39 บาท ปีแรกมีค่าใช้จ่ายดอกเบี้ย 210,308.39 × 8% = 16,824.67 บาท ต่ำกว่าดอกเบี้ยตามสัญญา 20,000 บาทอยู่ 3,175.33 บาท เมื่อตัดส่วนเกินนี้ มูลค่าตามบัญชีเหลือ 207,133.06 บาท ทำให้ค่าใช้จ่ายดอกเบี้ยปีที่สองลดลงเป็น 16,570.64 บาท ขณะที่ดอกเบี้ยตามสัญญายังคงปีละ 20,000 บาทเพราะคำนวณจากหน้าตั๋วเดิม",
+    "checks": ["อธิบายเหตุที่ขายสูงกว่าหน้าตั๋ว", "หักส่วนเกินที่ตัดออกจากมูลค่าต้นงวด", "เชื่อมยอดหนี้ที่ลดลงกับดอกเบี้ยจ่ายปีถัดไป"]
+  }
+]
+;
+(()=>{
+'use strict';
+const root=document.getElementById('fa-bean-book'),el=id=>root.querySelector('#fb-'+id);
+const F=200000,C=20000,yrs=[2024,2025,2026];
+const round=x=>Math.round((x+1e-9)*100)/100;
+const fmt=x=>Number(x).toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2});
+const escape=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const ic=(k,n=17)=>`<i aria-hidden="true" data-lucide="${k}" width="${n}" height="${n}"></i>`;
+const modeNav=[['happy','ticket-percent','Happy Bond'],['class','book-open','ตามชีท'],['cafe','coffee','ร้านกาแฟ']];
+const tabs=['ราคาออก','ตารางตัดยอด','บันทึกบัญชี','แสดงในงบ','ฝึกเขียน'];
+const tabIcons=['calculator','layout-grid','book-open','chart-no-axes-combined','clipboard-list'];
+const N=(en,th,hint,why,values)=>({en,th,hint,why,values});
+const M=(en,th,hint,why,opts,a)=>({en,th,hint,why,opts,a});
+const cases=coaching.map((coach,k)=>{
+ const rate=[10,12,8][k],r=rate/100,sign=Math.sign(rate-10),letter=coach.name;
+ const par=k===0,discount=k===1,kind=['Par','Discount','Premium'][k],term=['ตามมูลค่า','ส่วนลด','ส่วนเกิน'][k];
+ const PVF=1/(1+r)**3,PVA=(1-PVF)/r;
+ const pv1=C*PVA,pv2=F*PVF,price=round(pv1+pv2),gap=round(Math.abs(F-price));
+ let book=price;
+ const schedule=yrs.map((year,i)=>{
+   const begin=book,raw=round(begin*r);
+   const charge=i===2?round(C+F-begin):raw;
+   const cut=round(Math.abs(charge-C));
+   book=round(begin+charge-C);
+   return {year,begin,charge,cut,book,left:round(Math.abs(F-book)),raw};
+ });
+ const pages=['1–3','4–5','6–7'][k],adj=['','Discount on Bonds Payable','Premium on Bonds Payable'][k];
+ const journal=[{date:'1 ม.ค. 2024',when:'1 Jan 2024',desc:'รับเงินวันออกหุ้นกู้',dr:[['Cash',price],...(discount?[[adj,gap]]:[])],cr:[['Bonds Payable',F],...(k===2?[[adj,gap]]:[])]}];
+ schedule.forEach(({year,charge,cut},i)=>{
+  journal.push({date:'31 ธ.ค. '+year,when:'31 Dec '+year,desc:'รับรู้ดอกเบี้ยของปี',dr:[['Interest Expense',charge],...(k===2?[[adj,cut]]:[])],cr:[...(discount?[[adj,cut]]:[]),['Interest Payable',C]]});
+  journal.push({date:'1 ม.ค. '+(year+1),when:'1 Jan '+(year+1),desc:i===2?'จ่ายดอกเบี้ยและคืนเงินต้น':'จ่ายดอกเบี้ยค้างจ่าย',dr:[['Interest Payable',C],...(i===2?[['Bonds Payable',F]]:[])],cr:[['Cash',C+(i===2?F:0)]]});
+ });
+ const priceQs=[
+  N('What is the annual cash coupon?','บริษัทสัญญาว่าจะจ่ายดอกเบี้ยปีละเท่าไร','ใช้มูลค่าหน้าตั๋วคูณอัตราที่เขียนบนหุ้นกู้ จ่ายปีละครั้งจึงใช้เต็มปี','200,000 × 10% = 20,000 บาททุกปี ดอกเบี้ยตลาดใช้คิดราคาวันนี้ ส่วนดอกเบี้ยหน้าตั๋วใช้คิดเงินที่จ่ายจริง',[['ดอกเบี้ยต่อปี',C]]),
+  M('How will the bond be priced relative to its face value?','นักลงทุนจะจ่ายเงินเทียบกับมูลค่าหน้าตั๋วอย่างไร','เทียบผลตอบแทนตลาดกับดอกเบี้ยตามสัญญา 10% ถ้าตลาดให้มากกว่า นักลงทุนจะขอซื้อหุ้นกู้นี้ถูกลงหรือแพงขึ้น',['ผลตอบแทนตลาดเท่ากับดอกเบี้ยหน้าตั๋ว 10% นักลงทุนจึงยอมจ่ายเต็มมูลค่า 200,000 บาท','หุ้นกู้จ่าย 10% แต่ตลาดต้องการ 12% นักลงทุนจึงจ่ายต่ำกว่าหน้าตั๋วเพื่อให้ผลตอบแทนสูงขึ้นถึง 12%','หุ้นกู้จ่าย 10% สูงกว่าผลตอบแทนตลาด 8% นักลงทุนจึงยอมจ่ายสูงกว่าหน้าตั๋วเพื่อรับดอกเบี้ยตามสัญญา'][k],['At par · เท่าหน้าตั๋ว','At a discount · ต่ำกว่าหน้าตั๋ว','At a premium · สูงกว่าหน้าตั๋ว'],k),
+  N('Find the present value of the three coupon payments.','ดอกเบี้ยที่จะจ่าย 3 ครั้ง มีมูลค่ารวมวันนี้เท่าไร',`ดอกเบี้ยเท่ากันทุกปี ใช้ตัวคูณเงินงวด PVIFA = [1 − (1 + ${r})⁻³] ÷ ${r} ≈ ${PVA.toFixed(9)} แล้วคูณดอกเบี้ยต่อปี`,`20,000 × ${PVA.toFixed(9)} ≈ ${fmt(round(pv1))} บาท นี่คือมูลค่าของดอกเบี้ยทั้งสามงวด ยังต้องบวกมูลค่าของเงินต้นอีกก้อน`,[['PV ของดอกเบี้ย',round(pv1)]]),
+  N('Find the present value of the principal.','เงินต้นที่จ่ายครั้งเดียวเมื่อครบ 3 ปี มีมูลค่าวันนี้เท่าไร',`ใช้ตัวคูณเงินก้อน PVIF = (1 + ${r})⁻³ ≈ ${PVF.toFixed(9)} แล้วคูณเงินต้น`,`200,000 ÷ (1 + ${r})³ ≈ ${fmt(round(pv2))} บาท อัตราตลาดยิ่งสูง เงินก้อนในอนาคตยิ่งมีมูลค่าวันนี้ต่ำลง`,[['PV ของเงินต้น',round(pv2)]]),
+  N('What price will Happy receive on 1 January 2024?','รวมมูลค่าปัจจุบันทั้งสองส่วน บริษัทได้เงินวันออกหุ้นกู้เท่าไร','บวก PV ดอกเบี้ย 3 งวดกับ PV เงินต้น 1 ก้อน เก็บทศนิยมไว้จนบวกเสร็จ',`${pv1.toFixed(6)} + ${pv2.toFixed(6)} ≈ ${fmt(price)} บาท${discount?' ถ้าบวกยอดที่ปัดแล้วจะได้ 190,392.68 บาท ระบบยอมรับผลต่าง 1 สตางค์ แต่ใช้ 190,392.67 บาทในตารางถัดไป':''}`,[['ราคาออกหุ้นกู้',price,discount?[190392.68]:[]]]),
+  N(par?'How much premium or discount arises at issue?':`What is the initial bond ${kind.toLowerCase()}?`,par?'มีส่วนต่างระหว่างราคาขายกับหน้าตั๋วเท่าไร':`${term}ตอนออกหุ้นกู้มีจำนวนเท่าไร`,'หาผลต่างระหว่างราคาขายกับเงินต้นที่จะต้องคืน ตอบเป็นจำนวนบวกหรือศูนย์',par?'ราคาออกเท่ากับหน้าตั๋ว จึงไม่มีส่วนต่างให้ทยอยตัด':`${fmt(Math.max(F,price))} − ${fmt(Math.min(F,price))} = ${fmt(gap)} บาท ${discount?'ทยอยเพิ่มค่าใช้จ่ายดอกเบี้ยตลอดอายุหุ้นกู้':'ทยอยลดค่าใช้จ่ายดอกเบี้ยตลอดอายุหุ้นกู้'}`,[[par?'ส่วนต่าง':term,gap,discount?[9607.32]:[]]])
+ ];
+ const amort=schedule.map((z,i)=>{
+  const math=par?'ค่าใช้จ่ายเท่ากับเงินตามสัญญา จึงไม่มีส่วนต่างให้ตัด':discount?'ดอกเบี้ยจ่าย − 20,000 = ส่วนลดที่ตัด แล้วบวกกลับเข้ายอดหนี้':'20,000 − ดอกเบี้ยจ่าย = ส่วนเกินที่ตัด แล้วหักออกจากยอดหนี้';
+  return N(`Complete the effective-interest schedule for ${z.year}.`,`จากยอดต้นปี ${fmt(z.begin)} บาท คำนวณค่าใช้จ่ายดอกเบี้ย ยอดตัด และมูลค่าหุ้นกู้สุทธิปลายปี`,`เริ่มด้วย ${fmt(z.begin)} × ${rate}% แล้วเทียบกับ 20,000 บาท ${math}${i===2?' งวดสุดท้ายตัดส่วนที่เหลือทั้งหมดเพื่อให้ปิดที่หน้าตั๋ว':''}`,`${fmt(z.begin)} × ${rate}% ≈ ${fmt(z.raw)} บาท${z.raw!==z.charge?' งวดสุดท้ายปรับเพิ่ม 0.01 บาทเป็น '+fmt(z.charge)+' เพื่อให้ตัดครบ':''} · ${math} จึงได้ยอดปลายปี ${fmt(z.book)} บาท เหลือส่วนต่าง ${fmt(z.left)} บาท`,[['Interest expense · ดอกเบี้ยจ่าย',z.charge],['Amortized · ยอดตัด',z.cut],['Carrying amount · ยอดสุทธิ',z.book]])
+ });
+ const jq=journal.map((entry,j)=>{
+  const i=Math.floor((j-1)/2),z=schedule[i],p=entry.when;
+  if(j===0)return M('Which entry records the bond issue?','วันออกหุ้นกู้ ต้องตั้งส่วนต่างไว้ด้านใด','เงินสดที่รับลงเดบิตตามราคาขาย หนี้หุ้นกู้ลงเครดิตตามหน้าตั๋ว ด้านใดขาดยอดอยู่',`เดบิตเงินสด ${fmt(price)} บาท เครดิตหุ้นกู้ ${fmt(F)} บาท ${par?'ทั้งสองด้านเท่ากันแล้ว':(discount?'เติมเดบิตส่วนลด ':'เติมเครดิตส่วนเกิน ')+fmt(gap)+' บาทเพื่อให้สมดุล'}`,['บันทึกเฉพาะ Dr. Cash และ Cr. Bonds Payable','บันทึก Dr. Discount เพิ่มด้วย','บันทึก Cr. Premium เพิ่มด้วย'],k);
+  if(j===6)return N('How much cash leaves Happy at maturity?','วันไถ่ถอนต้องจ่ายทั้งเงินต้นและดอกเบี้ยค้างจ่าย รวมเป็นเท่าไร','หุ้นกู้ครบกำหนดวันนี้ และยังมีดอกเบี้ยปีสุดท้ายที่ตั้งค้างไว้','เดบิตหุ้นกู้ 200,000 และดอกเบี้ยค้างจ่าย 20,000 เครดิตเงินสด 220,000 บาท ส่วนลดหรือส่วนเกินตัดหมดแล้ว และวันนี้ไม่มีค่าใช้จ่ายดอกเบี้ยซ้ำ',[['Cr. Cash',220000]]);
+  if(j%2===0)return M(`Which account is debited on ${p}?`,'วันนี้จ่ายเงินตามสัญญา ต้องเดบิตบัญชีอะไร','เมื่อวานเพิ่งบันทึกค่าใช้จ่ายและตั้งหนี้ไว้ วันนี้จ่ายเพื่อล้างหนี้นั้น','เดบิต Interest Payable 20,000 และเครดิต Cash 20,000 บาท ค่าใช้จ่ายเป็นของปีที่เพิ่งปิดไปแล้ว',j===2?['Interest Expense','Interest Payable','Bonds Payable']:['Cash','Interest Expense','Interest Payable'],j===2?1:2);
+  if(j===1)return M('Which account is credited for the coupon at year-end?','สิ้นปีต้องเครดิตบัญชีใดสำหรับดอกเบี้ยตามสัญญาที่จะจ่ายพรุ่งนี้','ค่าใช้จ่ายเกิดขึ้นครบปีแล้ว แต่เงินสดออกวันที่ 1 มกราคม','ตั้งเครดิต Interest Payable 20,000 บาท ส่วนเดบิต Interest Expense ใช้ยอดจากวิธีดอกเบี้ยที่แท้จริง '+fmt(z.charge)+' บาท'+(par?'':discount?' และเครดิตส่วนลดที่ตัด '+fmt(z.cut)+' บาท':' และเดบิตส่วนเกินที่ตัด '+fmt(z.cut)+' บาท'),['Cash','Interest Expense','Interest Payable'],2);
+  if(j===3&&!par)return M('How do you record this year’s amortization?',`ปี ${z.year} ต้องลดบัญชี${term}ด้านใด`,'ดูว่าบัญชีส่วนต่างถูกเปิดด้านไหนในวันแรก เมื่อต้องลดยอดจึงลงด้านตรงข้าม',`${discount?'ส่วนลดเริ่มด้านเดบิต จึงเครดิต':'ส่วนเกินเริ่มด้านเครดิต จึงเดบิต'} ${fmt(z.cut)} บาท ทำให้มูลค่าหุ้นกู้สุทธิเป็น ${fmt(z.book)} บาท`,['Dr. '+adj,'Cr. '+adj,'ไม่บันทึกส่วนต่าง'],discount?1:0);
+  return N(`How much interest expense is debited on ${p}?`,`รับรู้ค่าใช้จ่ายดอกเบี้ยปี ${z.year} เท่าไร`,`คิดจากมูลค่าต้นปี ${fmt(z.begin)} × ${rate}%${j===5?' และตรวจให้ยอดหนี้สุทธิเท่าหน้าตั๋วเมื่อตัดงวดสุดท้าย':''}`,`เดบิตค่าใช้จ่าย ${fmt(z.charge)} บาท เครดิตดอกเบี้ยค้างจ่าย 20,000 บาท${par?'':(discount?' และเครดิตส่วนลด ':' และเดบิตส่วนเกิน ')+fmt(z.cut)+' บาท'}${z.raw!==z.charge?' รวมการปรับเศษสตางค์งวดสุดท้ายแล้ว':''}`,[['Dr. Interest Expense',z.charge]]);
+ });
+ const fq=[
+ M('Where should the bond principal be reported on 31 December 2025?','วันที่ 31 ธ.ค. 2025 เงินต้นหุ้นกู้จัดอยู่ในหนี้สินประเภทใด','นับจากวันปิดงบถึง 1 ม.ค. 2027 มีเวลาเกิน 12 เดือนหรือยัง','กำหนดคืนเงินต้น 1 ม.ค. 2027 ยังเกิน 12 เดือนจากสิ้นปี 2025 อยู่หนึ่งวัน จัดเป็นหนี้สินไม่หมุนเวียน ส่วนดอกเบี้ยที่จะจ่ายพรุ่งนี้เป็นหนี้สินหมุนเวียน',['Current · หมุนเวียน','Non-current · ไม่หมุนเวียน','Equity · ส่วนของเจ้าของ'],1),
+ N('Report the bond and accrued interest separately at 31 December 2025.','กรอกดอกเบี้ยค้างจ่ายและมูลค่าหุ้นกู้สุทธิ ณ สิ้นปี 2025 แยกกัน','ดอกเบี้ยค้างจ่ายเท่ากับเงินที่จะจ่ายวันถัดไป ส่วนหุ้นกู้สุทธิใช้มูลค่าปลายงวดในตาราง',`ดอกเบี้ยค้างจ่าย 20,000 บาท ส่วนมูลค่าหุ้นกู้สุทธิ ${par?'เท่ากับหน้าตั๋ว':('= 200,000 '+(discount?'−':'+')+' '+fmt(schedule[1].left))} = ${fmt(schedule[1].book)} บาท`,[['ดอกเบี้ยค้างจ่าย',C],['หุ้นกู้สุทธิ',schedule[1].book]]),
+ N('What total current liabilities arise from this bond on 31 December 2026?','สิ้นปี 2026 มีหนี้สินหมุนเวียนที่เกี่ยวกับหุ้นกู้นี้รวมเท่าไร','วันพรุ่งนี้ถึงกำหนดจ่ายทั้งเงินต้นและดอกเบี้ย','หุ้นกู้สุทธิ 200,000 บาท ย้ายเป็นหมุนเวียนแล้ว บวกดอกเบี้ยค้างจ่าย 20,000 บาท รวม 220,000 บาท',[['หนี้สินหมุนเวียนรวม',220000]]),
+ N('Compare the 2024 expense with the interest actually paid in 2024.','ปี 2024 มีค่าใช้จ่ายดอกเบี้ยเท่าไร และมีเงินสดจ่ายดอกเบี้ยจริงเท่าไร','ดูวันที่จ่ายครั้งแรก ต่างจากวันที่บันทึกค่าใช้จ่ายหนึ่งวันและข้ามปีบัญชี',`ปี 2024 รับรู้ดอกเบี้ยจ่าย ${fmt(schedule[0].charge)} บาท แต่เงินสดดอกเบี้ยออกครั้งแรก 1 ม.ค. 2025 จึงเป็นศูนย์ในปี 2024`,[['ค่าใช้จ่ายดอกเบี้ย',schedule[0].charge],['เงินสดจ่ายดอกเบี้ย',0]]),
+ N('Split the final cash payment into interest and principal.','งบกระแสเงินสดปี 2027 แยกจ่ายดอกเบี้ยและคืนเงินต้นอย่างไร กรอกยอดจ่ายเป็นบวก','แยกดอกเบี้ยของปี 2026 ที่จ่ายในปี 2027 ออกจากเงินต้นที่ไถ่ถอน','จ่ายดอกเบี้ย 20,000 บาท และคืนเงินต้น 200,000 บาท รวมจ่าย 220,000 บาท เงินต้นเป็นกระแสเงินสดออกจากกิจกรรมจัดหาเงิน',[['Interest paid · จ่ายดอกเบี้ย',C],['Principal repaid · คืนเงินต้น',F]])
+ ];
+ return {coach,k,letter,rate,r,kind,term,par,discount,price,gap,pages,pv1,pv2,PVA,PVF,schedule,journal,sets:[priceQs,amort,jq,fq,[{essay:true,en:coach.q,th:coach.th,hint:coach.hint,why:coach.why}]]}
+});
+
+const storageKey='ba5300.happy.1',freshCase=()=>({pos:[0,0,0,0,0],tab:0,done:{},notes:{},tries:{},checks:{}});
+const total=c=>c.sets.reduce((a,b)=>a+b.length,0);
+let state={k:0,th:true,solutions:false,work:cases.map(freshCase)};
+try{
+ const old=JSON.parse(localStorage.getItem(storageKey));
+ if(old&&cases[old.k]&&old.work?.length===3&&old.work.every((w,k)=>w.pos?.length===5&&Array.isArray(cases[k].sets[w.tab])&&w.pos.every((v,t)=>cases[k].sets[t][v])&&w.done&&w.notes&&w.tries&&w.checks))state=old;
+}catch{el('warn').hidden=false}
+const store=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{el('warn').hidden=false}};
+const c=()=>cases[state.k],w=()=>state.work[state.k],t=()=>w().tab,i=()=>w().pos[t()],q=()=>c().sets[t()][i()],key=(a=t(),b=i())=>a+'-'+b;
+const complete=(a=t(),b=i())=>w().done[key(a,b)];
+let opt=null,hint=false,err='',bad=[],confirmReset=false;
+const button=(action,txt,cls='mini',v='',attr='')=>`<button type="button" class="${cls}" data-h="${action}" data-v="${v}" ${attr}>${txt}</button>`;
+const row=(name,val)=>`<div class="row"><span>${name}</span><b>${val}</b></div>`;
+const table=(head,rows,cls='')=>`<div class="hscroll" tabindex="0"><table class="${cls}"><thead><tr>${head.map(v=>'<th scope="col">'+v+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((v,j)=>j===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const tracker=(v)=>Object.keys(v.done).length;
+const parse=s=>{
+ const z=String(s).trim().replace(/[๐-๙]/g,r=>String(r.charCodeAt(0)-3664)).replace(/^฿\s*/,'').replace(/\s*บาท$/,'');
+ if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(z))return NaN;
+ return Number(z.replaceAll(',',''))
+};
+function cashline(d,solved){
+ const val=solved?'20,000':'?';
+ return `<div class="hline" aria-label="เริ่มออกหุ้นกู้ต้นปี 2024 ดอกเบี้ย 3 ครั้งและคืนเงินต้นพร้อมครั้งสุดท้าย">${[2024,2025,2026,2027].map((yr,j)=>`<div><span>1 ม.ค. ${yr}</span><i></i><b>${j===0?'รับเงิน':j===3?(solved?'220,000':'คืนต้น + ดอก'):val}</b></div>`).join('')}</div>`
+}
+function journalTable(entry){
+ return `<div class="hpaper hentry"><div class="row"><b>${entry.date}</b><span class="tiny">${entry.desc}</span></div>${table(['รายการ','Dr.','Cr.'],[...entry.dr.map(([name,v])=>[name,fmt(v),'–']),...entry.cr.map(([name,v])=>[name,'–',fmt(v)])])}</div>`
+}
+function scheduleTable(d,full){
+ const known=j=>full||complete(1,j),val=(j,n)=>known(j)?fmt(n):'·';
+ return table(['สิ้นปี','ตามสัญญา','ค่าใช้จ่าย','ตัดงวดนี้','ส่วนต่างคงเหลือ','มูลค่าสุทธิ'],[['วันออก','–','–','–',fmt(d.gap),fmt(d.price)],...d.schedule.map((z,j)=>[z.year,'20,000',val(j,z.charge),val(j,z.cut),val(j,z.left),val(j,z.book)])],'hschedule')
+}
+function fsTable(d){
+ const s=d.schedule;
+ const bp=table(['ฐานะการเงิน · 31 ธ.ค.',...yrs],[
+ ['หมุนเวียน · ดอกเบี้ยค้างจ่าย',20000,20000,20000].map((x,j)=>j?fmt(x):x),
+ ['หมุนเวียน · หุ้นกู้สุทธิ','–','–','200,000'],['ไม่หมุนเวียน · หน้าตั๋ว','200,000','200,000','–'],
+ ...(d.par?[]:[[d.discount?'หัก · ส่วนลดคงเหลือ':'บวก · ส่วนเกินคงเหลือ',...s.map(z=>z.left?fmt(z.left):'–')]]),
+ ['ไม่หมุนเวียน · หุ้นกู้สุทธิ',fmt(s[0].book),fmt(s[1].book),'–'],
+ ['หนี้สินที่เกี่ยวข้องรวม',...s.map(z=>fmt(round(C+z.book)))]]);
+ return bp+table(['กำไรขาดทุน',...yrs],[['ค่าใช้จ่ายดอกเบี้ย',...s.map(z=>fmt(z.charge))]])+
+ table(['เงินสดจ่าย · บาท',2025,2026,2027],[['จ่ายดอกเบี้ย','20,000','20,000','20,000'],['จ่ายคืนเงินต้น','–','–','200,000']])+
+ '<p class="tiny">ตารางเงินสดแสดงขนาดของเงินจ่ายเป็นบวก ปี 2024 รับเงินจากการออกหุ้นกู้ '+fmt(d.price)+' บาท และยังไม่ได้จ่ายดอกเบี้ย</p>'
+}
+function rule(d,a){
+ return [
+ ['แยกเงินที่ต้องจ่ายเป็น 2 ก้อน','เงินก้อนแรกคือดอกเบี้ยเท่ากัน 3 ครั้ง ก้อนที่สองคือเงินต้นครั้งเดียวปลายปีที่ 3 คิดกลับมาเป็นเงินวันนี้ด้วยอัตราตลาด'],
+ ['ใช้ยอดหนี้ต้นปีเป็นฐาน','ค่าใช้จ่ายดอกเบี้ย = มูลค่าต้นปี × อัตราตลาด จากนั้นนำค่าใช้จ่ายบวกเข้ายอดต้นปี แล้วหักดอกเบี้ยตามสัญญาออก จะได้ยอดสิ้นปี'],
+ ['แยกวันตั้งหนี้ออกจากวันจ่าย','31 ธ.ค. รับรู้ค่าใช้จ่ายและตั้งดอกเบี้ยค้างจ่าย พอถึง 1 ม.ค. จึงล้างหนี้และจ่ายเงินสด เมื่อไถ่ถอนให้ล้างเงินต้นด้วย'],
+ ['ดูวันครบกำหนดก่อนจัดประเภท','หนี้ที่จะชำระภายใน 12 เดือนเป็นหนี้สินหมุนเวียนในโจทย์นี้ แยกดอกเบี้ยค้างจ่ายออกจากมูลค่าหุ้นกู้สุทธิ แล้วเทียบปีที่รับรู้ค่าใช้จ่ายกับปีที่จ่ายเงินจริง'],
+ ['เริ่มที่ข้อสังเกต แล้วใช้ตัวเลขยืนยัน','เปรียบเทียบอัตรา ยกตัวเลขจริงอย่างน้อยสองค่า แล้วอธิบายว่าการเปลี่ยนแปลงส่งผลต่อยอดหนี้ กำไร หรือเงินสดอย่างไร']
+ ][a]
+}
+function graph(d){
+ const v=[d.price,...d.schedule.map(z=>z.book)],py=n=>50-(n-200000)*.0032;
+ return `<figure class="hgraph"><svg viewBox="0 0 336 100" role="img" aria-label="มูลค่าตามบัญชีจาก ${fmt(d.price)} ไปถึง 200,000 บาท"><path d="M10 50H326" stroke="currentColor" stroke-dasharray="4 5" opacity=".35"/><polyline points="${v.map((n,j)=>(18+100*j)+','+py(n)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${v.map((n,j)=>`<circle cx="${18+100*j}" cy="${py(n)}" r="5" fill="currentColor"/>`).join('')}</svg><figcaption>${v.map((n,j)=>`<span>${j?2023+j:'วันออก'}<b>${fmt(n)}</b></span>`).join('')}</figcaption></figure>`
+}
+function panel(d,a,b,done){
+ const z=d.schedule[b],e=d.journal[b];
+ const tags=['PRICE','AMORTIZATION','JOURNAL','STATEMENTS','ESSAY'];
+ const [title,story]=rule(d,a);
+ let body='';
+ if(a===0){
+  body=`<div class="hpaper">${row('Face value · หน้าตั๋ว','200,000 ฿')}${row('Coupon · อัตราบนหุ้นกู้','10% ต่อปี')}${row('Market · อัตราตลาด',d.rate+'% ต่อปี')}${row('ชำระทุก 1 ม.ค.','3 ครั้ง')}</div>${cashline(d,b>0||done)}`;
+  if(b>=2)body+=`<div class="hpaper hsmall">${row('PVIFA · เงินงวด 3 ครั้ง',d.PVA.toFixed(9))}${row('PVIF · เงินก้อนเดียว',d.PVF.toFixed(9))}${b>=4?row('PV ดอกเบี้ย + PV เงินต้น',d.pv1.toFixed(4)+' + '+d.pv2.toFixed(4)):''}${b===5?row('ราคาออก',fmt(d.price)):''}</div>`
+ }else if(a===1){
+  body=`<div class="hpaper">${row('มูลค่าต้นปี '+z.year,fmt(z.begin))}${row('ดอกเบี้ยตลาด',d.rate+'%')}${row('ดอกเบี้ยตามสัญญา','20,000')}${row('ส่วนต่างที่เหลือต้นปี',fmt(round(Math.abs(F-z.begin))))}</div><div class="hpaper">${table(['ปี','ดอกเบี้ยจ่าย','ยอดตัด','ยอดสุทธิ'],d.schedule.map((v,j)=>[v.year,...[v.charge,v.cut,v.book].map(n=>complete(1,j)?fmt(n):'···')]))}</div>`;
+  if(b===2&&done)body+=graph(d)
+ }else if(a===2){
+  body=`<div class="hpaper"><div class="hdate">${ic('book-open',19)} ${e.date}</div>${row('เหตุการณ์',e.desc)}${b===0?row('เงินสดที่ได้รับ',fmt(d.price)):b%2?row('ดอกเบี้ยตามสัญญา','20,000')+row('มูลค่าต้นงวด',fmt(d.schedule[(b-1)/2].begin)):row('ดอกเบี้ยค้างจ่าย','20,000')}${b===6?row('หุ้นกู้ครบกำหนด','200,000'):''}</div>`+(done?journalTable(e):'<p class="hcaption">ลองตอบก่อน แล้วดูรายการเดบิตและเครดิตที่ลงครบทั้งสองด้าน</p>')
+ }else if(a===3){
+  body=`<div class="hpaper">${row('วันไถ่ถอน','1 ม.ค. 2027')}${row('ดอกเบี้ยตามสัญญา','20,000 บาทต่อปี')}${table(['สิ้นปี','ค่าใช้จ่ายดอกเบี้ย','หุ้นกู้สุทธิ'],d.schedule.map(z=>[z.year,fmt(z.charge),fmt(z.book)]))}</div>${cashline(d,true)}`;
+ }else{
+  body=graph(d)+`<div class="hpaper">${row('Coupon / Market','10% / '+d.rate+'%')}${row('ดอกเบี้ยตามสัญญา','20,000 ต่อปี')}${table(['ปี','ค่าใช้จ่าย','ตัดส่วนต่าง'],d.schedule.map(z=>[z.year,fmt(z.charge),fmt(z.cut)]))}</div>`
+ }
+ return `<section class="scene hleft"><div class="row wrap"><span class="kicker">${tags[a]} · ${d.letter}</span><span class="tiny">ชีทหน้า ${d.pages}</span></div><div><h3>${title}</h3><p>${story}</p></div>${body}</section>`
+}
+function solvedGuide(d,a){
+ const [title,intro]=rule(d,a);
+ let html='';
+ if(a===0){
+ html=`<div class="hcolumns"><div class="hpaper">${row('ดอกเบี้ยต่อปี','200,000 × 10% = 20,000')}${row('PV ดอกเบี้ย 3 ครั้ง',d.pv1.toFixed(6))}${row('PV เงินต้น 1 ครั้ง',d.pv2.toFixed(6))}${row('ราคาออก',fmt(d.price)+' บาท')}${row(d.par?'ส่วนต่าง':d.term,fmt(d.gap)+' บาท')}</div><div class="hpaper"><b>คิดกลับมาที่ 1 ม.ค. 2024</b>${cashline(d,true)}<p>20,000 × [1 − (1 + ${d.r})⁻³] ÷ ${d.r}<br>+ 200,000 ÷ (1 + ${d.r})³</p></div></div><p>${d.sets[0][1].why} ${d.sets[0][4].why}</p>`
+ }else if(a===1){
+  html=`<div class="hpaper">${scheduleTable(d,true)}</div><div class="hcolumns"><div>${graph(d)}</div><div class="hpaper"><b>เช็กคำตอบทั้ง 3 ปี</b><p>ค่าใช้จ่ายดอกเบี้ยรวม ${fmt(round(3*C+F-d.price))} บาท เท่ากับเงินที่ต้องจ่ายทั้งหมด 260,000 บาท หักเงินที่ได้รับวันออก ${fmt(d.price)} บาท</p></div></div><p>${d.sets[1][0].why}</p><p class="tiny">ยอดตามสัญญาเป็นของปีที่ปิดบัญชี เงินสดออก 1 ม.ค. ปีถัดไป ${d.discount?'ปีสุดท้ายปรับดอกเบี้ยขึ้น 0.01 บาทเพื่อปิดยอดที่ 200,000 บาท':''}</p>`
+ }else if(a===2)html='<div class="hcolumns">'+d.journal.map(journalTable).join('')+'</div>';
+ else if(a===3)html='<div class="hpaper hfs">'+fsTable(d)+'</div>';
+ else html=`<div class="hpaper"><h3 lang="en">${d.coach.q}</h3><p>${d.coach.th}</p></div><div class="hpaper"><b>ตัวอย่างคำตอบภาษาไทย</b><p>${d.coach.why}</p></div>`;
+ return `<div class="hguide"><div class="row wrap"><div class="kicker">CASE ${d.letter} · ${d.kind} · ${d.rate}%</div><span class="tiny">Happy Corporation · ชีทหน้า ${d.pages} · หน่วยบาท</span></div><h2>${title}</h2><p>${intro}</p>${html}<div class="action">${button('solve','ลองทำด้วยตัวเอง','mini')}${button('forward',a<4?'ต่อไป · '+tabs[a+1]+' →':d.k===2?'เทียบทั้ง 3 กรณี':'ไป Case '+cases[d.k+1].letter+' →','main')}</div></div>`
+}
+
+let comparing=false;
+function compare(){
+ return `<section class="hguide"><h2>หุ้นกู้ฉบับเดียวกัน เมื่ออัตราตลาดเปลี่ยน</h2><p>หน้าตั๋ว 200,000 บาท จ่ายดอกเบี้ย 20,000 บาทเท่ากันทุกกรณี ลองเทียบเงินที่บริษัทได้รับวันแรกกับต้นทุนดอกเบี้ยที่บันทึกแต่ละปี</p><div class="hpaper">${table(['รายการ','A · 10%','B · 12%','C · 8%'],[
+ ['ราคาเทียบหน้าตั๋ว','Par','Discount','Premium'],['ราคาออก',...cases.map(o=>fmt(o.price))],['ส่วนต่างวันออก',...cases.map(o=>fmt(o.gap))],...yrs.map((y,j)=>['ดอกเบี้ยจ่าย '+y,...cases.map(o=>fmt(o.schedule[j].charge))]),['รวมค่าใช้จ่ายดอกเบี้ย',...cases.map(o=>fmt(round(F+3*C-o.price)))],['จ่ายวันไถ่ถอน','220,000','220,000','220,000']])}</div><div class="hgraphs">${cases.map(d=>`<div><b>${d.letter} · ${d.kind}</b>${graph(d)}</div>`).join('')}</div><p>กรณี B รับเงินน้อยกว่าที่ต้องคืน จึงรับรู้ส่วนลดเพิ่มเป็นต้นทุนดอกเบี้ย ส่วนกรณี C รับเงินเกินหน้าตั๋ว ส่วนเกินนี้จึงช่วยลดค่าใช้จ่ายดอกเบี้ย ทั้งสามกรณีมียอดสุทธิตรงกันที่ 200,000 บาทเมื่อครบกำหนด</p>${button('compare','กลับไปบทเรียน','main')}</section>`
+}
+function fields(u,done){
+ const answers=w().notes[key()]||[];
+ if(u.essay){
+  return `<textarea class="boxwrite" aria-label="เขียนคำตอบของคุณ" rows="5" data-field="0" maxlength="2000" placeholder="เริ่มจากสิ่งที่สังเกตได้ แล้วอธิบายด้วยตัวเลข…">${escape(answers[0])}</textarea>`+(done?`<div class="hpaper self"><b>ประเมินคำตอบของตัวเอง</b>${c().coach.checks.map((v,j)=>`<label><input type="checkbox" data-box="${j}" ${w().checks[j]?'checked':''}>${escape(v)}</label>`).join('')}</div>`:'')
+ }
+ if(u.opts)return '<div class="ansgrid list">'+u.opts.map((v,j)=>button('pick',`<span class="letter">${done&&j===u.a?'✓':String.fromCharCode(65+j)}</span><span>${escape(v)}</span>`,'pick'+(done&&j===u.a?' good':err&&j===opt?' bad':''),j,`aria-pressed="${(done?u.a:opt)===j}" ${done?'disabled':''}`)).join('')+'</div>';
+ return `<div class="hnums">${u.values.map(([label,num],j)=>`<label class="hnum ${bad.includes(j)?'hbad':''}"><span>${label}</span><span><input type="text" inputmode="decimal" data-field="${j}" autocomplete="off" aria-invalid="${bad.includes(j)}" value="${escape(done?fmt(num):answers[j])}" placeholder="0.00" ${done?'readonly':''}> ฿</span></label>`).join('')}</div>`
+}
+function ask(){
+ const d=c(),a=t(),b=i(),group=d.sets[a],u=q(),done=complete(),last=a===4;
+ const tags=a===2?d.journal.map(e=>e.date):a===1?yrs:group.map((v,j)=>j+1);
+ const jumps=tags.map((v,j)=>button('step',`${complete(a,j)?'✓ ':''}${v}`,'hstep'+(complete(a,j)?' checked':''),j,`aria-pressed="${b===j}" aria-label="ขั้นที่ ${j+1} ${v}"`)).join('');
+ const answer=done?`<div class="result ${done==='ok'?'yes':''}" role="status">${ic(done==='ok'?'circle-check':'book-open',19)}<div><b>${u.essay?'ตัวอย่างคำตอบของข้อนี้':done==='ok'?'ถูกต้อง':'วิธีทำ'}</b>${escape(u.why)}</div></div>`:'';
+ const nav=done?button('again','ลองใหม่','soft')+button('next',last?(state.k===2?'ดูสรุป 3 กรณี':'ไป Case '+cases[state.k+1].letter):b===group.length-1?'ต่อไป · '+tabs[a+1]+' →':'ขั้นถัดไป →','main'):button('hint',ic('lightbulb',16)+(hint?'ซ่อนคำใบ้':'คำใบ้'),'soft')+((err||hint)&&!u.essay?button('reveal','ดูวิธีทำ','soft'):'')+button('check',u.essay?'เทียบคำตอบ':'ตรวจคำตอบ','main');
+ const prompts=`<div class="ask"><div class="metas"><span class="step-label">${a===2?d.journal[b].when+' · ':''}ขั้นที่ ${b+1} / ${group.length}</span><span class="tiny">${u.essay?'ประเมินด้วยตัวเอง':u.opts?'เลือก 1 ข้อ':'บาท · ปัด 2 ตำแหน่ง'}</span></div><div><h2 lang="en">${escape(u.en)}</h2>${state.th?'<p class="tha">'+escape(u.th)+'</p>':''}</div>${fields(u,done)}
+ ${err?'<div role="alert" class="herror">'+escape(err)+'</div>':''}${!done&&(hint||err)?'<div class="tip">'+ic('lightbulb',18)+'<div>'+escape(u.hint)+'</div></div>':''}${answer}<div class="action">${nav}</div></div>`;
+ return `<div class="hsteps">${jumps}</div><div class="stage hstage">${panel(d,a,b,done)}${prompts}</div>`
+}
+function render(){
+ const d=c(),a=t(),sol=state.solutions;
+ el('brand').textContent='Happy Corporation';
+ el('caption').textContent='BA5300 · หุ้นกู้ 3 ปี · หน่วยบาท';
+ el('badge').innerHTML=ic('ticket-percent',23);
+ el('mode').innerHTML=modeNav.map(([m,g,v])=>`<a href="?mode=${m}" ${m==='happy'?'aria-current="page"':''}>${ic(g,16)}${v}</a>`).join('');
+ el('total').innerHTML=ic('circle-check',16)+' ทำแล้ว '+state.work.reduce((s,v)=>s+tracker(v),0)+' / '+cases.reduce((s,v)=>s+total(v),0);
+ el('menu').className='hmenu';
+ el('menu').innerHTML=`<div class="hcases">${cases.map((v,k)=>button('case',`<span class="hcLetter">${v.letter}</span><span><b>ตลาด ${v.rate}%</b><small>${v.kind} · ${tracker(state.work[k])}/${total(v)}</small></span>`,'hcase',k,`aria-pressed="${k===state.k&&!comparing}"`)).join('')}</div><div class="hbar"><div class="hseg">${button('practice','ลองทำ','hopt',0,`aria-pressed="${!sol&&!comparing}"`)}${button('study','เรียนทีละขั้น','hopt',1,`aria-pressed="${sol&&!comparing}"`)}${button('compare','เทียบ 3 กรณี','hopt',2,`aria-pressed="${comparing}"`)}</div>${!sol&&!comparing?button('lang',ic('languages',16)+(state.th?'ไทย + EN':'EN'),'mini'):'<span class="tiny">วิธีดอกเบี้ยที่แท้จริง</span>'}</div>`;
+ el('status').className='hstatus';
+ el('status').innerHTML=comparing?'':`<nav class="navs" aria-label="หัวข้อ Happy Bond">${tabs.map((v,j)=>button('tab',ic(tabIcons[j],16)+v,'tab',j,`aria-pressed="${a===j}"`)).join('')}</nav>`;
+ el('board').innerHTML=comparing?compare():sol?solvedGuide(d,a):ask();
+ el('foot').innerHTML=(comparing?'':button('prev',ic('chevron-left',16)+'ย้อนกลับ','soft',0,!a&&(!i()||sol)?'disabled':''))+button('solve',sol?'กลับไปลองทำ':'เปิดบทสอนและเฉลย','soft')+(confirmReset?`<span>ล้างเฉพาะ Case ${d.letter}?</span>${button('reset','ยืนยัน','mini')+button('cancel','ยกเลิก','soft')}`:button('confirm',ic('rotate-ccw',15)+'เริ่ม Case '+d.letter+' ใหม่','soft'));
+ el('credit').textContent='HW 1 · Happy Bond 2026 และ Modified Sheet · บันทึกความคืบหน้าในเบราว์เซอร์นี้';
+ window.lucide?.createIcons()
+}
+function clear(){
+ opt=null;hint=false;bad=[];err='';confirmReset=false
+}
+function move(scroll=false){
+ clear();store();render();
+ if(scroll&&window.scrollY>80)el('status').scrollIntoView?.({block:'start'})
+}
+function nextTab(){
+ if(t()<4){w().tab++;if(!state.solutions)w().pos[t()]=0}
+ else if(state.k<2){state.k++;w().tab=0}
+ else comparing=true
+}
+function check(reveal=false){
+ if(complete())return;
+ const u=q(),user=w().notes[key()]||[];
+ const pass=u.essay?!!String(user[0]||'').trim():u.opts?opt===u.a:u.values.every(([,n,alts=[]],j)=>[n,...alts].some(a=>Math.abs(parse(user[j])-a)<1e-6));
+ if(!pass&&!reveal){
+  bad=u.values?u.values.map(([,n,alts=[]],j)=>[n,...alts].some(a=>Math.abs(parse(user[j])-a)<1e-6)?-1:j).filter(j=>j>=0):[];
+  err=u.essay?'ลองเขียนสักประโยค แล้วเทียบกับตัวอย่าง':u.opts&&opt===null?'เลือกคำตอบหนึ่งข้อก่อนครับ':u.values?'ตรวจช่องที่เน้นสีอีกครั้ง แล้วปัดเป็น 2 ตำแหน่ง':'ยังไม่ตรง ลองดูคำใบ้แล้วเลือกอีกครั้ง';
+  w().tries[key()]=true;store();render();return
+ }
+ w().done[key()]=u.essay?'essay':reveal?'seen':'ok';
+ move();
+ if(window.matchMedia?.('(max-width: 740px)').matches)root.querySelector('.result')?.scrollIntoView({block:'nearest'})
+}
+root.addEventListener('input',e=>{
+ const f=e.target;
+ if(f.dataset.box!==undefined){w().checks[Number(f.dataset.box)]=f.checked;store();return}
+ if(f.dataset.field===undefined)return;
+ const arr=w().notes[key()]||[];arr[Number(f.dataset.field)]=f.value.slice(0,2000);w().notes[key()]=arr;store();
+ f.closest?.('.hnum')?.classList.remove('hbad');f.setAttribute?.('aria-invalid','false')
+});
+root.addEventListener('keydown',e=>{
+ const f=e.target;
+ if(e.key==='Enter'&&f.tagName==='INPUT'&&f.dataset.field!==undefined&&!complete()){
+  e.preventDefault();const next=root.querySelector('[data-field="'+(Number(f.dataset.field)+1)+'"]');if(next)next.focus();else check()
+ }
+});
+root.addEventListener('click',e=>{
+ const node=e.target.closest('[data-h]');if(!node||node.disabled)return;
+ const a=node.dataset.h,n=Number(node.dataset.v);
+ if(a==='pick'){if(!complete()){opt=n;err='';render()}return}
+ if(a==='hint'){hint=!hint;err='';render();return}
+ if(a==='lang'){state.th=!state.th;store();render();return}
+ if(a==='check'||a==='reveal'){check(a==='reveal');return}
+ if(a==='confirm'||a==='cancel'){confirmReset=a==='confirm';render();return}
+ if(a==='reset'){if(!confirmReset)return;state.work[state.k]=freshCase();comparing=false;state.solutions=false}
+ if(a==='case'){state.k=n;comparing=false}
+ if(a==='tab')w().tab=n;
+ if(a==='step')w().pos[t()]=n;
+ if(a==='practice'||a==='study'||a==='solve'){comparing=false;state.solutions=a==='solve'?!state.solutions:a==='study'}
+ if(a==='compare')comparing=!comparing;
+ if(a==='again'){delete w().done[key()];if(!q().essay)delete w().notes[key()]}
+ if(a==='next'){if(i()<c().sets[t()].length-1)w().pos[t()]++;else nextTab()}
+ if(a==='forward')nextTab();
+ if(a==='prev'){
+  if(!state.solutions&&i()>0)w().pos[t()]--;
+  else if(t()>0){w().tab--;if(!state.solutions)w().pos[t()]=c().sets[t()].length-1}
+ }
+ move(['next','prev','forward','solve','reset'].includes(a))
+});
+render();
+})();
+
+}
+</script>
+</body></html>
