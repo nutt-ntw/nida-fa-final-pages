@@ -286,6 +286,79 @@
  #fa-bean-book .hgraph figcaption b{font-size:10px}
  #fa-bean-book .hcase small{font-size:10px}
 }
+/* Guided mode */
+#fa-bean-book .foot[hidden]{display:none}
+#fa-bean-book .gindex{display:inline-grid;place-items:center;font-size:12px;line-height:1;width:21px;height:21px;border-radius:50%;border:1px solid var(--edge2);font-variant-numeric:tabular-nums}
+#fa-bean-book .tab[aria-pressed=true] .gindex{background:var(--on);border-color:transparent;color:var(--brand)}
+#fa-bean-book .gtrack{margin:12px 22px 15px;display:flex;align-items:center;gap:14px;color:var(--brand);font-size:14px}
+#fa-bean-book .gtrack>b{font-weight:650;white-space:nowrap}
+#fa-bean-book .gtrack>span{color:var(--dim);text-align:right;font-size:13px;font-weight:500}
+#fa-bean-book .gticks{display:flex;flex:1;min-width:0;gap:4px}
+#fa-bean-book .gtick{display:flex;flex:1;align-items:center;min-width:0;height:28px}
+#fa-bean-book .gtick span{display:block;width:100%;height:5px;border-radius:8px;background:var(--edge)}
+#fa-bean-book .gtick:is(.ok,.essay) span{background:var(--brand)}
+#fa-bean-book .gtick.seen span{background:var(--accent)}
+#fa-bean-book .gtick[aria-current] span{height:8px;border:2px solid var(--brand);background:var(--mint)}
+#fa-bean-book .gtick:not(:disabled):hover span{box-shadow:0 0 0 2px var(--edge2)}
+#fa-bean-book .gref{gap:12px;padding:20px;background:var(--tint)}
+#fa-bean-book .gref .kicker{font-size:13px;letter-spacing:.45px}
+#fa-bean-book .gref p{font-size:15px;line-height:1.68;margin:0;color:var(--ink)}
+#fa-bean-book .gref .hpaper .row{padding:8px 0}
+#fa-bean-book .gref .hpaper .row b{flex-shrink:0;max-width:55%}
+#fa-bean-book .gref .hline{padding:4px 0 0}
+#fa-bean-book .gref .hline b{font-size:13px}
+#fa-bean-book .gref .hline div:first-child i{box-shadow:0 0 0 4px var(--mint)}
+#fa-bean-book .gref .hline div:not(:first-child) i{background:var(--tint);border:2px solid var(--brand)}
+#fa-bean-book .gref .hline div:not(:first-child) i:after{margin-top:2px}
+#fa-bean-book .gref .hline i{position:static}
+#fa-bean-book .gref .gridbook{padding:7px 11px}
+#fa-bean-book .gref .gblank{display:inline-block;min-width:32px;text-align:center;background:var(--pale);border-radius:5px;color:var(--brand)}
+#fa-bean-book .gquestion{gap:13px}
+#fa-bean-book .gquestion .step-label{display:flex;gap:6px;align-items:center;font-size:13px}
+#fa-bean-book .gquestion h2{line-height:1.45;letter-spacing:0;text-wrap:pretty;font-size:clamp(20px,2.23cqw,24px)}
+#fa-bean-book .gquestion .ansgrid{margin-top:5px}
+#fa-bean-book .gquestion .pick{line-height:1.55;padding:13px 14px}
+#fa-bean-book .gquestion .action{gap:5px}
+#fa-bean-book .gquestion .action .soft{color:var(--brand);font-size:14px}
+#fa-bean-book .gquestion .action .main{flex-basis:140px}
+#fa-bean-book .gquestion .result,#fa-bean-book .gquestion .tip{line-height:1.7;scroll-margin-block:20px}
+#fa-bean-book .gquestion .gchecks{margin:9px 0 0;padding-inline-start:20px}
+#fa-bean-book .gquestion .gformula{display:flex;align-items:center;font-size:15px;font-weight:550;color:var(--brand);gap:9px;line-height:1.5}
+#fa-bean-book .gnum{display:flex;align-items:center;border:1.5px solid var(--edge2);border-radius:12px;background:var(--base);padding:12px 16px;gap:12px}
+#fa-bean-book .gnum input{border:none;outline:none;flex:1;width:0;background:transparent;font-size:21px;font-weight:650;text-align:right;line-height:1.6;padding:0;color:var(--ink)}
+#fa-bean-book .gnum input::placeholder{color:var(--dim);text-align:left;font-size:16px;font-weight:450}
+#fa-bean-book .gnum b{font-weight:600;color:var(--brand)}
+#fa-bean-book .gnum.gerror{border-color:var(--warn);background:var(--warm)}
+#fa-bean-book .gnum:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--pale)}
+@container(max-width:700px){
+ #fa-bean-book .gtrack{gap:9px;margin:7px 13px 10px;font-size:12px}
+ #fa-bean-book .gtrack>span{font-size:12px;max-width:36%}
+ #fa-bean-book .gticks{gap:2px}
+ #fa-bean-book .gref{gap:9px;padding:13px}
+ #fa-bean-book .gref .hpaper .row{padding:4px 0}
+ #fa-bean-book .gref p{font-size:14px;line-height:1.55}
+ #fa-bean-book .gref .hline b{font-size:11px}
+ #fa-bean-book .gquestion{gap:10px}
+ #fa-bean-book .gquestion .ansgrid{margin:0}
+ #fa-bean-book .gquestion .pick{padding:10px}
+ #fa-bean-book .gquestion .action .soft{padding-inline:8px;font-size:13px}
+ #fa-bean-book .gquestion .main{padding:10px 12px}
+ #fa-bean-book .gquestion .result{scroll-margin-bottom:78px}
+ #fa-bean-book .gnum{padding:8px 12px}
+ #fa-bean-book .gindex{width:18px;height:18px;font-size:11px}
+ #fa-bean-book .foot .tiny{order:3;width:100%;text-align:center}
+}
+@container(max-width:390px){
+ #fa-bean-book .hbar .mini{font-size:11px;padding:5px 6px}
+ #fa-bean-book .hbar .hopt{font-size:12px;padding:6px}
+ #fa-bean-book .gref .gridbook{padding:5px}
+ #fa-bean-book .gridbook td,#fa-bean-book .gridbook th{padding:6px 2px;font-size:11px}
+}
+
+#fa-bean-book .gquestion .pick.bad[aria-pressed=true],#fa-bean-book .gquestion .pick.bad[aria-pressed=true] .letter{color:var(--warn);background:var(--warm);border-color:var(--accent)}
+#fa-bean-book .gquestion .tip b{display:block;margin-bottom:2px}
+#fa-bean-book .gquestion .tip{scroll-margin-bottom:70px}
+#fa-bean-book .gquestion .pick.good .letter{background:var(--brand);color:var(--on)}
 :root{color-scheme:light dark;background:#f6f7f2;background:light-dark(#f5f6f1,#151e1d)}
 body{max-width:1100px;margin:0 auto;padding:clamp(6px,2.5vw,32px)}
 @supports not (color:light-dark(black,white)){
@@ -1084,7 +1157,7 @@ const cases=coaching.map((coach,k)=>{
  ];
  const amort=schedule.map((z,i)=>{
   const math=par?'ค่าใช้จ่ายเท่ากับเงินตามสัญญา จึงไม่มีส่วนต่างให้ตัด':discount?'ดอกเบี้ยจ่าย − 20,000 = ส่วนลดที่ตัด แล้วบวกกลับเข้ายอดหนี้':'20,000 − ดอกเบี้ยจ่าย = ส่วนเกินที่ตัด แล้วหักออกจากยอดหนี้';
-  return N(`Complete the effective-interest schedule for ${z.year}.`,`จากยอดต้นปี ${fmt(z.begin)} บาท คำนวณค่าใช้จ่ายดอกเบี้ย ยอดตัด และมูลค่าหุ้นกู้สุทธิปลายปี`,`เริ่มด้วย ${fmt(z.begin)} × ${rate}% แล้วเทียบกับ 20,000 บาท ${math}${i===2?' งวดสุดท้ายตัดส่วนที่เหลือทั้งหมดเพื่อให้ปิดที่หน้าตั๋ว':''}`,`${fmt(z.begin)} × ${rate}% ≈ ${fmt(z.raw)} บาท${z.raw!==z.charge?' งวดสุดท้ายปรับเพิ่ม 0.01 บาทเป็น '+fmt(z.charge)+' เพื่อให้ตัดครบ':''} · ${math} จึงได้ยอดปลายปี ${fmt(z.book)} บาท เหลือส่วนต่าง ${fmt(z.left)} บาท`,[['Interest expense · ดอกเบี้ยจ่าย',z.charge],['Amortized · ยอดตัด',z.cut],['Carrying amount · ยอดสุทธิ',z.book]])
+  return N(`Complete the effective-interest schedule for ${z.year}.`,`จากยอดต้นปี ${fmt(z.begin)} บาท คำนวณค่าใช้จ่ายดอกเบี้ย ยอดตัด และมูลค่าหุ้นกู้สุทธิปลายปี`,`เริ่มด้วย ${fmt(z.begin)} × ${rate}% แล้วเทียบกับ 20,000 บาท ${math}${i===2?' งวดสุดท้ายตัดส่วนที่เหลือทั้งหมดเพื่อให้ปิดที่หน้าตั๋ว':''}`,`${fmt(z.begin)} × ${rate}% ≈ ${fmt(z.raw)} บาท${z.raw!==z.charge?' งวดสุดท้ายปรับเพิ่ม 0.01 บาทเป็น '+fmt(z.charge)+' เพื่อให้ตัดครบ':''} · ${math} จึงได้ยอดปลายปี ${fmt(z.book)} บาท เหลือส่วนต่าง ${fmt(z.left)} บาท`,[['Interest expense · ค่าใช้จ่ายดอกเบี้ย',z.charge],['Amortized · ยอดตัด',z.cut],['Carrying amount · ยอดสุทธิ',z.book]])
  });
  const jq=journal.map((entry,j)=>{
   const i=Math.floor((j-1)/2),z=schedule[i],p=entry.when;
@@ -1107,13 +1180,13 @@ const cases=coaching.map((coach,k)=>{
 
 const storageKey='ba5300.happy.1',freshCase=()=>({pos:[0,0,0,0,0],tab:0,done:{},notes:{},tries:{},checks:{}});
 const total=c=>c.sets.reduce((a,b)=>a+b.length,0);
-let state={k:0,th:true,solutions:false,work:cases.map(freshCase)};
+let state={k:0,th:true,guided:true,work:cases.map(freshCase)};
 try{
  const old=JSON.parse(localStorage.getItem(storageKey));
  if(old&&cases[old.k]&&old.work?.length===3&&old.work.every((w,k)=>w.pos?.length===5&&Array.isArray(cases[k].sets[w.tab])&&w.pos.every((v,t)=>cases[k].sets[t][v])&&w.done&&w.notes&&w.tries&&w.checks))state=old;
 }catch{el('warn').hidden=false}
 const store=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{el('warn').hidden=false}};
-const c=()=>cases[state.k],w=()=>state.work[state.k],t=()=>w().tab,i=()=>w().pos[t()],q=()=>c().sets[t()][i()],key=(a=t(),b=i())=>a+'-'+b;
+const c=()=>cases[state.k],w=()=>state.work[state.k],t=()=>state.guided?guide().tab:w().tab,i=()=>w().pos[t()],q=()=>c().sets[t()][i()],key=(a=t(),b=i())=>a+'-'+b;
 const complete=(a=t(),b=i())=>w().done[key(a,b)];
 let opt=null,hint=false,err='',bad=[],confirmReset=false;
 const button=(action,txt,cls='mini',v='',attr='')=>`<button type="button" class="${cls}" data-h="${action}" data-v="${v}" ${attr}>${txt}</button>`;
@@ -1168,9 +1241,9 @@ function panel(d,a,b,done){
  let body='';
  if(a===0){
   body=`<div class="hpaper">${row('Face value · หน้าตั๋ว','200,000 ฿')}${row('Coupon · อัตราบนหุ้นกู้','10% ต่อปี')}${row('Market · อัตราตลาด',d.rate+'% ต่อปี')}${row('ชำระทุก 1 ม.ค.','3 ครั้ง')}</div>${cashline(d,b>0||done)}`;
-  if(b>=2)body+=`<div class="hpaper hsmall">${row('PVIFA · เงินงวด 3 ครั้ง',d.PVA.toFixed(9))}${row('PVIF · เงินก้อนเดียว',d.PVF.toFixed(9))}${b>=4?row('PV ดอกเบี้ย + PV เงินต้น',d.pv1.toFixed(4)+' + '+d.pv2.toFixed(4)):''}${b===5?row('ราคาออก',fmt(d.price)):''}</div>`
+  if(b>=2)body+=`<div class="hpaper hsmall">${row('PVIFA · เงินงวด 3 ครั้ง',d.PVA.toFixed(9))}${row('PVIF · เงินก้อนเดียว',d.PVF.toFixed(9))}${b>=4?row('PV ดอกเบี้ย + PV เงินต้น',d.pv1.toFixed(6)+' + '+d.pv2.toFixed(6)):''}${b===5?row('ราคาออก',fmt(d.price)):''}</div>`
  }else if(a===1){
-  body=`<div class="hpaper">${row('มูลค่าต้นปี '+z.year,fmt(z.begin))}${row('ดอกเบี้ยตลาด',d.rate+'%')}${row('ดอกเบี้ยตามสัญญา','20,000')}${row('ส่วนต่างที่เหลือต้นปี',fmt(round(Math.abs(F-z.begin))))}</div><div class="hpaper">${table(['ปี','ดอกเบี้ยจ่าย','ยอดตัด','ยอดสุทธิ'],d.schedule.map((v,j)=>[v.year,...[v.charge,v.cut,v.book].map(n=>complete(1,j)?fmt(n):'···')]))}</div>`;
+  body=`<div class="hpaper">${row('มูลค่าต้นปี '+z.year,fmt(z.begin))}${row('ดอกเบี้ยตลาด',d.rate+'%')}${row('ดอกเบี้ยตามสัญญา','20,000')}${row('ส่วนต่างที่เหลือต้นปี',fmt(round(Math.abs(F-z.begin))))}</div><div class="hpaper">${table(['ปี','ค่าใช้จ่าย','ยอดตัด','ยอดสุทธิ'],d.schedule.map((v,j)=>[v.year,...[v.charge,v.cut,v.book].map(n=>complete(1,j)?fmt(n):'···')]))}</div>`;
   if(b===2&&done)body+=graph(d)
  }else if(a===2){
   body=`<div class="hpaper"><div class="hdate">${ic('book-open',19)} ${e.date}</div>${row('เหตุการณ์',e.desc)}${b===0?row('เงินสดที่ได้รับ',fmt(d.price)):b%2?row('ดอกเบี้ยตามสัญญา','20,000')+row('มูลค่าต้นงวด',fmt(d.schedule[(b-1)/2].begin)):row('ดอกเบี้ยค้างจ่าย','20,000')}${b===6?row('หุ้นกู้ครบกำหนด','200,000'):''}</div>`+(done?journalTable(e):'<p class="hcaption">ลองตอบก่อน แล้วดูรายการเดบิตและเครดิตที่ลงครบทั้งสองด้าน</p>')
@@ -1193,6 +1266,404 @@ function solvedGuide(d,a){
  else html=`<div class="hpaper"><h3 lang="en">${d.coach.q}</h3><p>${d.coach.th}</p></div><div class="hpaper"><b>ตัวอย่างคำตอบภาษาไทย</b><p>${d.coach.why}</p></div>`;
  return `<div class="hguide"><div class="row wrap"><div class="kicker">CASE ${d.letter} · ${d.kind} · ${d.rate}%</div><span class="tiny">Happy Corporation · ชีทหน้า ${d.pages} · หน่วยบาท</span></div><h2>${title}</h2><p>${intro}</p>${html}<div class="action">${button('solve','ลองทำด้วยตัวเอง','mini')}${button('forward',a<4?'ต่อไป · '+tabs[a+1]+' →':d.k===2?'เทียบทั้ง 3 กรณี':'ไป Case '+cases[d.k+1].letter+' →','main')}</div></div>`
 }
+
+// Walk through one decision or one amount at a time.
+function priceSteps(d){
+ const terms=[['มูลค่าหน้าตั๋ว','200,000 บาท'],['ดอกเบี้ยหน้าตั๋ว (Coupon)','10% ต่อปี'],['ผลตอบแทนตลาด (Market)',d.rate+'% ต่อปี']];
+ const flows=[['ดอกเบี้ยทุก 1 ม.ค.','20,000 บาท × 3 งวด'],['คืนเงินต้น 1 ม.ค. 2027','200,000 บาท'],['อัตราตลาด',d.rate+'% ต่อปี']];
+ const price=d.sets[0],f=d.PVA.toFixed(9),p=d.PVF.toFixed(9);
+ return [
+  {label:'อ่านสัญญา',title:'ต้องใช้อัตราไหนเพื่อหาดอกเบี้ยที่ Happy จ่ายจริงทุกปี?',
+   lead:'วันที่ 1 ม.ค. 2024 Happy ออกหุ้นกู้อายุ 3 ปี จ่ายดอกเบี้ยทุกวันที่ 1 ม.ค. เริ่มปี 2025 และคืนเงินต้นพร้อมดอกเบี้ยงวดสุดท้าย',facts:terms,timeline:true,
+   opts:['อัตราดอกเบี้ยหน้าตั๋ว (Coupon rate)','อัตราผลตอบแทนตลาด (Market rate)'],a:0,
+   hint:'ถ้าตลาดเปลี่ยนอัตราพรุ่งนี้ ข้อตกลงที่เขียนไว้บนหุ้นกู้จะเปลี่ยนตามไหม?',
+   wrong:['','สมมติว่าตลาดเปลี่ยนเป็น 15% หลังขายหุ้นกู้แล้ว ผู้ถือหุ้นกู้จะเรียกดอกเบี้ยเพิ่มจาก Happy ได้ไหม?'],
+   why:'ใช้อัตราหน้าตั๋ว 10% เพราะเป็นอัตราที่ Happy สัญญาจะจ่าย ส่วนอัตราตลาดใช้หาราคาที่นักลงทุนยอมจ่ายวันนี้'+(d.par?' แม้ทั้งสองอัตราจะเท่ากันในกรณีนี้ แต่ใช้คนละหน้าที่':'')},
+  {label:'ดอกเบี้ยต่อปี',title:'ครบหนึ่งปี Happy ต้องจ่ายดอกเบี้ยกี่บาท?',
+   lead:'เราเลือกอัตราหน้าตั๋วได้แล้ว ทีนี้ลองหาดอกเบี้ยของปีแรกจากเงินต้นที่ระบุในสัญญา',facts:[terms[0],terms[1],['ความถี่ในการจ่าย','ปีละครั้ง']],timeline:true,
+   value:C,formula:'ดอกเบี้ยต่อปี = หน้าตั๋ว × อัตราหน้าตั๋ว',hint:'10% คือ 10 ÷ 100 ลองเอา 200,000 คูณด้วย 0.10 เพื่อหายอดของปีเดียว',
+   why:'200,000 × 0.10 = 20,000 บาททุกปี เราใส่ดอกเบี้ย 20,000 บาทไว้ได้ทั้ง 3 งวด งวดสุดท้ายต้องบวกเงินต้นอีก 200,000 บาท'},
+  {label:'คาดการณ์ราคา',title:'ถ้าเป็นผู้ลงทุน คุณจะซื้อหุ้นกู้นี้ในราคาเท่าไรเมื่อเทียบกับหน้าตั๋ว?',
+   lead:`หุ้นกู้ให้ดอกเบี้ยปีละ 10% ขณะที่ผู้ลงทุนต้องการผลตอบแทน ${d.rate}% ลองคาดทิศทางของราคาก่อนคิดเลข`,facts:terms,
+   opts:price[1].opts,a:d.k,hint:'ถ้าดอกเบี้ยที่ได้ต่ำกว่าที่ต้องการ คุณจะอยากซื้อถูกลงหรือแพงขึ้น? ถ้าอัตราเท่ากันล่ะ?',
+   why:price[1].why+' ต่อไปเราจะตรวจราคาด้วยการคิดมูลค่าเงินในอนาคตกลับมาเป็นเงินวันนี้ (PV)'},
+  {label:'แยกเงินสองส่วน',title:'จะแยกเงินที่ได้รับเป็น “เงินงวด” กับ “เงินก้อน” อย่างไร?',
+   lead:'ลองมองจากฝั่งผู้ลงทุน เขาจะได้รับดอกเบี้ย 3 ครั้ง และได้เงินต้นคืนพร้อมดอกเบี้ยครั้งสุดท้าย',facts:[['1 ม.ค. 2025','20,000 บาท'],['1 ม.ค. 2026','20,000 บาท'],['1 ม.ค. 2027','220,000 บาท']],
+   opts:['รับ 220,000 บาททุกปี รวม 3 งวด','รับดอกเบี้ย 20,000 บาท 3 งวด และเงินต้น 200,000 บาท 1 ก้อน','รับ 260,000 บาทครั้งเดียวในปีที่ 3'],a:1,
+   hint:'ลองแยกยอด 220,000 บาทในปีสุดท้าย ส่วนไหนเท่ากับเงินที่ได้รับในสองปีแรก?',
+   wrong:['สองปีแรกผู้ลงทุนได้เงินต้นคืนด้วยหรือยัง? ลองดูยอดรับแต่ละวันอีกครั้ง','','ยอดรวมถูกแล้ว แต่ถ้ารวมเงินทั้งหมดไว้ปีสุดท้าย ดอกเบี้ยสองงวดแรกจะมาถึงช้าไปกี่ปี?'],
+   why:'ดอกเบี้ยเท่ากัน 3 ครั้ง ใช้ตัวคูณเงินงวด (PVIFA) ส่วนเงินต้นจ่ายครั้งเดียว ใช้ตัวคูณเงินก้อน (PVIF)'},
+  {label:'เลือกอัตราคิดลด',title:'จะคิดเงินในอนาคตกลับมาเป็นราคาวันนี้ ต้องใช้อัตราไหน?',
+   lead:'ผู้ลงทุนกำลังเทียบหุ้นกู้นี้กับการลงทุนอื่นที่มีความเสี่ยงใกล้เคียงกัน',facts:flows,
+   opts:['อัตราหน้าตั๋ว 10%','อัตราตลาด '+d.rate+'%'],a:1,
+   hint:'ดอกเบี้ย 20,000 บาทกำหนดไว้แล้ว ทีนี้เราต้องรู้ว่าผู้ลงทุนต้องการผลตอบแทนเท่าไรจากเงินที่จ่ายวันนี้',
+   why:`ใช้อัตราตลาด ${d.rate}% คิดลดทั้งดอกเบี้ยและเงินต้น เพราะผู้ลงทุนต้องการผลตอบแทน ${d.rate}% จากราคาที่ซื้อ`},
+  {label:'PV ดอกเบี้ย',title:'ดอกเบี้ยทั้ง 3 งวด มีมูลค่ารวมวันนี้กี่บาท?',
+   lead:'PVIFA รวมผลของการคิดลดทั้ง 3 งวดให้แล้ว ลองคูณตัวคูณนี้กับดอกเบี้ยของปีเดียว',facts:[flows[0],flows[2],['PVIFA · 3 งวด',f]],
+   formula:'PV ดอกเบี้ย = ดอกเบี้ยต่อปี × PVIFA',value:round(d.pv1),hint:`PVIFA = [1 − (1 + ${d.r})⁻³] ÷ ${d.r} ≈ ${f} ลองคำนวณ 20,000 × ${f} โดยไม่คูณ 3 ซ้ำ`,why:price[2].why},
+  {label:'PV เงินต้น',title:'เงินต้นที่ได้คืนอีก 3 ปี มีมูลค่าวันนี้กี่บาท?',
+   lead:'เงินต้นจ่ายครั้งเดียวในปีที่ 3 เราจึงเปลี่ยนมาใช้ตัวคูณเงินก้อน PVIF',facts:[flows[1],flows[2],['PVIF · 3 ปี',p]],
+   formula:'PV เงินต้น = เงินต้น × PVIF',value:round(d.pv2),hint:`ลองคำนวณ 200,000 × ${p} หรือหาร 200,000 ด้วย (1 + ${d.r})³`,why:price[3].why},
+  {label:'รวมเป็นราคาออก',title:'วันที่ 1 ม.ค. 2024 Happy จะได้รับเงินกี่บาท?',
+   lead:'ตอนนี้ทั้งสองยอดเป็นมูลค่า ณ วันเดียวกันแล้ว ลองรวมก่อนปัดทศนิยม แล้วเทียบกับราคาที่คาดไว้',facts:[['PV ดอกเบี้ย',d.pv1.toFixed(6)],['PV เงินต้น',d.pv2.toFixed(6)],terms[0]],
+   value:d.price,alts:price[4].values[0][2],formula:'ราคาออก = PV ดอกเบี้ย + PV เงินต้น',hint:price[4].hint,why:price[4].why},
+  {label:'หาส่วนต่าง',title:'ราคาออกกับเงินต้นที่จะคืนต่างกันกี่บาท?',
+   lead:'ตอบเป็นจำนวนบวกหรือศูนย์ ส่วนต่างนี้จะทยอยตัดตลอดอายุหุ้นกู้',facts:[['ราคาออก',fmt(d.price)+' บาท'],terms[0]],
+   value:d.gap,alts:price[5].values[0][2],hint:'เอายอดที่มากกว่าลบด้วยยอดที่น้อยกว่า หากเท่ากันให้ตอบ 0',why:price[5].why+` ใช้ราคาออก ${fmt(d.price)} บาทเป็นมูลค่าต้นปี 2024 ในตารางถัดไป`}
+ ]
+}
+
+function amortSteps(d){
+ const steps=[];
+ for(const [j,z] of d.schedule.entries()){
+  const {year,begin,charge,cut,book,raw,left}=z, opening=fmt(begin),cost=fmt(charge);
+  const start=[['มูลค่าต้นปี '+year,opening+' บาท'],['อัตราตลาด',d.rate+'%'],['ดอกเบี้ยตามสัญญา','20,000 บาท']];
+  const adj=raw!==charge, sub=d.k===2, delta=d.par?'ส่วนต่าง':d.term;
+  const formula=`${opening} × ${d.rate}%`, adjustment=adj?' งวดสุดท้ายต้องบวก 0.01 บาท เพื่อปิดยอดหนี้ให้ตรงกับหน้าตั๋ว':'';
+  const math=sub?`20,000 − ${cost}`:`${cost} − 20,000`;
+  steps.push(
+   {label:'ค่าใช้จ่ายปี '+year,title:`ปี ${year} ต้องรับรู้ค่าใช้จ่ายดอกเบี้ยกี่บาท?`,
+    lead:(j?`ยกยอดปลายปี ${year-1} มาเป็นยอดต้นปี ${year} คิดต้นทุนดอกเบี้ยจากยอดใหม่นี้`:'ใช้เงินที่ Happy ได้รับวันออกหุ้นกู้เป็นยอดตั้งต้น แล้วคำนวณต้นทุนตามผลตอบแทนที่ผู้ลงทุนต้องการ')+adjustment,
+    facts:start,value:charge,formula:'ค่าใช้จ่ายดอกเบี้ย = ยอดต้นปี × อัตราตลาด'+(adj?' + 0.01':''),
+    hint:`ลองคำนวณ ${formula}${adj?' ปัดเป็นสองตำแหน่งแล้วบวก 0.01 บาท':' ดอกเบี้ยตามสัญญาจะใช้ในขั้นถัดไป'}`,
+    why:`${formula} ≈ ${fmt(raw)} บาท${adj?' เมื่อปรับเศษสตางค์อีก 0.01 บาท จะได้ '+cost+' บาท':''} ลองเทียบกับดอกเบี้ยตามสัญญา 20,000 บาท`,yearIndex:j,col:0},
+   {label:'ยอดตัดปี '+year,title:`ปี ${year} ตัด${delta}กี่บาท?`,
+    lead:d.par?'ถ้าต้นทุนดอกเบี้ยเท่ากับดอกเบี้ยตามสัญญา จะมีส่วนต่างให้ตัดหรือเปล่า?':sub?'Happy รับเงินเกินหน้าตั๋วมาในวันแรก ส่วนเกินที่ตัดในปีนี้จึงช่วยลดต้นทุนดอกเบี้ย':'Happy รับเงินต่ำกว่าหน้าตั๋วในวันแรก ส่วนลดที่ตัดในปีนี้จึงเพิ่มต้นทุนดอกเบี้ย',
+    facts:[['ค่าใช้จ่ายดอกเบี้ย',cost+' บาท'],start[2],['ส่วนต่างคงเหลือต้นปี',fmt(round(Math.abs(F-begin)))+' บาท']],
+    formula:'ยอดตัด = ผลต่างของดอกเบี้ยสองยอด',value:cut,hint:`เอายอดมากตั้งแล้วลบยอดน้อย ลองคิด ${math}`,why:`${math} = ${fmt(cut)} บาท ${d.par?'จึงไม่ต้องปรับยอดหนี้':sub?'นำยอดนี้ไปหักออกจากมูลค่าต้นปี':'นำยอดนี้ไปบวกกลับเข้ามูลค่าต้นปี'}`,yearIndex:j,col:1},
+   {label:'ยอดสิ้นปี '+year,title:`สิ้นปี ${year} มูลค่าหุ้นกู้สุทธิเหลือกี่บาท?`,
+    lead:sub?'เมื่อทยอยตัดส่วนเกิน มูลค่าหนี้จะลดลงเข้าหาหน้าตั๋ว':d.par?'ราคาออกเท่ากับหน้าตั๋ว ลองตรวจว่ายอดหนี้เปลี่ยนไปหรือไม่':'เมื่อทยอยตัดส่วนลด มูลค่าหนี้จะเพิ่มขึ้นเข้าหาหน้าตั๋ว',
+    facts:[start[0],['ยอดตัดปีนี้',fmt(cut)+' บาท'],['มูลค่าหน้าตั๋ว','200,000 บาท']],
+    formula:'ยอดสิ้นปี = ยอดต้นปี '+(sub?'−':'+')+' ยอดตัด',value:book,hint:`ลองคำนวณ ${opening} ${sub?'−':'+'} ${fmt(cut)} หรือใช้ยอดต้นปี + ค่าใช้จ่ายดอกเบี้ย − 20,000`,
+    why:`${opening} ${sub?'−':'+'} ${fmt(cut)} = ${fmt(book)} บาท ${j<2?'เหลือส่วนต่าง '+fmt(left)+' บาท ยกยอดสุทธินี้ไปเริ่มปี '+(year+1):'ครบ 3 ปี มูลค่าหุ้นกู้ตรงกับหน้าตั๋วพอดี ต่อไปเราจะใช้ตัวเลขในตารางลงบัญชี'}`,yearIndex:j,col:2}
+  )
+ }
+ return steps
+}
+
+function entrySteps(d){
+ const [first,second,last]=d.schedule, j=d.journal;
+ const baht=n=>fmt(n)+' บาท', face=baht(F), coupon=baht(C);
+ const at=n=>['วันที่',j[n].date];
+ const issue=d.par?'ยอดสองด้านเท่ากันแล้ว':d.discount?'ยอดเดบิตยังขาดอยู่':'ยอดเครดิตยังขาดอยู่';
+ const adjustment=z=>d.par?'สองด้านเท่ากัน จึงไม่มีส่วนต่างให้ตัด':(d.discount?'เครดิตส่วนลด ':'เดบิตส่วนเกิน ')+baht(z.cut)+' เพื่อให้ยอดสมดุล';
+ const journalSteps=[
+  {
+   label:'รับเงินวันออก',title:'Happy ต้องบันทึกเงินสดด้านไหน?',
+   lead:'ลองมองจากฝั่งบริษัทที่ออกหุ้นกู้ วันนี้ผู้ลงทุนโอนเงินให้ Happy แล้ว',
+   facts:[at(0),['ราคาออก',baht(d.price)],['เงินต้นที่ต้องคืน',face]],
+   opts:['Cr. Cash · เครดิตเงินสด','Dr. Cash · เดบิตเงินสด'],a:1,
+   hint:'เงินสดเป็นสินทรัพย์ ลองนึกว่าสินทรัพย์เพิ่มขึ้นด้านไหน',
+   why:`ได้รับเงินจึงเดบิต Cash ${baht(d.price)} ตามราคาขายจริง ส่วนหนี้ที่ต้องคืนให้เครดิต Bonds Payable ${face} ตามหน้าตั๋ว`
+  },
+  {
+   label:'ทำให้ยอดสมดุล',title:'ต้องเพิ่มรายการใดให้เดบิตเท่ากับเครดิต?',
+   lead:'เทียบยอดด้านซ้ายกับด้านขวา ถ้ายอดต่างกัน ให้เติมส่วนต่างในด้านที่น้อยกว่า',
+   facts:[at(0),['Dr. Cash',baht(d.price)],['Cr. Bonds Payable',face]],
+   opts:['ไม่ต้องเพิ่มรายการ','Dr. Discount · เดบิตส่วนลด','Cr. Premium · เครดิตส่วนเกิน'],a:d.k,
+   hint:'รับเงินต่ำกว่าหน้าตั๋วจะเกิดส่วนลด ถ้ารับเกินหน้าตั๋วจะเกิดส่วนเกิน',
+   why:d.par?`${issue} เพราะ Happy รับเงินเต็มหน้าตั๋ว ${face} จึงบันทึกเพียงสองบัญชี`:
+    `${issue} ${baht(d.gap)} จึง${d.discount?'เดบิตส่วนลด':'เครดิตส่วนเกิน'} ทำให้ยอดรวมแต่ละด้านเป็น ${baht(Math.max(F,d.price))}`,
+   after:journalTable(j[0])
+  },
+  {
+   label:'ค่าใช้จ่ายปีแรก',title:'สิ้นปี 2024 ต้องเดบิต Interest Expense กี่บาท?',
+   lead:'Happy ใช้เงินกู้มาครบปีแล้ว กลับไปดูว่าในตารางตัดยอด เราใช้ฐานใดหาต้นทุนดอกเบี้ย',
+   facts:[at(1),['หุ้นกู้สุทธิต้นปี',baht(first.begin)],['อัตราตลาด',d.rate+'%'],['อัตราหน้าตั๋ว','10%']],
+   value:first.charge,hint:'คูณมูลค่าตามบัญชีต้นปีด้วยอัตราตลาด แล้วปัดเป็นสองตำแหน่ง',
+   why:`${fmt(first.begin)} × ${d.rate}% = ${baht(first.charge)} เป็นค่าใช้จ่ายของปี 2024 แม้เงินสดจะออกปีถัดไป`
+  },
+  {
+   label:'ตั้งดอกเบี้ยค้างจ่าย',title:`วันนี้ต้องเครดิตบัญชีใดสำหรับดอกเบี้ย ${coupon}?`,
+   lead:'แยกวันรับรู้ค่าใช้จ่ายออกจากวันจ่ายเงิน ก่อนลงเครดิต ลองดูว่าเงินสดออกจากบริษัทแล้วหรือยัง',
+   facts:[at(1),['วันจ่ายดอกเบี้ย',j[2].date],['Dr. Interest Expense',baht(first.charge)],['ดอกเบี้ยตามสัญญา',coupon]],
+   opts:['Cash · เงินสด','Interest Payable · ดอกเบี้ยค้างจ่าย','Bonds Payable · หุ้นกู้'],a:1,
+   wrong:['วันนี้เงินยังอยู่กับ Happy ดูกำหนดจ่ายอีกครั้ง','','เงินต้นยังเท่าเดิม หนี้ที่เกิดเพิ่มเป็นดอกเบี้ย'],
+   hint:'ค่าใช้จ่ายเกิดแล้วแต่ยังไม่ได้จ่าย จึงต้องตั้งหนี้สำหรับดอกเบี้ยงวดนี้',
+   why:`เครดิต Interest Payable ${coupon} เพราะจะจ่ายพรุ่งนี้ ${adjustment(first)}`,
+   after:journalTable(j[1])
+  },
+  {
+   label:'จ่ายดอกเบี้ยงวดแรก',title:'เมื่อเครดิต Cash แล้ว ต้องเดบิตบัญชีใด?',
+   lead:'ผ่านไปหนึ่งวัน Happy จ่ายเงินตามสัญญา ย้อนดูว่าตอนปิดปีที่แล้วมีหนี้อะไรค้างอยู่',
+   facts:[at(2),['เงินสดที่จ่าย',coupon],['ดอกเบี้ยของปี','2024']],
+   opts:['Interest Expense · ค่าใช้จ่ายดอกเบี้ย','Bonds Payable · หุ้นกู้','Interest Payable · ดอกเบี้ยค้างจ่าย'],a:2,
+   wrong:['ปีที่แล้วบันทึกค่าใช้จ่ายไปแล้ว ถ้าลงซ้ำจะเกิดอะไรขึ้น?','เงินต้นครบกำหนดในปี 2027 ยังไม่ต้องล้างวันนี้',''],
+   hint:'หนี้สินเพิ่มด้านเครดิต เมื่อต้องการลดหนี้จึงลงด้านเดบิต',
+   why:`เดบิต Interest Payable ${coupon} เพื่อล้างหนี้ที่ตั้งไว้เมื่อวาน เครดิต Cash เท่ากัน จึงไม่มีค่าใช้จ่ายซ้ำในปี 2025`,
+   after:journalTable(j[2])
+  },
+  {
+   label:'ปิดบัญชีปี 2025',title:'ปีที่สองต้องปรับบัญชีส่วนต่างอย่างไร?',
+   lead:'เริ่มจากเดบิตค่าใช้จ่ายและเครดิตดอกเบี้ยค้างจ่าย จากนั้นเทียบยอดทั้งสองด้าน',
+   facts:[at(3),['Dr. Interest Expense',baht(second.charge)],['Cr. Interest Payable',coupon]],
+   opts:['เดบิตส่วนเกิน','เครดิตส่วนลด','ไม่ต้องปรับส่วนต่าง'],a:d.par?2:d.discount?1:0,
+   hint:'บัญชีส่วนต่างที่เปิดไว้วันออกหุ้นกู้จะลดลงเมื่อลงด้านตรงข้าม ถ้าสองด้านเท่ากันอยู่แล้วให้หยุดตรงนั้น',
+   why:`${adjustment(second)} มูลค่าหุ้นกู้สุทธิสิ้นปีจึงเป็น ${baht(second.book)}`,
+   after:journalTable(j[3])
+  },
+  {
+   label:'จ่ายดอกเบี้ยงวดสอง',title:'วันที่ 1 ม.ค. 2026 ต้องเครดิต Cash กี่บาท?',
+   lead:'ยอดที่จะจ่ายจริงมาจากสัญญา ลองแยกให้ออกว่าตัวเลขใดผูกกับเงินสด และตัวเลขใดเป็นต้นทุนทางบัญชี',
+   facts:[at(4),['หน้าตั๋ว',face],['อัตราหน้าตั๋ว','10%'],['ค่าใช้จ่ายปี 2025',baht(second.charge)]],
+   value:C,hint:'หน้าตั๋ว × อัตราหน้าตั๋ว เท่ากับดอกเบี้ยค้างจ่ายที่ตั้งไว้เมื่อวาน',
+   why:`${fmt(F)} × 10% = ${coupon} เดบิต Interest Payable และเครดิต Cash เท่ากัน เช่นเดียวกับงวดแรก`,
+   after:journalTable(j[4])
+  },
+  {
+   label:'ปิดบัญชีปีสุดท้าย',title:'ปี 2026 ต้องเดบิตค่าใช้จ่ายดอกเบี้ยกี่บาท?',
+   lead:'งวดสุดท้ายต้องตัดส่วนต่างให้หมด ลองหาค่าใช้จ่ายที่ทำให้หุ้นกู้สุทธิปลายปีเท่ากับเงินต้นที่ต้องคืนพรุ่งนี้',
+   facts:[at(5),['หุ้นกู้สุทธิต้นปี',baht(last.begin)],['ดอกเบี้ยตามสัญญา',coupon],['เป้าหมายสิ้นปี',face]],
+   value:last.charge,hint:'จัดรูปสมการใหม่เป็น ค่าใช้จ่าย = ยอดปลายปี − ยอดต้นปี + ดอกเบี้ยตามสัญญา',
+   why:`${fmt(F)} − ${fmt(last.begin)} + ${fmt(C)} = ${baht(last.charge)}${last.charge!==last.raw?' สูงกว่าผลคูณที่ปัดแล้ว 0.01 บาท เพื่อปิดส่วนต่างให้ครบ':''} ${adjustment(last)}`,
+   after:journalTable(j[5])
+  },
+  {
+   label:'ไถ่ถอนหุ้นกู้',title:'วันไถ่ถอนต้องเครดิต Cash รวมกี่บาท?',
+   lead:'วันนี้มีหนี้ครบกำหนดพร้อมกันสองรายการ ระบุบัญชีที่จะล้าง แล้วรวมยอดเงินที่ต้องโอน',
+   facts:[at(6),['Bonds Payable',face],['Interest Payable',coupon]],
+   value:F+C,hint:'รวมเงินต้นที่จะคืนกับดอกเบี้ยงวดสุดท้ายที่ตั้งค้างไว้',
+   why:`เดบิตหนี้ทั้งสองบัญชี แล้วเครดิต Cash ${fmt(F)} + ${fmt(C)} = ${baht(F+C)} หลังจ่ายแล้วหนี้จากหุ้นกู้ชุดนี้เหลือศูนย์`,
+   after:journalTable(j[6])
+  }
+ ];
+ const statementSteps=[
+  {
+   label:'กำไรขาดทุนปี 2024',title:'งบกำไรขาดทุนปี 2024 แสดงค่าใช้จ่ายดอกเบี้ยกี่บาท?',
+   lead:'เริ่มจากงบที่วัดผลการดำเนินงานของปีแรก Happy ใช้เงินกู้ตลอดปี แม้จะจ่ายดอกเบี้ยต้นปีหน้า',
+   facts:[['วันที่ออก',j[0].date],['มูลค่าต้นปี',baht(first.begin)],['อัตราตลาด',d.rate+'%'],['จ่ายดอกเบี้ยครั้งแรก',j[2].date]],
+   value:first.charge,hint:'ดูยอดเดบิต Interest Expense ของปีแรก หรือใช้มูลค่าต้นปีคูณอัตราตลาด',
+   why:`${fmt(first.begin)} × ${d.rate}% = ${baht(first.charge)} ค่าใช้จ่ายนี้ลดกำไรของปี 2024 ตามเกณฑ์คงค้าง`
+  },
+  {
+   label:'เงินสดปี 2024',title:'ในปี 2024 Happy จ่ายดอกเบี้ยเป็นเงินสดกี่บาท?',
+   lead:'เปลี่ยนมาดูงบกระแสเงินสด ใช้วันที่เงินออกจากบริษัทเป็นเกณฑ์',
+   facts:[['ปิดงบ',j[1].date],['จ่ายดอกเบี้ยครั้งแรก',j[2].date],['ค่าใช้จ่ายปี 2024',baht(first.charge)]],
+   value:0,hint:'ลองดูว่ามีวันจ่ายดอกเบี้ยวันใดอยู่ภายในปี 2024 บ้าง ถ้าไม่มีให้กรอก 0',
+   why:`ปี 2024 จ่ายดอกเบี้ย 0 บาท เพราะเงิน ${coupon} ออกวันที่ 1 ม.ค. 2025 ส่วนเงินที่รับวันออกหุ้นกู้ ${baht(d.price)} เป็นเงินสดรับจากกิจกรรมจัดหาเงิน`
+  },
+  {
+   label:'จัดประเภทเงินต้น',title:'สิ้นปี 2025 เงินต้นหุ้นกู้เป็นหนี้สินประเภทใด?',
+   lead:'ในงบฐานะการเงิน ให้ดูระยะเวลาที่เหลือจากวันปิดงบถึงวันคืนเงินต้น แยกจากวันจ่ายดอกเบี้ย',
+   facts:[['ปิดงบ',j[3].date],['จ่ายดอกเบี้ยครั้งถัดไป',j[4].date],['คืนเงินต้น',j[6].date]],
+   opts:['หนี้สินหมุนเวียน','หนี้สินไม่หมุนเวียน'],a:1,
+   hint:'ครบ 12 เดือนนับจากวันปิดงบคือ 31 ธ.ค. 2026 เทียบวันที่นั้นกับวันคืนเงินต้น',
+   why:'คืนเงินต้น 1 ม.ค. 2027 เลยขอบเขต 12 เดือนไปหนึ่งวัน จึงเป็นหนี้สินไม่หมุนเวียน ส่วนดอกเบี้ยที่ต้องจ่ายพรุ่งนี้เป็นหนี้สินหมุนเวียน'
+  },
+  {
+   label:'แยกดอกเบี้ยค้างจ่าย',title:'สิ้นปี 2025 มีดอกเบี้ยค้างจ่ายกี่บาท?',
+   lead:'ดูเฉพาะยอดดอกเบี้ยที่จะต้องโอนให้ผู้ถือหุ้นกู้วันถัดไป แยกไว้คนละบรรทัดกับเงินต้น',
+   facts:[['ปิดงบ',j[3].date],['หน้าตั๋ว',face],['อัตราหน้าตั๋ว','10%'],['ค่าใช้จ่ายปี 2025',baht(second.charge)]],
+   value:C,hint:'ใช้ดอกเบี้ยตามสัญญาของหนึ่งปี หรือดูเครดิต Interest Payable ณ วันปิดงบ',
+   why:`${fmt(F)} × 10% = ${coupon} แสดงเป็นดอกเบี้ยค้างจ่ายในหนี้สินหมุนเวียน เพราะจะชำระวันที่ 1 ม.ค. 2026`
+  },
+  {
+   label:'หุ้นกู้สุทธิปี 2025',title:'สิ้นปี 2025 ต้องแสดงหุ้นกู้สุทธิกี่บาท?',
+   lead:'กลับมาที่บรรทัดเงินต้น ใช้ส่วนต่างที่ยังตัดไม่หมด ณ วันปิดงบ โดยแยกดอกเบี้ยค้างจ่ายไว้ต่างหาก',
+   facts:[['ปิดงบ',j[3].date],['หน้าตั๋ว',face],[d.par?'ส่วนต่างคงเหลือ':d.term+'คงเหลือ',baht(second.left)]],
+   value:second.book,hint:'เริ่มที่หน้าตั๋ว หักส่วนลดคงเหลือหรือบวกส่วนเกินคงเหลือ ถ้าไม่มีส่วนต่างให้ใช้หน้าตั๋ว',
+   why:`${d.par?'ไม่มีส่วนต่าง จึงใช้มูลค่าหน้าตั๋ว':fmt(F)+(d.discount?' − ':' + ')+fmt(second.left)+' ='} ${baht(second.book)} ตรงกับยอดปลายปี 2025 ในตารางตัดยอด`
+  },
+  {
+   label:'หนี้หมุนเวียนปี 2026',title:'สิ้นปี 2026 มีหนี้สินหมุนเวียนจากหุ้นกู้นี้รวมกี่บาท?',
+   lead:'ขยับวันปิดงบมาหนึ่งปี แล้วทบทวนว่ามีหนี้รายการใดบ้างที่ต้องชำระภายใน 12 เดือนข้างหน้า',
+   facts:[['ปิดงบ',j[5].date],['ชำระงวดสุดท้าย',j[6].date],['หุ้นกู้สุทธิ',baht(last.book)],['ดอกเบี้ยค้างจ่าย',coupon]],
+   value:last.book+C,hint:'วันพรุ่งนี้ครบกำหนดทั้งเงินต้นและดอกเบี้ย จึงต้องรวมทั้งสองบรรทัด',
+   why:`เงินต้นย้ายมาอยู่ในหนี้สินหมุนเวียนด้วย รวมเป็น ${fmt(last.book)} + ${fmt(C)} = ${baht(last.book+C)} ยอดนี้จะถูกจ่ายในปี 2027`
+  },
+  {
+   label:'แยกเงินจ่ายปี 2027',title:'เงินที่จ่ายวันไถ่ถอน เป็นการคืนเงินต้นกี่บาท?',
+   lead:'แยกกระแสเงินสดออกเป็นสองส่วน เพื่อให้เห็นว่า Happy จ่ายค่ากู้ยืมเท่าไรและชำระคืนเงินกู้เท่าไร',
+   facts:[['วันไถ่ถอน',j[6].date],['เงินสดจ่ายรวม',baht(F+C)],['ดอกเบี้ยงวดสุดท้าย',coupon]],
+   value:F,hint:'หักเงินที่จ่ายเพื่อล้าง Interest Payable ออกจากยอดเครดิต Cash',
+   why:`${fmt(F+C)} − ${fmt(C)} = ${face} เป็นเงินสดออกจากกิจกรรมจัดหาเงิน อีก ${coupon} เป็นดอกเบี้ยของปี 2026 ที่จ่ายในปี 2027`
+  }
+ ];
+ return [journalSteps,statementSteps]
+}
+
+function writingSteps(d){
+ const [y1,y2]=d.schedule, money=n=>fmt(n)+' บาท';
+ const rates=[['อัตราหน้าตั๋ว','10%'],['อัตราตลาด',d.rate+'%']];
+ const [reason,evidence,facts]=[
+  [
+   {
+    title:'ทำไมปี 2024 จึงมีค่าใช้จ่ายดอกเบี้ย?',
+    lead:'เริ่มประโยคแรกด้วยเหตุผลที่ทำให้เกิดต้นทุน ลองดูช่วงเวลาที่ Happy ได้ใช้เงินกู้',
+    facts:[['เริ่มกู้','1 ม.ค. 2024'],['ปิดงบ','31 ธ.ค. 2024'],['จ่ายดอกเบี้ยครั้งแรก','1 ม.ค. 2025']],
+    opts:['เพราะต้องคืนเงินต้นเมื่อสิ้นปี 2024','เพราะใช้เงินกู้ตลอดปี 2024','เพราะจ่ายดอกเบี้ยไปแล้วในปี 2024'],a:1,
+    hint:'เกณฑ์คงค้างให้รับรู้ค่าใช้จ่ายในงวดที่เกิดขึ้น ลองนับเดือนที่ใช้เงินกู้ก่อนปิดงบ',
+    why:'Happy ใช้เงินกู้ครบ 12 เดือนในปี 2024 จึงต้องรับรู้ต้นทุนของปีนั้น แม้จะจ่ายเงินในวันถัดไป'
+   },
+   {
+    title:'หลักฐานใดยืนยันว่า Happy รับรู้ค่าใช้จ่ายเพียงครั้งเดียว?',
+    lead:'เชื่อมเหตุผลกับรายการบัญชีสองวัน คำนวณดอกเบี้ยครบปี แล้วดูว่าเกิดอะไรขึ้นกับหนี้หลังจ่ายเงิน',
+    facts:[['เงินต้น',money(F)],['อัตราดอกเบี้ย','10% ต่อปี'],['วันจ่าย','1 ม.ค. 2025']],
+    opts:['สิ้นปีตั้งหนี้ 20,000 บาท วันจ่ายล้างหนี้ 20,000 บาท','ลงค่าใช้จ่ายวันละ 20,000 บาททั้งสองวัน','รอลงค่าใช้จ่าย 20,000 บาทในวันจ่ายเท่านั้น'],a:0,
+    hint:'ถ้าเครดิตดอกเบี้ยค้างจ่ายไว้แล้วตอนสิ้นปี วันจ่ายต้องเดบิตบัญชีใดให้ยอดกลับเป็นศูนย์?',
+    why:'ดอกเบี้ย 200,000 × 10% = 20,000 บาท วันที่ 31 ธ.ค. เดบิตค่าใช้จ่ายและเครดิตหนี้ วันที่ 1 ม.ค. เดบิตหนี้และเครดิตเงินสด'
+   },
+   [['เงินต้น',money(F)],['ดอกเบี้ยครบปี',money(C)],['วันปิดงบ','31 ธ.ค. 2024'],['วันจ่าย','1 ม.ค. 2025']]
+  ],
+  [
+   {
+    title:'ทำไมผู้ลงทุนจึงขอซื้อหุ้นกู้ต่ำกว่าหน้าตั๋ว?',
+    lead:'เริ่มจากมุมของผู้ลงทุน เทียบดอกเบี้ยที่หุ้นกู้ให้กับผลตอบแทนที่หาได้ในตลาด',
+    facts:rates,
+    opts:['ผู้ลงทุนต้องการให้ Happy ลดเงินต้นที่ต้องคืน','Happy จะลดอัตราหน้าตั๋วลงทุกปี','ดอกเบี้ยต่ำกว่าที่ตลาดต้องการ จึงต้องลดราคาซื้อ'],a:2,
+    hint:'เมื่อดอกเบี้ยและเงินต้นที่จะได้รับมีจำนวนคงที่ ถ้าจ่ายเงินซื้อน้อยลง ผลตอบแทนจะเปลี่ยนอย่างไร?',
+    why:`หุ้นกู้จ่าย 10% แต่ตลาดต้องการ 12% ผู้ลงทุนจึงซื้อที่ ${money(d.price)} ต่ำกว่าหน้าตั๋ว ${money(d.gap)}`
+   },
+   {
+    title:'ส่วนต่างปีแรกทำให้มูลค่าหุ้นกู้เปลี่ยนไปอย่างไร?',
+    lead:'เทียบค่าใช้จ่ายดอกเบี้ยกับดอกเบี้ยตามสัญญา แล้วลองนำผลต่างไปปรับยอดต้นปี',
+    facts:[['มูลค่าต้นปี',money(y1.begin)],['ค่าใช้จ่ายดอกเบี้ย',money(y1.charge)],['ดอกเบี้ยตามสัญญา',money(C)]],
+    opts:[`ลดลง ${money(y1.cut)}`,`เพิ่มขึ้น ${money(y1.cut)}`,`เพิ่มขึ้น ${money(y1.charge)}`],a:1,
+    hint:'มูลค่าหุ้นกู้สุทธิเท่ากับหน้าตั๋วหักส่วนลดคงเหลือ เมื่อส่วนลดเหลือน้อยลง ยอดสุทธิควรไปทางไหน?',
+    why:`${fmt(y1.charge)} − ${fmt(C)} = ${money(y1.cut)} เมื่อตัดส่วนลด ยอดหนี้เพิ่มจาก ${fmt(y1.begin)} เป็น ${money(y1.book)}`
+   },
+   [['หน้าตั๋ว / ตลาด','10% / 12%'],['ราคาออก',money(d.price)],['ค่าใช้จ่าย / ดอกเบี้ยตามสัญญา',fmt(y1.charge)+' / '+fmt(C)],['ยอดสิ้นปีแรก',money(y1.book)]]
+  ],
+  [
+   {
+    title:'ทำไมดอกเบี้ยตามสัญญาคงที่ แต่ค่าใช้จ่ายดอกเบี้ยลดลง?',
+    lead:'แยกสองยอดนี้ตามฐานที่ใช้คำนวณ แล้วดูว่าฐานใดเปลี่ยนไปเมื่อตัดส่วนเกิน',
+    facts:[...rates,['หน้าตั๋ว',money(F)],['ราคาออก',money(d.price)]],
+    opts:['หน้าตั๋วคงที่ แต่มูลค่าตามบัญชีลดลง','อัตราตลาดลดลงทุกปี','Happy จ่ายดอกเบี้ยเงินสดน้อยลงทุกปี'],a:0,
+    hint:'ดอกเบี้ยตามสัญญาใช้หน้าตั๋วคูณ 10% ส่วนค่าใช้จ่ายดอกเบี้ยใช้ยอดต้นงวดคูณ 8%',
+    why:'ดอกเบี้ยตามสัญญาคงที่ปีละ 20,000 บาท แต่การตัดส่วนเกินทำให้ยอดหนี้ที่ใช้คูณ 8% ลดลงทุกปี'
+   },
+   {
+    title:'ตัวเลขใดแสดงผลของการตัดส่วนเกินต่อค่าใช้จ่ายปีที่สอง?',
+    lead:'หักส่วนเกินที่ตัดในปีแรกออกจากราคาออก แล้วใช้ยอดที่เหลือเป็นฐานของปีถัดไป',
+    facts:[['ราคาออก',money(d.price)],['ตัดส่วนเกินปีแรก',money(y1.cut)],['อัตราตลาด',d.rate+'%']],
+    opts:[money(C),money(y1.charge),money(y2.charge)],a:2,
+    hint:`ลองคำนวณ (${fmt(d.price)} − ${fmt(y1.cut)}) × ${d.rate}% แล้วปัดสองตำแหน่ง`,
+    why:`ยอดต้นปีที่สองเหลือ ${money(y2.begin)} คูณ 8% ได้ ${money(y2.charge)} ลดลงจาก ${money(y1.charge)} ในปีแรก`
+   },
+   [['ดอกเบี้ยตามสัญญาต่อปี',money(C)],['ราคาออก',money(d.price)],['ค่าใช้จ่ายปีแรก',money(y1.charge)],['ค่าใช้จ่ายปีที่สอง',money(y2.charge)]]
+  ]
+ ][d.k];
+ return [
+  {label:'หาเหตุผลหลัก',...reason},
+  {label:'เลือกตัวเลขสนับสนุน',...evidence},
+  {label:'ลองเขียนคำตอบ',title:d.coach.th,essay:true,lead:'ลองเขียน 2–3 ประโยค เริ่มด้วยเหตุผล ยกตัวเลขประกอบ แล้วสรุปผลที่เกิดขึ้นทางบัญชี',facts,hint:d.coach.hint,why:d.coach.why,after:'<ul class="gchecks">'+d.coach.checks.map(v=>'<li>'+escape(v)+'</li>').join('')+'</ul>'}
+ ]
+}
+
+const guideSets=cases.map(d=>[priceSteps(d),amortSteps(d),...entrySteps(d),writingSteps(d)]);
+const freshGuide=()=>({tab:0,pos:[0,0,0,0,0],done:{},notes:{}});
+state.guided=state.guided!==false;
+delete state.solutions;
+state.work.forEach((v,k)=>{
+ const g=v.guide;
+ if(!g||!Array.isArray(g.pos)||g.pos.length!==5||!guideSets[k][g.tab]||
+    !g.pos.every((p,j)=>Number.isInteger(p)&&guideSets[k][j][p])||!g.done||!g.notes)v.guide=freshGuide()
+});
+const guide=()=>w().guide,groupSteps=()=>guideSets[state.k][t()],gpos=()=>guide().pos[t()],
+      gid=()=>key(t(),gpos()),lesson=()=>groupSteps()[gpos()],statusG=()=>guide().done[gid()];
+const numSteps=k=>guideSets[k].reduce((n,s)=>n+s.length,0);
+const learned=g=>Object.keys(g.done).length;
+let overview=false;
+function runningTable(d,u,done){
+ const y=u.yearIndex,h=u.col;
+ return '<div class="hpaper gridbook">'+table(['ปี','ค่าใช้จ่าย','ยอดตัด','ยอดสิ้นปี'],d.schedule.map((v,j)=>[v.year,...[v.charge,v.cut,v.book].map((n,m)=>j<y||j===y&&(m<h||m===h&&done)?fmt(n):j===y&&m===h?'<strong class="gblank">?</strong>':'–')]))+'</div>'
+}
+function nextName(){
+ const a=t(),n=gpos()+1;
+ if(n<groupSteps().length)return groupSteps()[n].label;
+ if(a<4)return tabs[a+1];
+ return state.k<2?'Case '+cases[state.k+1].letter:'เทียบ 3 กรณี'
+}
+function stepGuide(){
+ const d=c(),u=lesson(),idx=gpos(),g=guide(),all=groupSteps(),done=statusG(),seen=done==='seen',mark=done==='ok';
+ const draft=g.notes[gid()]??'',ref=u.facts.map(([name,x])=>row(escape(name),escape(x))).join('');
+ const track=all.map((v,j)=>{
+  const score=g.done[key(t(),j)];
+  return button('gjump','<span></span>','gtick '+(score||''),j,`aria-label="ขั้นที่ ${j+1} ${escape(v.label)}" title="${escape(v.label)}" ${j===idx?'aria-current="step"':''} ${!score&&j>idx&&!g.done[key(t(),j-1)]?'disabled':''}`)
+ }).join('');
+ const progress=`<div class="gtrack"><b>ขั้นที่ ${idx+1} จาก ${all.length}</b><div class="gticks" role="group" aria-label="ขั้นตอนในหัวข้อนี้">${track}</div><span>${escape(u.label)}</span></div>`;
+ const heading=['หุ้นกู้ของ Happy','ตารางตัดยอด','สมุดรายวัน','ข้อมูลงบการเงิน','วางโครงคำตอบ'][t()];
+ const context=`<aside class="scene hleft gref"><div class="row wrap"><span class="kicker">CASE ${d.letter} · ${heading}</span><span class="tiny">ชีทหน้า ${d.pages}</span></div><p>${escape(u.lead)}</p><div class="hpaper">${ref}</div>${u.timeline?cashline(d,idx===1&&done):''}${t()===1?runningTable(d,u,done):''}${done&&u.after&&!u.essay?u.after:''}</aside>`;
+ let field='';
+ if(u.opts){
+  field='<div class="ansgrid list">'+u.opts.map((v,j)=>{
+   const correct=done&&j===u.a,error=!done&&opt===j&&err;
+   return button('gpick',`<span class="letter">${correct?'✓':String.fromCharCode(65+j)}</span><span>${escape(v)}</span>`,'pick'+(correct?' good':error?' bad':''),j,`aria-pressed="${!!(correct||error)}" ${done?'disabled':''}`)
+  }).join('')+'</div>'
+ }else if(u.essay)field=`<textarea aria-label="ร่างคำตอบ" class="boxwrite" rows="4" data-guide="1" maxlength="2000" placeholder="ลองเขียนเหตุผลและยกตัวเลขประกอบ…" ${done?'readonly':''}>${escape(draft)}</textarea>`;
+ else field=`<label class="gnum ${err?'gerror':''}"><input data-guide="1" type="text" inputmode="decimal" autocomplete="off" maxlength="30" aria-label="${escape(u.label)} หน่วย${escape(u.unit||'บาท')}" aria-invalid="${!!err}" placeholder="กรอกคำตอบ" value="${escape(done?fmt(u.value):draft)}" ${done?'readonly':''}><b>${escape(u.unit||'บาท')}</b></label>`;
+ const feedback=done?`<div class="result ${seen?'':'yes'}" role="status">${ic(mark?'circle-check':'book-open',19)}<div><b>${u.essay?'เทียบกับตัวอย่างคำตอบ':seen?'วิธีทำขั้นนี้':'ถูกต้อง'}</b>${escape(u.why)}${u.essay?u.after:''}</div></div>`:
+  (err||hint?`<div class="tip" role="${err?'alert':'status'}">${ic('lightbulb',18)}<div><b>${err?'ลองอีกครั้ง':'คำใบ้'}</b> ${escape(err||u.hint)}</div></div>`:'');
+ const next=button('gnext','ถัดไป · '+escape(nextName())+' →','main');
+ const action=done?button('gagain',u.essay?'แก้คำตอบ':'ลองอีกครั้ง','soft')+next:
+   button('ghint',ic('lightbulb',16)+(hint?'ซ่อนคำใบ้':'ขอคำใบ้'),'soft')+button('greveal',u.essay?'ดูตัวอย่าง':'ดูวิธีทำ','soft')+
+   (u.opts?'':button('gcheck',u.essay?'เทียบคำตอบ':'ตรวจคำตอบ','main'));
+ return progress+`<div class="stage hstage guided">${context}<section class="ask gquestion"><div class="step-label">${u.opts?'เลือก 1 ข้อ แล้วดูเหตุผล':u.essay?'ลองอธิบายด้วยคำของคุณเอง':'ลองคำนวณ · ปัดทศนิยม 2 ตำแหน่ง'}</div><h2 tabindex="-1">${escape(u.title)}</h2>${u.formula?'<div class="gformula">'+ic('calculator',17)+escape(u.formula)+'</div>':''}${field}${feedback}<div class="action">${action}</div></section></div>`
+}
+function numberHint(u,n){
+ if(!Number.isFinite(n))return 'ลองกรอกตัวเลข เช่น 1,250.50 หรือ 0 ถ้าไม่มียอด';
+ const d=c(),b=gpos(),near=v=>Math.abs(v-n)<1e-6;
+ if(t()===0){
+  if(b===1){
+   if(near(3*C))return 'นี่คือยอดรวมตลอด 3 ปี โจทย์ถามเฉพาะปีเดียว ลองแบ่งเป็น 3 งวดเท่า ๆ กัน';
+   if(!d.par&&near(F*d.r))return 'ยอดนี้มาจากอัตราตลาด ลองกลับไปดูอัตราที่ Happy สัญญาว่าจะจ่ายบนหน้าตั๋ว';
+   if(near(10*F))return 'ก่อนคูณ ให้เปลี่ยน 10% เป็นทศนิยมด้วยการหาร 100';
+  }
+  if(b===5&&near(3*C))return 'นี่คือยอดรวมที่จะได้ในอนาคต ลองคิดกลับมาวันนี้ด้วยตัวคูณเงินงวด PVIFA';
+  if(b===5&&near(round(C*d.PVF)))return 'นี่คิดลดดอกเบี้ยเพียงครั้งเดียว ดอกเบี้ยจ่าย 3 งวดจึงต้องใช้ PVIFA';
+  if(b===6&&near(F))return 'นี่คือยอดที่จะได้คืนในอีก 3 ปี ลองใช้ PVIF เพื่อหาว่าเงินก้อนเดียวกันมีค่าเท่าไรวันนี้';
+  if(b===7&&near(3*C+F))return 'ยอดนี้รวมเงินคนละวัน ลองบวกสองยอดที่คิดกลับมาถึง 1 ม.ค. 2024 แล้ว';
+ }
+ if(t()===1){
+  const z=d.schedule[u.yearIndex];
+  if(u.col===0&&near(C))return 'นี่คือดอกเบี้ยตามสัญญา ค่าใช้จ่ายดอกเบี้ยใช้มูลค่าต้นปีคูณด้วยอัตราตลาด';
+  if(u.col===0&&near(z.raw))return 'ผลคูณถูกแล้ว เหลือเศษสตางค์ปีสุดท้าย ลองใช้ 200,000 − ยอดต้นปี + 20,000 เพื่อปิดส่วนต่างให้ครบ';
+  if(u.col===1&&(near(z.charge)||near(C)))return 'ได้ดอกเบี้ยหนึ่งยอดแล้ว ทีนี้ลองหาผลต่างระหว่างค่าใช้จ่ายกับยอดตามสัญญา';
+  if(u.col===2&&near(round(2*z.begin-z.book)))return 'ขนาดของยอดตัดถูกแล้ว แต่ทิศทางกลับกัน ลองขยับยอดหนี้ให้เข้าใกล้ 200,000 บาท';
+ }
+ if(t()===3&&b===1&&(near(C)||near(d.schedule[0].charge)))return 'ลองดูปีของวันที่เงินออกจากบริษัทอีกครั้ง วันที่ 1 ม.ค. อยู่ในปีที่ปิดงบไปแล้วหรือปีถัดไป?';
+ return u.hint
+}
+function submitGuide(choice,show=false){
+ const u=lesson(),g=guide(),id=gid(),raw=g.notes[id]||'',n=parse(raw);
+ if(statusG())return;
+ const ok=u.opts?choice===u.a:u.essay?!!String(raw).trim():[u.value,...(u.alts||[])].some(v=>Math.abs(n-v)<1e-6);
+ if(!ok&&!show){
+  opt=choice;hint=false;
+  err=u.essay?'ลองเขียนสักประโยคก่อน แล้วค่อยเทียบกับตัวอย่าง':u.opts?u.wrong?.[choice]||u.hint:
+    numberHint(u,n);
+  render()
+ }else{
+  g.done[id]=show?'seen':u.essay?'essay':'ok';move()
+ }
+ const note=root.querySelector('.gquestion .result, .gquestion .tip');
+ note?.scrollIntoView?.({block:'nearest'});
+ if(!statusG())root.querySelector('.gquestion input, .gquestion textarea')?.focus?.({preventScroll:true});
+ else root.querySelector('[data-h="gnext"]')?.focus?.({preventScroll:true})
+}
+function guideAction(a,n){
+ const g=guide(),j=gpos(),id=gid(),u=lesson();
+ if(a==='gpick'&&u.opts)return submitGuide(n);
+ if(a==='gcheck'||a==='greveal')return submitGuide(null,a==='greveal');
+ if(a==='ghint'){hint=!hint;err='';opt=null;render();root.querySelector('.gquestion .tip')?.scrollIntoView?.({block:'nearest'});return}
+ if(a==='gagain'){delete g.done[id];if(!u.essay)delete g.notes[id]}
+ if(a==='gjump'&&groupSteps()[n])g.pos[t()]=n;
+ if(a==='gnext'){
+  if(!statusG())return;
+  if(j<groupSteps().length-1)g.pos[t()]++;
+  else if(t()<4){g.tab++;g.pos[t()]=0}
+  else if(state.k<2){state.k++;guide().tab=0;guide().pos[0]=0}
+  else comparing=true
+ }
+ if(a==='gprev'){
+  if(j>0)g.pos[t()]--;
+  else if(t()>0){g.tab--}
+ }
+ move(true);
+ if(!comparing)root.querySelector('.gquestion h2')?.focus?.({preventScroll:true})
+}
+
 
 let comparing=false;
 function compare(){
@@ -1218,18 +1689,26 @@ function ask(){
  return `<div class="hsteps">${jumps}</div><div class="stage hstage">${panel(d,a,b,done)}${prompts}</div>`
 }
 function render(){
- const d=c(),a=t(),sol=state.solutions;
+ const d=c(),a=t(),study=state.guided,showGuide=study&&!comparing&&!overview;
  el('brand').textContent='Happy Corporation';
  el('caption').textContent='BA5300 · หุ้นกู้ 3 ปี · หน่วยบาท';
  el('badge').innerHTML=ic('ticket-percent',23);
  el('mode').innerHTML=modeNav.map(([m,g,v])=>`<a href="?mode=${m}" ${m==='happy'?'aria-current="page"':''}>${ic(g,16)}${v}</a>`).join('');
- el('total').innerHTML=ic('circle-check',16)+' ทำแล้ว '+state.work.reduce((s,v)=>s+tracker(v),0)+' / '+cases.reduce((s,v)=>s+total(v),0);
+ el('total').innerHTML=ic('circle-check',16)+(study?'เรียนแล้ว '+state.work.reduce((s,v)=>s+learned(v.guide),0)+' / '+cases.reduce((n,v,k)=>n+numSteps(k),0)+' ขั้น':'ทำแล้ว '+state.work.reduce((s,v)=>s+tracker(v),0)+' / '+cases.reduce((s,v)=>s+total(v),0));
  el('menu').className='hmenu';
- el('menu').innerHTML=`<div class="hcases">${cases.map((v,k)=>button('case',`<span class="hcLetter">${v.letter}</span><span><b>ตลาด ${v.rate}%</b><small>${v.kind} · ${tracker(state.work[k])}/${total(v)}</small></span>`,'hcase',k,`aria-pressed="${k===state.k&&!comparing}"`)).join('')}</div><div class="hbar"><div class="hseg">${button('practice','ลองทำ','hopt',0,`aria-pressed="${!sol&&!comparing}"`)}${button('study','เรียนทีละขั้น','hopt',1,`aria-pressed="${sol&&!comparing}"`)}${button('compare','เทียบ 3 กรณี','hopt',2,`aria-pressed="${comparing}"`)}</div>${!sol&&!comparing?button('lang',ic('languages',16)+(state.th?'ไทย + EN':'EN'),'mini'):'<span class="tiny">วิธีดอกเบี้ยที่แท้จริง</span>'}</div>`;
+ const caseTabs=cases.map((v,k)=>{
+  const log=state.work[k],score=study?learned(log.guide)+' / '+numSteps(k)+' ขั้น':tracker(log)+' / '+total(v)+' ข้อ';
+  return button('case',`<span class="hcLetter">${v.letter}</span><span><b>ตลาด ${v.rate}%</b><small>${score}</small></span>`,'hcase',k,`aria-pressed="${k===state.k&&!comparing}"`)
+ }).join('');
+ const options=[['study','พาทำทีละขั้น',study&&!comparing],['practice','ลองทำเอง',!study&&!comparing],['compare','เทียบ 3 กรณี',comparing]];
+ el('menu').innerHTML=`<div class="hcases">${caseTabs}</div><div class="hbar"><div class="hseg">${options.map(([id,name,on])=>button(id,name,'hopt',0,`aria-pressed="${on}"`)).join('')}</div>${!study&&!comparing?button('lang',ic('languages',16)+(state.th?'ไทย + EN':'EN'),'mini'):comparing?'':button('overview',ic('book-open',16)+(overview?'กลับไปทำต่อ':'สรุปและเฉลย'),'mini')}</div>`;
  el('status').className='hstatus';
- el('status').innerHTML=comparing?'':`<nav class="navs" aria-label="หัวข้อ Happy Bond">${tabs.map((v,j)=>button('tab',ic(tabIcons[j],16)+v,'tab',j,`aria-pressed="${a===j}"`)).join('')}</nav>`;
- el('board').innerHTML=comparing?compare():sol?solvedGuide(d,a):ask();
- el('foot').innerHTML=(comparing?'':button('prev',ic('chevron-left',16)+'ย้อนกลับ','soft',0,!a&&(!i()||sol)?'disabled':''))+button('solve',sol?'กลับไปลองทำ':'เปิดบทสอนและเฉลย','soft')+(confirmReset?`<span>ล้างเฉพาะ Case ${d.letter}?</span>${button('reset','ยืนยัน','mini')+button('cancel','ยกเลิก','soft')}`:button('confirm',ic('rotate-ccw',15)+'เริ่ม Case '+d.letter+' ใหม่','soft'));
+ el('status').innerHTML=comparing?'':`<nav class="navs" aria-label="หัวข้อ Happy Bond">${tabs.map((v,j)=>button('tab',(study?'<span class="gindex">'+(j+1)+'</span>':ic(tabIcons[j],16))+v,'tab',j,`aria-pressed="${a===j}"`)).join('')}</nav>`;
+ el('board').innerHTML=comparing?compare():overview?solvedGuide(d,a):study?stepGuide():ask();
+ const prev=showGuide?button('gprev',ic('chevron-left',16)+'ขั้นก่อนหน้า','soft',0,!a&&!gpos()?'disabled':''):!study?button('prev',ic('chevron-left',16)+'ย้อนกลับ','soft',0,!a&&!i()?'disabled':''):'';
+ const reset=confirmReset?`<span>ล้างบทเรียนและแบบฝึก Case ${d.letter}?</span>${button('reset','ยืนยัน','mini')+button('cancel','ยกเลิก','soft')}`:button('confirm',ic('rotate-ccw',15)+'เริ่ม Case '+d.letter+' ใหม่','soft');
+ el('foot').innerHTML=comparing?'':prev+(showGuide?'<span class="tiny">ตอบเอง '+Object.values(guide().done).filter(v=>v==='ok'||v==='essay').length+' · ดูวิธีทำ '+Object.values(guide().done).filter(v=>v==='seen').length+'</span>':button('study','กลับไปที่บทเรียน','soft'))+reset;
+ el('foot').hidden=comparing;
  el('credit').textContent='HW 1 · Happy Bond 2026 และ Modified Sheet · บันทึกความคืบหน้าในเบราว์เซอร์นี้';
  window.lucide?.createIcons()
 }
@@ -1241,7 +1720,7 @@ function move(scroll=false){
  if(scroll&&window.scrollY>80)el('status').scrollIntoView?.({block:'start'})
 }
 function nextTab(){
- if(t()<4){w().tab++;if(!state.solutions)w().pos[t()]=0}
+ if(t()<4){w().tab++;w().pos[t()]=0}
  else if(state.k<2){state.k++;w().tab=0}
  else comparing=true
 }
@@ -1260,6 +1739,11 @@ function check(reveal=false){
 }
 root.addEventListener('input',e=>{
  const f=e.target;
+ if(f.dataset.guide!==undefined){
+  if(!state.guided||statusG())return;
+  guide().notes[gid()]=f.value.slice(0,lesson().essay?2000:30);store();
+  f.setAttribute?.('aria-invalid','false');f.closest?.('.gnum')?.classList.remove('gerror');return
+ }
  if(f.dataset.box!==undefined){w().checks[Number(f.dataset.box)]=f.checked;store();return}
  if(f.dataset.field===undefined)return;
  const arr=w().notes[key()]||[];arr[Number(f.dataset.field)]=f.value.slice(0,2000);w().notes[key()]=arr;store();
@@ -1267,6 +1751,7 @@ root.addEventListener('input',e=>{
 });
 root.addEventListener('keydown',e=>{
  const f=e.target;
+ if(e.key==='Enter'&&f.tagName==='INPUT'&&f.dataset.guide!==undefined&&!statusG()&&!e.isComposing){e.preventDefault();submitGuide(null);return}
  if(e.key==='Enter'&&f.tagName==='INPUT'&&f.dataset.field!==undefined&&!complete()){
   e.preventDefault();const next=root.querySelector('[data-field="'+(Number(f.dataset.field)+1)+'"]');if(next)next.focus();else check()
  }
@@ -1274,25 +1759,34 @@ root.addEventListener('keydown',e=>{
 root.addEventListener('click',e=>{
  const node=e.target.closest('[data-h]');if(!node||node.disabled)return;
  const a=node.dataset.h,n=Number(node.dataset.v);
+ if(a.startsWith('g')&&state.guided&&!comparing&&!overview){guideAction(a,n);return}
  if(a==='pick'){if(!complete()){opt=n;err='';render()}return}
  if(a==='hint'){hint=!hint;err='';render();return}
  if(a==='lang'){state.th=!state.th;store();render();return}
  if(a==='check'||a==='reveal'){check(a==='reveal');return}
  if(a==='confirm'||a==='cancel'){confirmReset=a==='confirm';render();return}
- if(a==='reset'){if(!confirmReset)return;state.work[state.k]=freshCase();comparing=false;state.solutions=false}
- if(a==='case'){state.k=n;comparing=false}
- if(a==='tab')w().tab=n;
+ if(a==='reset'){if(!confirmReset)return;state.work[state.k]={...freshCase(),guide:freshGuide()};comparing=false;overview=false}
+ if(a==='case'){state.k=n;comparing=false;overview=false}
+ if(a==='tab'){if(state.guided)guide().tab=n;else w().tab=n}
  if(a==='step')w().pos[t()]=n;
- if(a==='practice'||a==='study'||a==='solve'){comparing=false;state.solutions=a==='solve'?!state.solutions:a==='study'}
- if(a==='compare')comparing=!comparing;
+ if(a==='practice'||a==='study'){
+  comparing=false;overview=false;state.guided=a==='study'
+ }
+ if(a==='overview')overview=!overview;
+ if(a==='solve'){w().tab=t();state.guided=false;overview=false}
+ if(a==='compare'){comparing=!comparing;overview=false}
  if(a==='again'){delete w().done[key()];if(!q().essay)delete w().notes[key()]}
  if(a==='next'){if(i()<c().sets[t()].length-1)w().pos[t()]++;else nextTab()}
- if(a==='forward')nextTab();
- if(a==='prev'){
-  if(!state.solutions&&i()>0)w().pos[t()]--;
-  else if(t()>0){w().tab--;if(!state.solutions)w().pos[t()]=c().sets[t()].length-1}
+ if(a==='forward'){
+  if(t()<4)guide().tab++;
+  else if(state.k<2){state.k++;guide().tab=0}
+  else{comparing=true;overview=false}
  }
- move(['next','prev','forward','solve','reset'].includes(a))
+ if(a==='prev'){
+  if(i()>0)w().pos[t()]--;
+  else if(t()>0){w().tab--;w().pos[t()]=c().sets[t()].length-1}
+ }
+ move(['next','prev','forward','solve','reset','overview','study','practice','compare'].includes(a))
 });
 render();
 })();
