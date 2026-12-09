@@ -1110,6 +1110,19 @@ html:has(.studyMenu[open]){overflow:hidden}
 #fa-work #fb-board .picker .mapitem small{font-size:12px}
 #fa-work #fb-board .hguide .hpaper{background:var(--soft)}
 #fa-work #fb-board .hguide .hgraphs>div{background:var(--soft);border-radius:16px}
+#fa-work #fb-board .carryingComparison{min-width:0;display:grid;gap:12px}
+#fa-work #fb-board .carryingComparison h3{margin:0;color:var(--fg);font-size:18px;line-height:1.5}
+#fa-work #fb-board .carryingComparison .chartLegend{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+#fa-work #fb-board .carryingComparison .chartLegend::before{content:"";width:28px;flex:none;border-top:2px dashed currentColor}
+#fa-work #fb-board .carryingComparison .hgraphs>div{container:bondCase / inline-size;box-sizing:border-box;min-width:0;padding:12px}
+#fa-work #fb-board .carryingComparison .hgraph path{stroke:var(--muted);stroke-width:1.5;opacity:1;vector-effect:non-scaling-stroke}
+#fa-work #fb-board .carryingComparison figcaption{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 0;color:var(--muted);font-size:13px;line-height:1.5;text-align:center}
+#fa-work #fb-board .carryingComparison figcaption b{color:var(--fg);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+@container bondCase (max-width:320px){
+ #fa-work #fb-board .carryingComparison figcaption{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;text-align:start}
+ #fa-work #fb-board .carryingComparison figcaption span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 4px}
+}
+
 #fa-work #fb-board .stage>.ask>.metas:empty{display:none}
 @media(min-width:761px) and (max-height:970px){
  html[data-app] #fa-top .mdToolbar{min-height:68px}
@@ -1583,6 +1596,16 @@ html[data-app] #study-cover .coverButtons{grid-area:1/2/3/3;display:flex;gap:0;b
 }
 @media(max-width:760px){
  #fa-work #fb-board .stage .problemHead{gap:4px 9px}
+ #fa-work #fb-board .stage{grid-template-areas:"prompt" "facts" "question"}
+ #fa-work #fb-board .stage.longFacts{grid-template-areas:"prompt" "jump" "facts" "question"}
+ #fa-work #fb-board .stage>#step-prompt{
+  grid-area:prompt;margin:0;padding:16px 20px;color:var(--fg);
+  font:500 20px/1.5 var(--font);letter-spacing:0;text-wrap:pretty;
+  border-bottom:1px solid var(--line)
+ }
+ #fa-work #fb-board .stage>.scene,#fa-work #fb-board .stage.longFacts .readingLinks{border-radius:0}
+ #fa-work #fb-board .stage .promptOrigin:empty{display:none}
+ #fa-work #fb-board .stage .promptOrigin .instruction{margin-top:0}
  #fa-work #fb-board .stage .problemHead .refTitle{font-size:15px}
  #fa-work #fb-board .stage .problemHead .tiny{font-size:13px}
  #fa-work #fb-board .stage .problemHead .refTitle svg{display:none}
@@ -1594,6 +1617,7 @@ html[data-app] #study-cover .coverButtons{grid-area:1/2/3/3;display:flex;gap:0;b
 }
 @media(max-width:480px){
  #fa-work #fb-board .stage .problemHead .refTitle{order:0}
+ #fa-work #fb-board .stage>#step-prompt{padding-inline:16px}
  #fa-work #fb-board .stage .problemHead .tiny{order:1}
  #fa-work #fb-board .stage .problemHead button{order:2}
  #fa-work #fb-board .stage .gtrack .gticks{flex-basis:100%;max-width:none;margin:-9px 0 -6px}
@@ -1914,7 +1938,19 @@ html[data-app] #study-cover .coverButtons{grid-area:1/2/3/3;display:flex;gap:0;b
   const trigger=e.target.closest('button[data-panel]');
   if(trigger)openPanel(trigger.dataset.panel)
  });
- // The statement is part of every exercise. Keep it in reading order on all screens.
+ // Move the same heading when the worksheet stacks so speech and screen order agree.
+ const stackedWorksheet=matchMedia('(max-width: 760px)');
+ function placeQuestionHeading(){
+  const stage=board.querySelector('.stage');
+  const prompt=stage?.querySelector('#step-prompt');
+  if(!prompt)return;
+  const destination=stackedWorksheet.matches?stage:stage.querySelector('.promptOrigin');
+  if(prompt.parentElement===destination)return;
+  const focused=document.activeElement===prompt;
+  destination.prepend(prompt);
+  if(focused)prompt.focus({preventScroll:true});
+ }
+ stackedWorksheet.addEventListener('change',placeQuestionHeading);
  function prepareStage(m) {
   const stage=board.querySelector('.stage,.exam'), ask=stage?.querySelector('.ask');
   if(!ask)return;
@@ -1948,9 +1984,16 @@ html[data-app] #study-cover .coverButtons{grid-area:1/2/3/3;display:flex;gap:0;b
   if(scene.querySelector('table')||scene.querySelector('.hpaper')||scene.querySelector('.voucher')){
    const links=document.createElement('div');
    links.className='readingLinks';
-   links.innerHTML='<button type="button" data-read="step-reference">กลับไปอ่านโจทย์ ↑</button><button type="button" data-read="step-question">ไปที่คำถาม ↓</button>';
+   links.innerHTML='<button type="button" data-read="step-reference">ดูข้อมูลโจทย์</button><button type="button" data-read="step-question">ไปที่ช่องตอบ ↓</button>';
    stage.prepend(links);
    sizeObserver?.observe(scene);
+  }
+  const prompt=ask.querySelector('h2');
+  if(prompt){
+   prompt.id='step-prompt';
+   prompt.setAttribute('tabindex','-1');
+   prompt.parentElement.classList.add('promptOrigin');
+   placeQuestionHeading();
   }
  }
  board.addEventListener('click',event=>{
@@ -2670,7 +2713,7 @@ function promptArea(q,r){
   const last=st.review?st.review.length<=1:idx()===sets[tab()].length-1;
   const following=sets[tab()][idx()+1],changeCase=inClass&&!last&&!st.review&&following?.lesson&&following.lesson!==q.lesson;
   const nextLabel=last?(passed(tab())===sets[tab()].length?'ดูผลบทนี้':'ดูผลและข้อที่ยังไม่ได้ทำ'):changeCase?'ต่อไป · '+shortCases[tab()][following.c]:'ข้อถัดไป';
-  actions=(essay?'':btn('again',icon('rotate-ccw')+'ลองอีกครั้ง'))+btn('next',nextLabel+icon('arrow-right',18),'main');
+  actions=(essay?'':btn('again',icon('rotate-ccw')+'ฝึกข้อนี้ซ้ำ'))+btn('next',nextLabel+icon('arrow-right',18),'main');
  }else{
   if(error)why='<div class="tip" role="alert">'+icon('circle-alert')+'<div>'+error+'</div></div>';
   else if(wrong||hint){
@@ -2715,32 +2758,40 @@ function parseNum(text){
  if(!/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)$/.test(v))return NaN;
  return Number(v.replaceAll(',',''))
 }
+function focusQuizAnswer(){
+ const selector=chosen===null?'.entry input, textarea':`[data-act="choose"][data-value="${chosen}"]`;
+ el('board').querySelector(selector)?.focus({preventScroll:true});
+}
 function submit(peek=false){
  const q=asked(),r=stat();
  if(r.done)return;
  const k=key();
  error='';
  if(q.type==='essay'){
-  if(!(st.notes[k]||'').trim()){error='ลองเขียนสักประโยคก่อนเทียบกับตัวอย่าง';render();return}
+  if(!(st.notes[k]||'').trim()){error='ลองเขียนสักประโยคก่อนเทียบกับตัวอย่าง';render();focusQuizAnswer();return}
   writeAttempt({done:true,essay:true});render();save();note('เปิดแนวคำตอบแล้ว');return
  }
  let yes=false;
  if(q.type==='number'&&!peek){
   const n=parseNum(typed);
-  if(!Number.isFinite(n)){error='ตอบเป็นตัวเลข เช่น 250 หรือ 1.25';render();note(error);return}
+  if(!Number.isFinite(n)){error='ตอบเป็นตัวเลข เช่น 250 หรือ 1.25';render();focusQuizAnswer();note(error);return}
   yes=Math.abs(n-q.a)<0.000001
  }else if(!peek){
   if(chosen===null)return;
   yes=chosen===q.a
  }
  if(!yes&&!peek){
-  wrong=true;writeAttempt({fail:true});render();save();note('ยังไม่ถูก '+q.hint);return
+  wrong=true;writeAttempt({fail:true});render();focusQuizAnswer();save();note('ยังไม่ถูก '+q.hint);return
  }
  delete st.drafts[k];
  writeAttempt({done:true,peek:peek||!!r.peek});
  wrong=false;hint=false;render();save();note((peek?'เฉลย ':'ถูกต้อง ')+q.why)
 }
-function selectChoice(j){if(stat().done||!asked().o||!Number.isInteger(j)||j<0||j>=asked().o.length)return;chosen=j;wrong=false;error='';saveDraft();render();note('เลือก '+asked().o[j])}
+function selectChoice(j){
+ if(stat().done||!asked().o||!Number.isInteger(j)||j<0||j>=asked().o.length)return;
+ chosen=j;wrong=false;error='';
+ saveDraft();render();focusQuizAnswer();note('เลือก '+asked().o[j]);
+}
 function recap(){clear();st.recap=true;st.review=null;st.attempt=null;render();save()}
 function next(){
  if(!stat().done)return;
@@ -2916,7 +2967,29 @@ try{
 state.th=false;
 const store=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{el('warn').hidden=false}};
 const c=()=>cases[state.k],w=()=>state.work[state.k],t=()=>state.guided?guide().tab:w().tab,i=()=>w().pos[t()],q=()=>c().sets[t()][i()],key=(a=t(),b=i())=>a+'-'+b;
-const complete=(a=t(),b=i())=>w().done[key(a,b)];
+// Completed records keep their credit while the learner works on an optional retry.
+function retrying(log,id){
+ return Object.hasOwn(log.retryDrafts||{},id)
+}
+function currentDrafts(log,id){
+ return retrying(log,id)?log.retryDrafts:log.notes
+}
+function attemptResult(log,id){
+ return retrying(log,id)?undefined:log.done[id]
+}
+function beginRetry(log,id,initialDraft){
+ if(!log.done[id]||retrying(log,id))return;
+ (log.retryDrafts??={})[id]=initialDraft
+}
+function finishAttempt(log,id,status){
+ if(retrying(log,id)){
+  log.notes[id]=log.retryDrafts[id];
+  delete log.retryDrafts[id]
+ }
+ log.done[id]=status
+}
+const completedStep=(chapter,step)=>w().done[key(chapter,step)];
+const complete=()=>attemptResult(w(),key());
 state.work.forEach(log=>{if(!log.picks||typeof log.picks!=='object'||Array.isArray(log.picks))log.picks={}});
 let opt=null,hint=false,err='',bad=[],confirmReset=false;
 const button=(action,txt,cls='mini',v='',attr='')=>`<button type="button" class="${cls}" data-h="${action}" data-v="${v}" ${attr}>${txt}</button>`;
@@ -2968,7 +3041,7 @@ function independentPanel(d,a,b,done){
   const z=s[b];
   lead='Happy uses the effective interest method for the year ended 31 December '+z.year+'. '+(b===2?finalRule:'Calculate interest expense using the opening carrying amount. Compare it with the annual coupon and enter amortization as a positive amount or zero.');
   facts=[opening(z),market,annual,face];
-  extra=box(['Year','Interest expense','Amortization','Closing amount'],s.map((v,k)=>[v.year,...[v.charge,v.cut,v.book].map(n=>(k===b?done:complete(1,k))?fmt(n):'–')]));
+  extra=box(['Year','Interest expense','Amortization','Closing amount'],s.map((v,k)=>[v.year,...[v.charge,v.cut,v.book].map(n=>(k===b?done:completedStep(1,k))?fmt(n):'–')]));
   if(done&&b===2)extra+=graph(d)
  }else if(a===2){
   const e=j[b],z=s[Math.floor((b-1)/2)];
@@ -3143,7 +3216,7 @@ function journalTable(entry){
  return `<div class="hpaper hentry"><div class="row"><b>${entry.date}</b><span class="tiny">${entry.desc}</span></div>${table(['รายการ','Dr.','Cr.'],[...entry.dr.map(([name,v])=>[name,fmt(v),'–']),...entry.cr.map(([name,v])=>[name,'–',fmt(v)])])}</div>`
 }
 function scheduleTable(d,full){
- const known=j=>full||complete(1,j),val=(j,n)=>known(j)?fmt(n):'·';
+ const known=j=>full||completedStep(1,j),val=(j,n)=>known(j)?fmt(n):'·';
  return table(['งวด','ดอกเบี้ยตามสัญญา','ค่าใช้จ่ายดอกเบี้ย','ส่วนต่างที่ตัดบัญชี','ส่วนต่างคงเหลือ','มูลค่าตามบัญชี'],[['วันออกหุ้นกู้','–','–','–',fmt(d.gap),fmt(d.price)],...d.schedule.map((z,j)=>[z.year,'20,000',val(j,z.charge),val(j,z.cut),val(j,z.left),val(j,z.book)])],'hschedule')
 }
 function fsTable(d){
@@ -3167,9 +3240,16 @@ function rule(d,a){
  ['อธิบายเหตุผลแล้วใช้ตัวเลขสนับสนุน','ระบุว่าเกิดอะไรขึ้น ยกตัวเลขจากโจทย์อย่างน้อยสองค่า แล้วอธิบายผลต่อหนี้สิน กำไร หรือเงินสด']
  ][a]
 }
-function graph(d){
- const v=[d.price,...d.schedule.map(z=>z.book)],py=n=>50-(n-200000)*.0032;
- return `<figure class="hgraph"><svg viewBox="0 0 336 100" role="img" aria-label="มูลค่าตามบัญชีจาก ${fmt(d.price)} ไปถึง 200,000 บาท"><path d="M10 50H326" stroke="currentColor" stroke-dasharray="4 5" opacity=".35"/><polyline points="${v.map((n,j)=>(18+100*j)+','+py(n)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${v.map((n,j)=>`<circle cx="${18+100*j}" cy="${py(n)}" r="5" fill="currentColor"/>`).join('')}</svg><figcaption>${v.map((n,j)=>`<span>${j?2023+j:'วันออก'}<b>${fmt(n)}</b></span>`).join('')}</figcaption></figure>`
+function graph(d, comparison = false){
+ const values = [d.price, ...d.schedule.map(period => period.book)];
+ const points = values.map((value, index) => ({
+  x: comparison ? 42 + 84 * index : 18 + 100 * index,
+  y: 50 - (value - F) * .0032
+ }));
+ const line = points.map(point => point.x + ',' + point.y).join(' ');
+ const dots = points.map(point => `<circle cx="${point.x}" cy="${point.y}" r="5" fill="currentColor"/>`).join('');
+ const captions = values.map((value, index) => `<span>${index ? d.schedule[index - 1].year : 'วันออก'}<b>${fmt(value)}</b></span>`).join('');
+ return `<figure class="hgraph"><svg viewBox="0 0 336 100" role="img" aria-label="มูลค่าตามบัญชีจาก ${fmt(d.price)} ไปถึง ${fmt(F)} บาท"><path d="M10 50H326" stroke="currentColor" stroke-dasharray="4 5" opacity=".35"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${dots}</svg><figcaption>${captions}</figcaption></figure>`;
 }
 function priceMeaning(){
  if(!state.th)return '<details class="termMeaning"><summary>Issue price vs. face value</summary><p>The <strong>issue price</strong> is the amount Happy receives when it sells the bonds. The <strong>face value</strong> is the principal Happy must repay at maturity.</p></details>';
@@ -3200,7 +3280,7 @@ function panel(d,a,b,done){
   const z=s[b];
   lead='Happy ปิดบัญชีวันที่ 31 ธ.ค. '+z.year+' โดยใช้วิธีดอกเบี้ยที่แท้จริง '+(b===2?finalRule:'คิดค่าใช้จ่ายจากมูลค่าต้นปี แล้วเทียบกับดอกเบี้ยตามสัญญาเพื่อหาส่วนต่างที่ตัดบัญชีเป็นจำนวนบวกหรือศูนย์');
   facts=[opening(z),market,annual,face];
-  extra='<div class="hpaper">'+table(['ปี','ค่าใช้จ่ายดอกเบี้ย','ส่วนต่างที่ตัดบัญชี','มูลค่าปลายปี'],s.map((v,k)=>[v.year,...[v.charge,v.cut,v.book].map(n=>(k===b?done:complete(1,k))?fmt(n):'–')]))+'</div>';
+  extra='<div class="hpaper">'+table(['ปี','ค่าใช้จ่ายดอกเบี้ย','ส่วนต่างที่ตัดบัญชี','มูลค่าปลายปี'],s.map((v,k)=>[v.year,...[v.charge,v.cut,v.book].map(n=>(k===b?done:completedStep(1,k))?fmt(n):'–')]))+'</div>';
   if(done&&b===2)extra+=graph(d)
  }else if(a===2){
   const e=j[b], z=s[Math.floor((b-1)/2)];
@@ -3551,7 +3631,7 @@ state.work.forEach((v,k)=>{
     !g.pos.every((p,j)=>Number.isInteger(p)&&guideSets[k][j][p])||!g.done||!g.notes)v.guide=freshGuide()
 });
 const guide=()=>w().guide,groupSteps=()=>guideSets[state.k][t()],gpos=()=>guide().pos[t()],
-      gid=()=>key(t(),gpos()),lesson=()=>groupSteps()[gpos()],statusG=()=>guide().done[gid()];
+      gid=()=>key(t(),gpos()),lesson=()=>groupSteps()[gpos()],statusG=()=>attemptResult(guide(),gid());
 const numSteps=k=>guideSets[k].reduce((n,s)=>n+s.length,0);
 const learned=g=>Object.keys(g.done).length;
 let overview=false;
@@ -3567,7 +3647,7 @@ function nextName(){
 }
 function stepGuide(){
  const d=c(),idx=gpos(),u=shownStep(d,t(),idx,lesson()),g=guide(),all=groupSteps(),done=statusG(),seen=done==='seen',mark=done==='ok';
- const draft=g.notes[gid()]??'',ref=u.facts.map(([name,x])=>row(escape(name),escape(x))).join('');
+ const draft=currentDrafts(g,gid())[gid()]??'',ref=u.facts.map(([name,x])=>row(escape(name),escape(x))).join('');
  const track=all.map((v,j)=>{
   const score=g.done[key(t(),j)];
   return button('gjump','<span></span>','gtick '+(score||''),j,`aria-label="ขั้นที่ ${j+1} ${escape(state.th?v.label:stepNames[v.label])}" title="${escape(state.th?v.label:stepNames[v.label])}" ${j===idx?'aria-current="step"':''} ${!score&&j>idx&&!g.done[key(t(),j-1)]?'disabled':''}`)
@@ -3586,7 +3666,7 @@ function stepGuide(){
  const feedback=done?`<div class="result ${seen?'':'yes'}" role="status">${ic(mark?'circle-check':'book-open',19)}<div><b>${u.essay?'เทียบกับตัวอย่างคำตอบ':seen?'วิธีทำขั้นนี้':'ถูกต้อง'}</b>${escape(u.why)}${u.essay?u.after:''}</div></div>`:
   (err||hint?`<div class="tip" role="${err?'alert':'status'}">${ic('lightbulb',18)}<div><b>${err?'ลองอีกครั้ง':'คำใบ้'}</b> ${escape(err||u.hint)}</div></div>`:'');
  const next=button('gnext','ถัดไป · '+escape(nextName())+' →','main');
- const action=done?button('gagain',u.essay?'แก้ไขคำตอบ':'ลองอีกครั้ง','soft')+next:
+ const action=done?button('gagain',u.essay?'แก้ไขคำตอบ':'ฝึกข้อนี้ซ้ำ','soft')+next:
    button('ghint',ic('lightbulb',16)+(hint?'ซ่อนคำใบ้':'ขอคำใบ้'),'soft')+button('greveal',ic('book-open',17)+(u.essay?'ดูตัวอย่าง':'ดูวิธีทำ'),'soft')+
    (u.opts?'':button('gcheck',u.essay?'เทียบคำตอบ':'ตรวจคำตอบ','main'));
  return progress+`<div class="stage hstage guided">${context}<section class="ask gquestion"><div class="promptCopy"><h2 lang="${state.th?'th':'en'}" tabindex="-1">${escape(u.title)}</h2><p class="instruction">${state.th?(u.opts?'เลือก 1 คำตอบเพื่อดูเหตุผล':u.essay?'ลองอธิบายด้วยคำของคุณเอง':'ตอบเป็นทศนิยม 2 ตำแหน่ง'):(u.opts?'Choose one answer.':u.essay?'Explain your reasoning in your own words.':'Round to two decimal places.')}</p></div>${u.formula?'<div class="gformula">'+ic('calculator',17)+escape(u.formula)+'</div>':''}${field}${feedback}<div class="action">${action}</div></section></div>`
@@ -3616,7 +3696,7 @@ function numberHint(u,n){
  return u.hint
 }
 function submitGuide(choice,show=false){
- const u=lesson(),g=guide(),id=gid(),raw=g.notes[id]||'',n=parse(raw);
+ const u=lesson(),g=guide(),id=gid(),raw=currentDrafts(g,id)[id]||'',n=parse(raw);
  if(statusG())return;
  const ok=u.opts?choice===u.a:u.essay?!!String(raw).trim():[u.value,...(u.alts||[])].some(v=>Math.abs(n-v)<1e-6);
  if(!ok&&!show){
@@ -3625,12 +3705,13 @@ function submitGuide(choice,show=false){
     numberHint(u,n);
   render()
  }else{
-  g.done[id]=show?'seen':u.essay?'essay':'ok';move()
+  finishAttempt(g,id,show?'seen':u.essay?'essay':'ok');move()
  }
  const note=root.querySelector('.gquestion .result, .gquestion .tip');
  note?.scrollIntoView?.({block:'nearest'});
- if(!statusG())root.querySelector('.gquestion input, .gquestion textarea')?.focus?.({preventScroll:true});
- else root.querySelector('[data-h="gnext"]')?.focus?.({preventScroll:true})
+ if(statusG())focusAnswer('[data-h="gnext"]');
+ else if(u.opts)focusAnswer('[data-h="gpick"][data-v="'+choice+'"]');
+ else focusAnswer('[data-guide]')
 }
 function guideAction(a,n){
  const g=guide(),j=gpos(),id=gid(),u=lesson();
@@ -3638,7 +3719,12 @@ function guideAction(a,n){
  if(a==='gpick'&&u.opts)return submitGuide(n);
  if(a==='gcheck'||a==='greveal')return submitGuide(null,a==='greveal');
  if(a==='ghint'){hint=!hint;err='';opt=null;render();root.querySelector('.gquestion .tip')?.scrollIntoView?.({block:'nearest'});return}
- if(a==='gagain'){delete g.done[id];if(!u.essay)delete g.notes[id]}
+ if(a==='gagain'){
+  beginRetry(g,id,u.essay?(g.notes[id]??''):'');
+  move();
+  focusAnswer('[data-guide],[data-h="gpick"]');
+  return
+ }
  if(a==='gjump'&&groupSteps()[n])g.pos[t()]=n;
  if(a==='gnext'){
   if(!statusG())return;
@@ -3653,20 +3739,20 @@ function guideAction(a,n){
   else if(state.k>0){state.k--;guide().tab=4;guide().pos[4]=groupSteps().length-1}
  }
  move(true);
- if(!comparing)root.querySelector('#step-reference')?.focus?.({preventScroll:true})
+ if(!comparing)root.querySelector('#step-prompt, #step-reference')?.focus?.({preventScroll:true})
 }
 
 
 let comparing=false;
 function compare(){
  return `<section class="hguide"><h2>อัตราดอกเบี้ยตลาดมีผลต่อราคาขายหุ้นกู้อย่างไร</h2><p>หุ้นกู้ทั้งสามกรณีมีมูลค่าที่ตราไว้ 200,000 บาท และจ่ายดอกเบี้ยปีละ 20,000 บาทเท่ากัน ลองเทียบเงินที่ Happy ได้รับในวันออกหุ้นกู้กับค่าใช้จ่ายดอกเบี้ยที่รับรู้แต่ละปี</p><div class="hpaper">${table(['รายการ','A · 10%','B · 12%','C · 8%'],[
- ['ราคาขายเทียบกับมูลค่าที่ตราไว้','เท่ากัน (Par)','ต่ำกว่า (Discount)','สูงกว่า (Premium)'],['ราคาขายหุ้นกู้',...cases.map(o=>fmt(o.price))],['ส่วนต่าง ณ วันออกหุ้นกู้',...cases.map(o=>fmt(o.gap))],...yrs.map((y,j)=>['ค่าใช้จ่ายดอกเบี้ยปี '+y,...cases.map(o=>fmt(o.schedule[j].charge))]),['รวมค่าใช้จ่ายดอกเบี้ย',...cases.map(o=>fmt(round(F+3*C-o.price)))],['จ่ายวันไถ่ถอน','220,000','220,000','220,000']])}</div><div class="hgraphs">${cases.map(d=>`<div><b>${d.letter} · ${d.kind}</b>${graph(d)}</div>`).join('')}</div><p>กรณี B ขายหุ้นกู้ได้ต่ำกว่ามูลค่าที่ตราไว้ การตัดส่วนลดจึงเพิ่มค่าใช้จ่ายดอกเบี้ย ส่วนกรณี C ขายได้สูงกว่ามูลค่าที่ตราไว้ การตัดส่วนเกินจึงลดค่าใช้จ่ายดอกเบี้ย เมื่อครบกำหนดไถ่ถอน มูลค่าตามบัญชีทั้งสามกรณีเท่ากับ 200,000 บาท</p>${button('compare',state.guided?'กลับไปฝึกทีละขั้น':'กลับไปลองทำเอง','main')}</section>`
+ ['ราคาขายเทียบกับมูลค่าที่ตราไว้','เท่ากัน (Par)','ต่ำกว่า (Discount)','สูงกว่า (Premium)'],['ราคาขายหุ้นกู้',...cases.map(o=>fmt(o.price))],['ส่วนต่าง ณ วันออกหุ้นกู้',...cases.map(o=>fmt(o.gap))],...yrs.map((y,j)=>['ค่าใช้จ่ายดอกเบี้ยปี '+y,...cases.map(o=>fmt(o.schedule[j].charge))]),['รวมค่าใช้จ่ายดอกเบี้ย',...cases.map(o=>fmt(round(F+3*C-o.price)))],['จ่ายวันไถ่ถอน','220,000','220,000','220,000']])}</div><section class="carryingComparison" aria-labelledby="carrying-title"><h3 id="carrying-title">มูลค่าตามบัญชีของหุ้นกู้ (บาท)</h3><p class="chartLegend">มูลค่าที่ตราไว้ ${fmt(F)} บาท</p><div class="hgraphs">${cases.map(d=>`<div><b>${d.letter} · ${d.kind}</b>${graph(d, true)}</div>`).join('')}</div></section><p>กรณี B ขายหุ้นกู้ได้ต่ำกว่ามูลค่าที่ตราไว้ การตัดส่วนลดจึงเพิ่มค่าใช้จ่ายดอกเบี้ย ส่วนกรณี C ขายได้สูงกว่ามูลค่าที่ตราไว้ การตัดส่วนเกินจึงลดค่าใช้จ่ายดอกเบี้ย เมื่อครบกำหนดไถ่ถอน มูลค่าตามบัญชีทั้งสามกรณีเท่ากับ 200,000 บาท</p>${button('compare',state.guided?'กลับไปฝึกทีละขั้น':'กลับไปลองทำเอง','main')}</section>`
 }
 function fields(u,done){
- const answers=w().notes[key()]||[];
+ const answers=currentDrafts(w(),key())[key()]||[];
  if(!state.th)u={...u,opts:u.opts?.map(soloOption),values:u.values?.map(([label,...rest])=>[soloOption(label),...rest])};
  if(u.essay){
-  return `<textarea class="boxwrite" aria-label="เขียนคำตอบของคุณ" rows="5" data-field="0" maxlength="2000" placeholder="${state.th?'เริ่มจากสิ่งที่สังเกตได้ แล้วอธิบายด้วยตัวเลข…':'Support your answer with figures from the case.'}">${escape(answers[0])}</textarea>`+(done?`<div class="hpaper self"><b>ประเมินคำตอบของตัวเอง</b>${c().coach.checks.map((v,j)=>`<label><input type="checkbox" data-box="${j}" ${w().checks[j]?'checked':''}>${escape(v)}</label>`).join('')}</div>`:'')
+  return `<textarea class="boxwrite" aria-label="เขียนคำตอบของคุณ" rows="5" data-field="0" maxlength="2000" ${done?'readonly':''} placeholder="${state.th?'เริ่มจากสิ่งที่สังเกตได้ แล้วอธิบายด้วยตัวเลข…':'Support your answer with figures from the case.'}">${escape(answers[0])}</textarea>`+(done?`<div class="hpaper self"><b>ประเมินคำตอบของตัวเอง</b>${c().coach.checks.map((v,j)=>`<label><input type="checkbox" data-box="${j}" ${w().checks[j]?'checked':''}>${escape(v)}</label>`).join('')}</div>`:'')
  }
  if(u.opts)return '<div class="ansgrid list">'+u.opts.map((v,j)=>button('pick',`<span class="letter">${done&&j===u.a?'✓':String.fromCharCode(65+j)}</span><span>${escape(v)}</span>`,'pick'+(done&&j===u.a?' good':err&&j===opt?' bad':''),j,`aria-pressed="${(done?u.a:opt)===j}" ${done?'disabled':''}`)).join('')+'</div>';
  return `<div class="hnums">${u.values.map(([label,num],j)=>`<label class="hnum ${bad.includes(j)?'hbad':''}"><span>${label}</span><span><input type="text" inputmode="decimal" data-field="${j}" autocomplete="off" aria-invalid="${bad.includes(j)}" value="${escape(done?fmt(num):answers[j])}" placeholder="0.00" ${done?'readonly':''}> ฿</span></label>`).join('')}</div>`
@@ -3676,9 +3762,9 @@ function ask(){
  const savedPick=w().picks[key()];
  opt=!done&&Number.isInteger(savedPick)&&u.opts?.[savedPick]!==undefined?savedPick:null;
  const tags=a===2?d.journal.map(e=>state.th?e.date:e.when):a===1?yrs:group.map((v,j)=>j+1);
- const jumps=tags.map((v,j)=>button('step',`${complete(a,j)?'✓ ':''}${v}`,'hstep'+(complete(a,j)?' checked':''),j,`aria-pressed="${b===j}" aria-label="ขั้นที่ ${j+1} ${v}"`)).join('');
+ const jumps=tags.map((v,j)=>button('step',`${completedStep(a,j)?'✓ ':''}${v}`,'hstep'+(completedStep(a,j)?' checked':''),j,`aria-pressed="${b===j}" aria-label="ขั้นที่ ${j+1} ${v}"`)).join('');
  const answer=done?`<div class="result ${done==='ok'?'yes':''}" role="status">${ic(done==='ok'?'circle-check':'book-open',19)}<div><b>${u.essay?'ตัวอย่างคำตอบของข้อนี้':done==='ok'?'ถูกต้อง':'วิธีทำ'}</b>${escape(u.why)}</div></div>`:'';
- const nav=done?button('again','ลองใหม่','soft')+button('next',last?(state.k===2?'ดูสรุป 3 กรณี':'ไป Case '+cases[state.k+1].letter):b===group.length-1?'ต่อไป · '+tabs[a+1]+' →':'ขั้นถัดไป →','main'):button('hint',ic('lightbulb',16)+(hint?'ซ่อนคำใบ้':'คำใบ้'),'soft')+((err||hint)&&!u.essay?button('reveal','ดูวิธีทำ','soft'):'')+button('check',u.essay?'เทียบคำตอบ':'ตรวจคำตอบ','main');
+ const nav=done?button('again',u.essay?'แก้ไขคำตอบ':'ฝึกข้อนี้ซ้ำ','soft')+button('next',last?(state.k===2?'ดูสรุป 3 กรณี':'ไป Case '+cases[state.k+1].letter):b===group.length-1?'ต่อไป · '+tabs[a+1]+' →':'ขั้นถัดไป →','main'):button('hint',ic('lightbulb',16)+(hint?'ซ่อนคำใบ้':'คำใบ้'),'soft')+((err||hint)&&!u.essay?button('reveal','ดูวิธีทำ','soft'):'')+button('check',u.essay?'เทียบคำตอบ':'ตรวจคำตอบ','main');
  const prompts=`<div class="ask"><div class="metas"><span class="step-label">${a===2?d.journal[b].when+' · ':''}ขั้นที่ ${b+1} / ${group.length}</span><span class="tiny">${state.th?(u.essay?'ประเมินคำตอบด้วยตัวเอง':u.opts?'เลือก 1 ข้อ':'หน่วยบาท · ปัดทศนิยม 2 ตำแหน่ง'):(u.essay?'Written response':u.opts?'Choose one answer':'THB · Round to two decimals')}</span></div><div><h2 lang="${state.th?'th':'en'}">${escape(state.th?u.th:u.en)}</h2></div>${fields(u,done)}
  ${err?'<div role="alert" class="herror">'+escape(err)+'</div>':''}${!done&&(hint||err)?'<div class="tip">'+ic('lightbulb',18)+'<div>'+escape(u.hint)+'</div></div>':''}${answer}<div class="action">${nav}</div></div>`;
  return `<div class="hsteps">${jumps}</div><div class="stage hstage">${state.th?panel(d,a,b,done):independentPanel(d,a,b,done)}${prompts}</div>`
@@ -3733,30 +3819,39 @@ function nextTab(){
  else if(state.k<2){state.k++;w().tab=0;w().pos[0]=0}
  else comparing=true
 }
+function focusAnswer(selector){
+ el('board').querySelector(selector)?.focus({preventScroll:true})
+}
 function check(reveal=false){
  if(complete())return;
- const u=q(),user=w().notes[key()]||[];
+ const u=q(),log=w(),id=key(),user=currentDrafts(log,id)[id]||[];
  const pass=u.essay?!!String(user[0]||'').trim():u.opts?opt===u.a:u.values.every(([,n,alts=[]],j)=>[n,...alts].some(a=>Math.abs(parse(user[j])-a)<1e-6));
  if(!pass&&!reveal){
   bad=u.values?u.values.map(([,n,alts=[]],j)=>[n,...alts].some(a=>Math.abs(parse(user[j])-a)<1e-6)?-1:j).filter(j=>j>=0):[];
   err=u.essay?'ลองเขียนสักประโยค แล้วเทียบกับตัวอย่าง':u.opts&&opt===null?'เลือกคำตอบหนึ่งข้อก่อนตรวจ':u.values?'ตรวจตัวเลขในช่องที่เน้นสี แล้วปัดเป็นทศนิยม 2 ตำแหน่ง':'คำตอบยังไม่ถูก ลองอ่านคำใบ้แล้วเลือกอีกครั้ง';
-  w().tries[key()]=true;store();render();return
+  log.tries[id]=true;store();render();
+  if(u.opts)focusAnswer(opt===null?'[data-h="pick"]':'[data-h="pick"][data-v="'+opt+'"]');
+  else focusAnswer('[data-field="'+(bad[0]??0)+'"]');
+  return
  }
- delete w().picks[key()];
- w().done[key()]=u.essay?'essay':reveal?'seen':'ok';
+ delete log.picks[id];
+ finishAttempt(log,id,u.essay?'essay':reveal?'seen':'ok');
  move();
+ focusAnswer('[data-h="next"]');
  if(window.matchMedia?.('(max-width: 740px)').matches)root.querySelector('.result')?.scrollIntoView({block:'nearest'})
 }
 root.addEventListener('input',e=>{
  const f=e.target;
  if(f.dataset.guide!==undefined){
   if(!state.guided||statusG())return;
-  guide().notes[gid()]=f.value.slice(0,lesson().essay?2000:30);store();
+  currentDrafts(guide(),gid())[gid()]=f.value.slice(0,lesson().essay?2000:30);store();
   f.setAttribute?.('aria-invalid','false');f.closest?.('.gnum')?.classList.remove('gerror');return
  }
  if(f.dataset.box!==undefined){w().checks[Number(f.dataset.box)]=f.checked;store();return}
  if(f.dataset.field===undefined)return;
- const arr=w().notes[key()]||[];arr[Number(f.dataset.field)]=f.value.slice(0,2000);w().notes[key()]=arr;store();
+ if(complete())return;
+ const id=key(),drafts=currentDrafts(w(),id),arr=drafts[id]||[];
+ arr[Number(f.dataset.field)]=f.value.slice(0,2000);drafts[id]=arr;store();
  f.closest?.('.hnum')?.classList.remove('hbad');f.setAttribute?.('aria-invalid','false')
 });
 root.addEventListener('keydown',e=>{
@@ -3772,7 +3867,13 @@ root.addEventListener('click',e=>{
  const viaMenu=!!node.closest('.modePanel');
  if(viaMenu&&node.getAttribute('aria-pressed')==='true')return;
  if(a.startsWith('g')&&state.guided&&!comparing&&!overview){guideAction(a,n);return}
- if(a==='pick'){if(!complete()&&q().opts?.[n]!==undefined){w().picks[key()]=n;err='';store();render()}return}
+ if(a==='pick'){
+  if(!complete()&&q().opts?.[n]!==undefined){
+   w().picks[key()]=n;err='';store();render();
+   focusAnswer('[data-h="pick"][data-v="'+n+'"]')
+  }
+  return
+ }
  if(a==='hint'){hint=!hint;err='';render();return}
  if(a==='lang'){state.th=!state.th;store();render();return}
  if(a==='check'||a==='reveal'){check(a==='reveal');return}
@@ -3790,7 +3891,14 @@ root.addEventListener('click',e=>{
  if(a==='overview'){overview=viaMenu||!overview;comparing=false}
  if(a==='solve'){w().tab=t();state.guided=false;overview=false}
  if(a==='compare'){comparing=viaMenu;overview=false;confirmReset=false}
- if(a==='again'){delete w().picks[key()];delete w().done[key()];if(!q().essay)delete w().notes[key()]}
+ if(a==='again'){
+  const log=w(),id=key();
+  beginRetry(log,id,q().essay?[...(log.notes[id]||[])]:[]);
+  delete log.picks[id];
+  move();
+  focusAnswer('[data-field],[data-h="pick"]');
+  return
+ }
  if(a==='next'){if(i()<c().sets[t()].length-1)w().pos[t()]++;else nextTab()}
  if(a==='forward'){
   if(t()<4)(state.guided?guide():w()).tab++;
